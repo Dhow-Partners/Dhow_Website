@@ -47,6 +47,7 @@ const PAGES = [
   { route: '/contact', source: 'site', out: 'contact.html', crumb: 'Contact' },
   { route: '/privacy', source: 'site', out: 'privacy.html', crumb: 'Privacy policy' },
   { route: '/terms', source: 'site', out: 'terms.html', crumb: 'Terms and agreement' },
+  { route: '/refunds', source: 'site', out: 'refunds.html', crumb: 'Refund policy' },
   { route: '/apply', source: 'apply', out: 'apply.html', crumb: 'Membership' },
 ];
 
