@@ -58,7 +58,7 @@
     {
       "id": "payments",
       "name": "Payments",
-      "description": "Card and M-Pesa checkout for members and clients",
+      "description": "Card and mobile money checkout for members and clients",
       "checks": [
         "paystack",
         "mpesa"
