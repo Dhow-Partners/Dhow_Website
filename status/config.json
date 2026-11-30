@@ -1,0 +1,89 @@
+{
+  "name": "Dhow Partners",
+  "legal_name": "Dhow Partners Ltd",
+  "site_url": "https://dhowpartners.com",
+  "support_url": "mailto:hello@dhowpartners.com",
+  "logo_url": "https://dhowpartners.com/assets/dp-icon.png",
+  "favicon": "https://dhowpartners.com/assets/favicon-32.png",
+  "brand_color": "#00395F",
+  "health_url": "https://workspace.dhowpartners.com/api/health",
+  "nav": [
+    {
+      "label": "Home",
+      "url": "https://dhowpartners.com"
+    },
+    {
+      "label": "Services",
+      "url": "https://dhowpartners.com/services"
+    },
+    {
+      "label": "Guides",
+      "url": "https://dhowpartners.com/guides"
+    },
+    {
+      "label": "Membership",
+      "url": "https://dhowpartners.com/apply"
+    },
+    {
+      "label": "Sign in",
+      "url": "https://workspace.dhowpartners.com/login",
+      "cta": true
+    }
+  ],
+  "components": [
+    {
+      "id": "website",
+      "name": "Website",
+      "description": "dhowpartners.com",
+      "url": "https://dhowpartners.com/"
+    },
+    {
+      "id": "workspace",
+      "name": "Dhow OS",
+      "description": "Member, client and staff workspace",
+      "url": "https://workspace.dhowpartners.com/login",
+      "checks": [
+        "database",
+        "auth"
+      ]
+    },
+    {
+      "id": "documents",
+      "name": "Documents",
+      "description": "Company document uploads and downloads",
+      "checks": [
+        "files"
+      ]
+    },
+    {
+      "id": "payments",
+      "name": "Payments",
+      "description": "Card and M-Pesa checkout for members and clients",
+      "checks": [
+        "paystack",
+        "mpesa"
+      ]
+    },
+    {
+      "id": "messages",
+      "name": "Email and SMS",
+      "description": "Member, client and staff messages",
+      "checks": [
+        "email",
+        "sms"
+      ]
+    },
+    {
+      "id": "apps",
+      "name": "Calendars and business checks",
+      "description": "Calendar sync, business verification and scheduled jobs",
+      "checks": [
+        "google",
+        "microsoft",
+        "kyb",
+        "jobs"
+      ]
+    }
+  ],
+  "data_base": "https://raw.githubusercontent.com/samogera/dhow_status/main/data/"
+}
