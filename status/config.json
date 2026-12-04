@@ -1,88 +1,79 @@
 {
   "name": "Dhow Partners",
-  "legal_name": "Dhow Partners Ltd",
   "site_url": "https://dhowpartners.com",
-  "support_url": "mailto:hello@dhowpartners.com",
-  "logo_url": "https://dhowpartners.com/assets/dp-icon.png",
-  "favicon": "https://dhowpartners.com/assets/favicon-32.png",
-  "brand_color": "#00395F",
-  "health_url": "https://workspace.dhowpartners.com/api/health",
-  "nav": [
-    {
-      "label": "Home",
-      "url": "https://dhowpartners.com"
+  "support_email": "hello@dhowpartners.com",
+  "logo": "assets/logo.png",
+  "favicon": "assets/icon.png",
+  "timezone": "Africa/Nairobi",
+  "tz_label": "EAT",
+  "status_url": "https://samogera.github.io/dhow_status/",
+  "supabase_url": "https://tdysxpmgtsnsimkpmhdy.supabase.co",
+  "supabase_key": "sb_publishable_5no4zvv1YQ85QN5Sq3eVqw_sr7qwds3",
+  "probes": {
+    "site": {
+      "url": "https://dhowpartners.com/robots.txt",
+      "ok": "200"
     },
-    {
-      "label": "Services",
-      "url": "https://dhowpartners.com/services"
-    },
-    {
-      "label": "Guides",
-      "url": "https://dhowpartners.com/guides"
-    },
-    {
-      "label": "Membership",
-      "url": "https://dhowpartners.com/apply"
-    },
-    {
-      "label": "Sign in",
+    "login": {
       "url": "https://workspace.dhowpartners.com/login",
-      "cta": true
+      "ok": "2xx3xx"
+    },
+    "database": {
+      "url": "{supabase}/rest/v1/",
+      "supabase": true,
+      "ok": "lt500"
+    },
+    "auth": {
+      "url": "{supabase}/auth/v1/health",
+      "supabase": true,
+      "ok": "200"
+    },
+    "paystack": {
+      "url": "https://api.paystack.co/",
+      "ok": "lt500"
     }
-  ],
+  },
   "components": [
     {
       "id": "website",
       "name": "Website",
-      "description": "dhowpartners.com",
-      "url": "https://dhowpartners.com/"
+      "description": "Our public website, dhowpartners.com, with services and guides.",
+      "probes": [
+        "site"
+      ]
     },
     {
       "id": "workspace",
       "name": "Dhow OS",
-      "description": "Member, client and staff workspace",
-      "url": "https://workspace.dhowpartners.com/login",
-      "checks": [
-        "database",
+      "description": "Signing in to your member, client or staff workspace.",
+      "probes": [
+        "login",
         "auth"
       ]
     },
     {
-      "id": "documents",
-      "name": "Documents",
-      "description": "Company document uploads and downloads",
-      "checks": [
-        "files"
+      "id": "records",
+      "name": "Company records",
+      "description": "Your companies, documents, invoices and tasks in Dhow OS.",
+      "probes": [
+        "database"
       ]
     },
     {
-      "id": "payments",
-      "name": "Payments",
-      "description": "Card and mobile money checkout for members and clients",
-      "checks": [
-        "paystack",
-        "mpesa"
+      "id": "paystack",
+      "name": "Paystack",
+      "group": "Third-party",
+      "description": "Card and M-Pesa payments for members and clients.",
+      "probes": [
+        "paystack"
       ]
-    },
+    }
+  ],
+  "metrics": [
     {
-      "id": "messages",
-      "name": "Email and SMS",
-      "description": "Member, client and staff messages",
-      "checks": [
-        "email",
-        "sms"
-      ]
-    },
-    {
-      "id": "apps",
-      "name": "Calendars and business checks",
-      "description": "Calendar sync, business verification and scheduled jobs",
-      "checks": [
-        "google",
-        "microsoft",
-        "kyb",
-        "jobs"
-      ]
+      "id": "workspace",
+      "name": "Dhow OS response time",
+      "probe": "login"
     }
   ],
   "data_base": "https://raw.githubusercontent.com/samogera/dhow_status/main/data/"
