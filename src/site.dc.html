@@ -674,11 +674,9 @@ class Component extends DCLogic {
   submit(){ return (e)=>{ if(e&&e.preventDefault)e.preventDefault(); if(this.state.sent==='sending') return; const f=this.state.form; if(f.website){ this.setState({sent:'success'}); return; } const errs=this.validate(); if(Object.keys(errs).length){ this.setState({errors:errs}); return; }
     this.setState({sent:'sending',errors:{},sendError:''});
     const body={_subject:'New question from '+f.fullname.trim()+': '+(f.topics||[]).slice(0,2).join(', ')+' · dhowpartners.com',_template:'table',_captcha:'false',_replyto:f.email.trim().toLowerCase(),Name:f.fullname.trim(),Email:f.email.trim().toLowerCase(),Company:f.company.trim()||'Not given','Phone or WhatsApp':f.country.trim(),'Questions about':((f.topics||[]).join(', ')||'Not specified'),'Their question':(f.other||'').trim()||'None',Page:(typeof location!=='undefined'?location.href:'')};
-    // Also saved as a lead in the Dhow workspace. Either one arriving counts as sent.
-    const lead=fetch('https://workspace.dhowpartners.com/api/intake/contact',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({name:f.fullname.trim(),email:f.email.trim().toLowerCase(),phone:f.country.trim(),company:f.company.trim(),topics:f.topics||[],question:(f.other||'').trim(),website:f.website||''})}).then(r=>r.ok).catch(()=>false);
     const mail=fetch('https://formsubmit.co/ajax/hello@dhowpartners.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)})
       .then(r=>r.json().catch(()=>({})).then(j=>r.ok && String(j.success)!=='false')).catch(()=>false);
-    Promise.all([mail,lead]).then(([m,l])=>({ok:m||l,j:{}}))
+    mail.then((m)=>({ok:m,j:{}}))
       .then(({ok,j})=>{ if(ok){ this.setState({sent:'success'}); this.track('generate_lead',{form:'contact',need:(f.topics||[]).join(', ')||'unspecified'}); } else { this.setState({sent:'idle',sendError:'Your message did not go through. Please email hello@dhowpartners.com or WhatsApp +254 716 688 988.'}); } })
       .catch(()=>this.setState({sent:'idle',sendError:'Your message did not go through. Please email hello@dhowpartners.com or WhatsApp +254 716 688 988.'}));
   }; }
