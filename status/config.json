@@ -31,6 +31,10 @@
     "paystack": {
       "url": "https://api.paystack.co/",
       "ok": "lt500"
+    },
+    "dojah": {
+      "url": "https://api.dojah.io/",
+      "ok": "lt500"
     }
   },
   "components": [
@@ -66,6 +70,15 @@
       "description": "Card and M-Pesa payments for members and clients.",
       "probes": [
         "paystack"
+      ]
+    },
+    {
+      "id": "dojah",
+      "name": "Dojah",
+      "group": "Third-party",
+      "description": "Automatic company and ID checks when businesses and members sign up.",
+      "probes": [
+        "dojah"
       ]
     }
   ],
