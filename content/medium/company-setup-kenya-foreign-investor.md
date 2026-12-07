@@ -48,7 +48,7 @@ Company registration happens online through the Business Registration Service (B
 
 Kenyan directors are not required by law. In practice, the CDH guide notes that the company’s KRA PIN registration needs at least one director’s KRA PIN, so many foreign-owned companies appoint at least one Kenyan director or have a foreign director register for a PIN first. Sort this out before you file, not after.
 
-Our step-by-step guide to [registering a company in Kenya](/guides/company-registration-kenya) covers the eCitizen filing in more detail.
+Our step-by-step guide to [registering a company in Kenya](/blog/company-registration-kenya) covers the eCitizen filing in more detail.
 
 ## Step 4: Get the company’s KRA PIN and statutory registrations
 
@@ -83,17 +83,17 @@ Three rules matter from day one:
 - **Your costs need eTIMS invoices too.** Since 1 January 2024, business spending that is not supported by an eTIMS invoice cannot be deducted for tax. Ask every supplier for an eTIMS invoice.
 - **VAT registration.** You must register for VAT if you supply, or expect to supply, taxable goods and services worth [KES 5 million or more](https://kra.go.ke/individual/filing-paying/types-of-taxes/value-added-tax). The standard rate is 16%.
 
-Our guide to [KRA PIN and eTIMS for new companies](/guides/kra-pin-etims-new-company-kenya) covers the full tax calendar.
+Our guide to [KRA PIN and eTIMS for new companies](/blog/kra-pin-etims-new-company-kenya) covers the full tax calendar.
 
 ## Step 8: Hire, and get permits before anyone starts
 
 When you take on staff, you register as an employer for PAYE and the statutory contributions, and you deduct and pay them every month. PAYE is due by the [9th of the following month](https://www.kra.go.ke/business/companies-partnerships/companies-partnerships-pin-taxes/companies-partnerships-file-pay).
 
-Foreign staff need permission to work before their first day. Under section 45 of the Kenya Citizenship and Immigration Act, an employer must obtain a [work permit or special pass before employment begins](https://www.oraro.co.ke/permission-to-enter-and-work-what-foreigners-need-to-know-about-working-in-kenya/). Our [work permits guide](/guides/work-permit-kenya) covers the permit classes and fees.
+Foreign staff need permission to work before their first day. Under section 45 of the Kenya Citizenship and Immigration Act, an employer must obtain a [work permit or special pass before employment begins](https://www.oraro.co.ke/permission-to-enter-and-work-what-foreigners-need-to-know-about-working-in-kenya/). Our [work permits guide](/blog/work-permit-kenya) covers the permit classes and fees.
 
 ## Step 9: Get your county permit
 
-Every business needs a permit from the county where it operates. In Nairobi, the county introduced a [Unified Business Permit on 1 January 2024](https://www.kenyans.co.ke/news/96059-sakaja-rolls-out-unified-business-permit-nairobi-traders). It combines the business, fire, food, health and advertising licences into one, paid through the county’s online revenue portal. See our guide to the [Nairobi business permit](/guides/business-permit-nairobi).
+Every business needs a permit from the county where it operates. In Nairobi, the county introduced a [Unified Business Permit on 1 January 2024](https://www.kenyans.co.ke/news/96059-sakaja-rolls-out-unified-business-permit-nairobi-traders). It combines the business, fire, food, health and advertising licences into one, paid through the county’s online revenue portal. See our guide to the [Nairobi business permit](/blog/business-permit-nairobi).
 
 ## Step 10: Check data protection registration
 

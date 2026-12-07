@@ -21,7 +21,7 @@ When a company is registered through the Business Registration Service, the appl
 
 Look closely at the **tax obligations** listed on the certificate. A new company typically starts with income tax. Other obligations, such as VAT and PAYE, are added when they apply to you. If an obligation is listed, KRA expects returns for it, even nil returns in months with nothing to declare.
 
-Keep the company’s KRA login details with the company, not with one employee or an outside bookkeeper. You will need iTax for returns, payments and certificates for as long as the company exists. For individuals and foreigners, see our guide on [how to get a KRA PIN](/guides/kra-pin-registration).
+Keep the company’s KRA login details with the company, not with one employee or an outside bookkeeper. You will need iTax for returns, payments and certificates for as long as the company exists. For individuals and foreigners, see our guide on [how to get a KRA PIN](/blog/kra-pin-registration).
 
 ## eTIMS: every invoice, every business
 
@@ -66,7 +66,7 @@ The [Finance Act 2026](https://www.kra.go.ke/finance-act-2026-what-it-means-for-
 
 ## The Tax Compliance Certificate
 
-A Tax Compliance Certificate (TCC) shows that a taxpayer is up to date. You will need it more often than you expect. The Department of Immigration, for example, asks for the employer’s TCC with every [Class D and Class G work permit application](https://fns.immigration.go.ke/infopack/downloads/Permit%20Checklist.pdf). Our [work permits guide](/guides/work-permit-kenya) explains those classes.
+A Tax Compliance Certificate (TCC) shows that a taxpayer is up to date. You will need it more often than you expect. The Department of Immigration, for example, asks for the employer’s TCC with every [Class D and Class G work permit application](https://fns.immigration.go.ke/infopack/downloads/Permit%20Checklist.pdf). Our [work permits guide](/blog/work-permit-kenya) explains those classes.
 
 A late return or an unpaid balance can stand between you and the certificate, and with it your work permits and tenders. That is the practical reason to keep the calendar above.
 

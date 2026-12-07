@@ -27,7 +27,7 @@ This is the most serious mistake on the list, because it creates legal exposure 
 
 Kenya’s eTA, and the exemptions for most African visitors, let people visit. They do not let them work. Under section 45 of the Kenya Citizenship and Immigration Act, an employer must [obtain a work permit or special pass before employment begins](https://www.oraro.co.ke/permission-to-enter-and-work-what-foreigners-need-to-know-about-working-in-kenya/), and it is an offence to employ someone the employer knows, or has reason to believe, is not authorised to work. The employer must also tell the Director of Immigration Services in writing, within 15 days, if a permit holder stops working for it.
 
-**Do this instead:** start permit applications as soon as you know who is coming. For short assignments of up to a few months, look at the special pass. Our [work permits guide](/guides/work-permit-kenya) sets out the classes and fees.
+**Do this instead:** start permit applications as soon as you know who is coming. For short assignments of up to a few months, look at the special pass. Our [work permits guide](/blog/work-permit-kenya) sets out the classes and fees.
 
 ## 3. Ignoring eTIMS until the accounts are done
 
@@ -79,7 +79,7 @@ A card-only checkout, or an invoice that only shows a bank account, puts frictio
 
 National registration is only half the picture. Counties license businesses too. In Nairobi, the county introduced a [Unified Business Permit](https://www.kenyans.co.ke/news/96059-sakaja-rolls-out-unified-business-permit-nairobi-traders) on 1 January 2024, combining the business, fire, food, health and advertising licences into one permit paid online.
 
-**Do this instead:** budget for the county permit with your office lease, and renew it every year. Our [Nairobi business permit guide](/guides/business-permit-nairobi) walks through it.
+**Do this instead:** budget for the county permit with your office lease, and renew it every year. Our [Nairobi business permit guide](/blog/business-permit-nairobi) walks through it.
 
 ## The pattern behind all nine
 

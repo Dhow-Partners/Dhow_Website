@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Build the Guides blog: /guides and one page per article.
+"""Build the blog: /blog and one page per article (old /guides URLs redirect here).
 
 Sources:
   content/medium/*.md   articles also published on Medium (front matter + Markdown)
   content/site/*.html   guides written only for this site (META comment + HTML body)
 
 Run from the repo root:  python3 tools/blog.py
-Writes guides/index.html, guides/<slug>.html, and updates sitemap.xml.
+Writes blog/index.html, blog/<slug>.html, and updates sitemap.xml.
 """
 import html, json, os, re, datetime, glob
 import markdown
@@ -15,7 +15,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://dhowpartners.com'
 MEDIUM_PROFILE = 'https://dhowpartners.medium.com'
 CALL = 'https://calendly.com/hello-dhowpartners/dhow-partners-30-minute-call'
-CSS_V = '3'
+CSS_V = '4'
 
 
 def esc(s):
@@ -110,24 +110,35 @@ def head(title, desc, url, image, ld, og_type='article', extra=''):
 <a class="skip" href="#main">Skip to content</a>
 <header class="g-top"><div class="g-bar">
   <a class="g-brand" href="/" aria-label="Dhow Partners home"><span class="g-mark">Dh<span class="g-dot"></span>w</span><span class="g-mark-2">Partners</span></a>
-  <nav class="g-nav" aria-label="Main"><a href="/services">Services</a><a href="/about">About</a><a href="/guides" aria-current="page">Guides</a><a href="/apply">Membership</a><a href="/contact">Contact</a></nav>
+  <nav class="g-nav" aria-label="Main"><a href="/services">Services</a><a href="/about">About</a><a href="/apply">Membership</a><a href="/contact">Contact</a></nav>
   <a class="g-cta" href="https://workspace.dhowpartners.com/start">Start a project<span class="g-cta-arrow" aria-hidden="true">{ARROW}</span></a>
-  <details class="g-menu"><summary aria-label="Menu"><span></span><span></span></summary><nav class="g-menu-list" aria-label="Menu"><a href="/services">Services</a><a href="/about">About</a><a href="/guides" aria-current="page">Guides</a><a href="/apply">Membership</a><a href="/contact">Contact</a><a class="g-btn" href="https://workspace.dhowpartners.com/start">Start a project</a></nav></details>
+  <details class="g-menu"><summary aria-label="Menu"><span></span><span></span></summary><nav class="g-menu-list" aria-label="Menu"><a href="/services">Services</a><a href="/about">About</a><a href="/apply">Membership</a><a href="/contact">Contact</a><a class="g-btn" href="https://workspace.dhowpartners.com/start">Start a project</a></nav></details>
 </div></header>
 '''
 
 
-FOOT = '''<footer class="g-foot"><div class="g-wrap g-wrap-wide">
-  <p><b>Dhow Partners</b> · Your way in.</p>
-  <p>519 Embassy House, Nairobi, Kenya · <a href="tel:+254716688988">+254 716 688 988</a> · <a href="mailto:hello@dhowpartners.com">hello@dhowpartners.com</a></p>
-  <p class="g-small">General information only, not legal or tax advice.</p>
-  <p><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/guides">Guides</a> · <a href="''' + MEDIUM_PROFILE + '''" target="_blank" rel="noopener">Medium</a> · <a href="/status">Status</a></p>
-</div></footer>
+FOOT = '''<footer class="f-foot"><div class="g-wrap g-wrap-wide">
+  <div class="f-grid">
+    <div class="f-brand">
+      <a class="g-brand f-logo" href="/" aria-label="Dhow Partners home"><span class="g-mark">Dh<span class="g-dot"></span>w</span><span class="g-mark-2">Partners</span></a>
+      <p class="f-tag">Your way in.</p>
+      <p class="f-addr">519 Embassy House, Nairobi, Kenya</p>
+      <div class="f-social"><a href="https://www.linkedin.com/company/dhowpartners" aria-label="Dhow Partners on LinkedIn" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 1 1 0 3.5a2.5 2.5 0 0 1 4.98 0zM.5 8h4V24h-4V8zM8 8h3.8v2.2h.05c.53-1 1.83-2.2 3.77-2.2 4.03 0 4.78 2.65 4.78 6.1V24h-4v-7.1c0-1.7-.03-3.9-2.38-3.9-2.38 0-2.74 1.86-2.74 3.78V24H8V8z"></path></svg></a><a href="https://www.instagram.com/dhowpartners" aria-label="Dhow Partners on Instagram" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg></a><a href="https://www.facebook.com/dhowpartners" aria-label="Dhow Partners on Facebook" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"></path></svg></a><a href="https://x.com/dhowpartners" aria-label="Dhow Partners on X" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.3 8.3L23 22h-6.6l-5.2-6.8L5.3 22H2l7.8-8.9L1.5 2h6.8l4.7 6.2L18.9 2zm-1.2 18h1.8L7.1 3.8H5.2L17.7 20z"></path></svg></a><a href="https://www.tiktok.com/@dhow.partners" aria-label="Dhow Partners on TikTok" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"></path></svg></a><a href="https://www.youtube.com/@dhowpartners" aria-label="Dhow Partners on YouTube" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg></a></div>
+    </div>
+    <div><p class="f-head">Company</p><div class="f-col"><a href="/about">About</a><a href="/services">Services</a><a href="/work-with-us">Careers</a><a href="/blog">Blog</a><a href="/contact">Contact</a></div></div>
+    <div><p class="f-head">Guides</p><div class="f-col"><a href="/blog/company-registration-kenya">Register a company</a><a href="/blog/kra-pin-etims-new-company-kenya">KRA PIN and eTIMS</a><a href="/blog/work-permit-kenya">Work permits</a><a href="/blog/data-protection-registration-kenya">Data protection</a><a href="/blog/business-permit-nairobi">Nairobi business permit</a></div></div>
+    <div><p class="f-head">Talk to us</p><div class="f-col"><a href="mailto:hello@dhowpartners.com">hello@dhowpartners.com</a><a href="tel:+254716688988">+254 716 688 988</a><a href="https://wa.me/message/HJAYDBSILGGWM1">WhatsApp</a><a href="''' + MEDIUM_PROFILE + '''" target="_blank" rel="noopener">Medium</a></div></div>
+  </div>
+  <div class="f-bottom"><span>© 2026 Dhow Partners Ltd</span><div><a href="https://brandfetch.com/dhowpartners.com" target="_blank" rel="noopener">Brand kit</a><a href="/blog">Guides</a><a href="/status">Status</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refunds">Refunds</a></div></div>
+  <p class="f-note">General information only, not legal or tax advice.</p>
+</div>
+<div class="f-mark" aria-hidden="true"><img src="/assets/wordmark-watermark.webp" alt="" width="1400" height="142" loading="lazy" decoding="async"></div>
+</footer>
 </body>
 </html>
 '''
 
-HELP = f'''<aside class="b-cta"><div><p class="b-eyebrow">Want it done for you?</p><h2>One team, one plan, every step in the right order.</h2><p>Our team registers your company, sets up tax and applies for your permits. You get a written plan within 48 hours of a free 30-minute call.</p></div><p class="b-cta-actions"><a class="b-btn b-btn-light" href="{CALL}" target="_blank" rel="noopener">Book a free call<span class="b-btn-arrow">{ARROW}</span></a><a class="b-link-light" href="/services">See our services</a></p></aside>'''
+HELP = f'''<aside class="b-cta"><div><p class="b-eyebrow">Want it done for you?</p><h2>One team, every step in the right order.</h2><p>Our team registers your company, sets up tax and applies for your permits. You get a written plan within 48 hours of a free 30-minute call.</p></div><p class="b-cta-actions"><a class="b-btn b-btn-light" href="{CALL}" target="_blank" rel="noopener">Book a free call<span class="b-btn-arrow">{ARROW}</span></a><a class="b-link-light" href="/services">See our services</a></p></aside>'''
 
 
 def chip(cat):
@@ -141,64 +152,76 @@ def meta_line(p):
 def card(p, eager=False):
     medium = (f'<a class="b-card-medium" href="{esc(p["medium"])}" target="_blank" rel="noopener" aria-label="Read “{esc(p["title"])}” on Medium">{MEDIUM_ICON}<span>Medium</span></a>') if p['medium'] else ''
     return f'''<li class="b-card" data-cat="{esc(p["category"])}">
-  <a class="b-card-img" href="/guides/{p["slug"]}" tabindex="-1" aria-hidden="true"><img src="{esc(p["thumb"])}" alt="" width="800" height="500" loading="{'eager' if eager else 'lazy'}" decoding="async"></a>
+  <a class="b-card-img" href="/blog/{p["slug"]}" tabindex="-1" aria-hidden="true"><img src="{esc(p["thumb"])}" alt="" width="800" height="500" loading="{'eager' if eager else 'lazy'}" decoding="async"></a>
   <div class="b-card-body">
     <div class="b-card-top">{chip(p["category"])}<span class="b-meta">{meta_line(p)}</span></div>
-    <h3><a href="/guides/{p["slug"]}">{esc(p["title"])}</a></h3>
+    <h3><a href="/blog/{p["slug"]}">{esc(p["title"])}</a></h3>
     <p>{esc(p["dek"])}</p>
-    <div class="b-card-foot"><a class="b-read" href="/guides/{p["slug"]}">Read guide<span aria-hidden="true">→</span></a>{medium}</div>
+    <div class="b-card-foot"><a class="b-read" href="/blog/{p["slug"]}">Read article<span aria-hidden="true">→</span></a>{medium}</div>
   </div>
 </li>'''
 
 
 def build_index(posts):
-    feat, side = posts[0], posts[1:6]
+    feat = posts[0]
     cats = []
     for p in posts:
         if p['category'] not in cats:
             cats.append(p['category'])
     chips = '<button type="button" class="b-filter is-on" data-f="all" aria-pressed="true">All</button>' + ''.join(
         f'<button type="button" class="b-filter" data-f="{esc(c)}" aria-pressed="false">{esc(c)}</button>' for c in cats)
-    side_html = ''.join(f'''<li><a href="/guides/{p["slug"]}"><img src="{esc(p["thumb"])}" alt="" width="160" height="110" loading="lazy" decoding="async"><span><b>{esc(p["title"])}</b><span class="b-meta">{meta_line(p)}</span></span></a></li>''' for p in side)
     feat_medium = f'<a class="b-pill" href="{esc(feat["medium"])}" target="_blank" rel="noopener">{MEDIUM_ICON}Read on Medium</a>' if feat['medium'] else ''
-    url = SITE + '/guides'
+    url = SITE + '/blog'
     ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "Blog", "name": "Dhow Partners Guides", "url": url, "description": "Plain-English guides to setting up, staying compliant and growing a business in Kenya.",
+        {"@type": "Blog", "name": "Dhow Partners Blog", "url": url, "description": "Plain-English guides to setting up, staying compliant and growing a business in Kenya.",
          "publisher": {"@type": "Organization", "name": "Dhow Partners", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/assets/favicon-512.png"}},
-         "blogPost": [{"@type": "BlogPosting", "headline": p['title'], "url": f"{SITE}/guides/{p['slug']}", "datePublished": p['date'], "image": p['og']} for p in posts]},
-        {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Dhow Partners", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": url}]}]}
-    out = head('Guides to Doing Business in Kenya: Company Setup, Tax & Permits | Dhow Partners',
+         "blogPost": [{"@type": "BlogPosting", "headline": p['title'], "url": f"{SITE}/blog/{p['slug']}", "datePublished": p['date'], "image": p['og']} for p in posts]},
+        {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Dhow Partners", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": url}]}]}
+    out = head('Blog: Doing Business in Kenya, Company Setup, Tax & Permits | Dhow Partners',
                'Plain-English guides to registering a company in Kenya, KRA PIN and eTIMS, work permits, data protection and business permits, from Dhow Partners in Nairobi.',
                url, feat['og'], ld, og_type='website')
+    n = len(posts)
+    topics = len(cats)
     out += f'''<main id="main" class="b-main">
   <section class="g-wrap g-wrap-wide b-hero">
-    <nav class="g-crumb" aria-label="Breadcrumb"><a href="/">Home</a> / Guides</nav>
     <div class="b-hero-row">
-      <div><p class="b-eyebrow">Guides &amp; insights</p><h1>Doing business in Kenya, explained.</h1></div>
-      <p class="b-hero-lead">Step-by-step guides to company setup, tax, permits and compliance, written by the team that does this work every week. Every fact links to an official source.</p>
+      <div>
+        <p class="b-eyebrow">The Dhow Partners blog</p>
+        <h1>Doing business in Kenya, <span>explained.</span></h1>
+      </div>
+      <div class="b-hero-side">
+        <p class="b-hero-lead">Step-by-step guides to company setup, tax, permits and compliance, written by the team that does this work every week. Every fact links to an official source.</p>
+        <ul class="b-stats"><li><b>{n}</b><span>guides</span></li><li><b>{topics}</b><span>topics</span></li><li><b>Weekly</b><span>new articles</span></li></ul>
+      </div>
     </div>
   </section>
 
-  <section class="g-wrap g-wrap-wide b-top" aria-label="Featured guide">
+  <section class="g-wrap g-wrap-wide" aria-label="Latest article">
     <article class="b-feature">
-      <a class="b-feature-img" href="/guides/{feat["slug"]}" tabindex="-1" aria-hidden="true"><img src="{esc(feat["cover"])}" alt="" width="1600" height="900" fetchpriority="high" decoding="async"></a>
+      <a class="b-feature-img" href="/blog/{feat["slug"]}" tabindex="-1" aria-hidden="true"><img src="{esc(feat["cover"])}" alt="" width="1600" height="900" fetchpriority="high" decoding="async"></a>
       <div class="b-feature-body">
-        <div class="b-card-top">{chip(feat["category"])}<span class="b-new">Latest</span></div>
-        <h2><a href="/guides/{feat["slug"]}">{esc(feat["title"])}</a></h2>
+        <div class="b-card-top">{chip(feat["category"])}<span class="b-new"><span class="b-pulse" aria-hidden="true"></span>Latest</span></div>
+        <h2><a href="/blog/{feat["slug"]}">{esc(feat["title"])}</a></h2>
         <p>{esc(feat["dek"])}</p>
-        <div class="b-feature-foot"><span class="b-meta">{meta_line(feat)}</span><span class="b-feature-actions"><a class="b-btn" href="/guides/{feat["slug"]}">Read guide<span class="b-btn-arrow">{ARROW}</span></a>{feat_medium}</span></div>
+        <span class="b-meta">{meta_line(feat)}</span>
+        <div class="b-feature-actions"><a class="b-btn" href="/blog/{feat["slug"]}">Read article<span class="b-btn-arrow">{ARROW}</span></a>{feat_medium}</div>
       </div>
     </article>
-    <aside class="b-side" aria-label="Recent guides"><h2 class="b-side-h">Recent</h2><ul>{side_html}</ul></aside>
   </section>
 
   <section class="g-wrap g-wrap-wide b-all" aria-labelledby="all-h">
-    <div class="b-all-head"><h2 id="all-h">All guides</h2><div class="b-filters" role="group" aria-label="Filter by topic">{chips}</div></div>
+    <div class="b-all-head"><h2 id="all-h">All articles</h2><div class="b-filters" role="group" aria-label="Filter by topic">{chips}</div></div>
     <ul class="b-grid">{''.join(card(p, i < 3) for i, p in enumerate(posts))}</ul>
   </section>
 
-  <section class="g-wrap g-wrap-wide">
-    <div class="b-medium-band"><div><p class="b-eyebrow">Also on Medium</p><h2>Follow Dhow Partners on Medium</h2><p>New guides every week. Read, clap and follow along on Medium, or read them here first.</p></div><a class="b-btn b-btn-light" href="{MEDIUM_PROFILE}" target="_blank" rel="noopener">{MEDIUM_ICON}Follow on Medium</a></div>
+  <section class="g-wrap g-wrap-wide b-duo">
+    <div class="b-medium-card">
+      <span class="b-medium-logo">{MEDIUM_ICON}</span>
+      <p class="b-eyebrow">Also on Medium</p>
+      <h2>Read us on Medium</h2>
+      <p>Every article is also published on our Medium page. Follow along to get new guides each week.</p>
+      <a class="b-btn" href="{MEDIUM_PROFILE}" target="_blank" rel="noopener">Follow on Medium<span class="b-btn-arrow">{ARROW}</span></a>
+    </div>
     {HELP}
   </section>
 </main>
@@ -209,11 +232,11 @@ b.forEach(function(y){{var on=y===x;y.classList.toggle('is-on',on);y.setAttribut
 c.forEach(function(k){{k.hidden=!(f==='all'||k.getAttribute('data-cat')===f)}});}});}});}})();
 </script>
 ''' + FOOT
-    open(os.path.join(ROOT, 'guides/index.html'), 'w', encoding='utf-8').write(out)
+    open(os.path.join(ROOT, 'blog/index.html'), 'w', encoding='utf-8').write(out)
 
 
 def build_post(p, posts):
-    url = f"{SITE}/guides/{p['slug']}"
+    url = f"{SITE}/blog/{p['slug']}"
     related = [q for q in posts if q['slug'] != p['slug'] and q['category'] == p['category']]
     related += [q for q in posts if q['slug'] != p['slug'] and q not in related]
     related = related[:3]
@@ -227,7 +250,7 @@ def build_post(p, posts):
         article["sameAs"] = p['medium']
     graph = [article, {"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Dhow Partners", "item": SITE + "/"},
-        {"@type": "ListItem", "position": 2, "name": "Guides", "item": SITE + "/guides"},
+        {"@type": "ListItem", "position": 2, "name": "Blog", "item": SITE + "/blog"},
         {"@type": "ListItem", "position": 3, "name": p['title'], "item": url}]}]
     if p['ld']:
         graph += [g for g in p['ld'].get('@graph', []) if g.get('@type') == 'FAQPage']
@@ -244,7 +267,7 @@ def build_post(p, posts):
     out += f'''<main id="main" class="b-main">
   <article class="b-post">
     <header class="g-wrap b-post-head">
-      <a class="b-back" href="/guides"><span aria-hidden="true">←</span> All guides</a>
+      <a class="b-back" href="/blog"><span aria-hidden="true">←</span> Back to the blog</a>
       {chip(p["category"])}
       <h1>{esc(p["title"])}</h1>
       <p class="b-dek">{p["dek"] if not p["medium"] else esc(p["dek"])}</p>
@@ -262,22 +285,22 @@ def build_post(p, posts):
   </article>
   <section class="g-wrap g-wrap-wide">{HELP}</section>
   <section class="g-wrap g-wrap-wide b-next" aria-labelledby="next-h">
-    <div class="b-all-head"><h2 id="next-h">Read next</h2><a class="b-read" href="/guides">All guides<span aria-hidden="true">→</span></a></div>
+    <div class="b-all-head"><h2 id="next-h">Read next</h2><a class="b-read" href="/blog">All articles<span aria-hidden="true">→</span></a></div>
     <ul class="b-grid">{''.join(card(q) for q in related)}</ul>
   </section>
 </main>
 ''' + FOOT
-    open(os.path.join(ROOT, f"guides/{p['slug']}.html"), 'w', encoding='utf-8').write(out)
+    open(os.path.join(ROOT, f"blog/{p['slug']}.html"), 'w', encoding='utf-8').write(out)
 
 
 def update_sitemap(posts):
     path = os.path.join(ROOT, 'sitemap.xml')
     s = open(path, encoding='utf-8').read()
-    s = re.sub(r'\n\s*<url><loc>https://dhowpartners\.com/guides/[^<]+</loc>.*?</url>', '', s)
+    s = re.sub(r'\n\s*<url><loc>https://dhowpartners\.com/(?:guides|blog)/[^<]+</loc>.*?</url>', '', s)
     newest = max(p['date'] for p in posts)
-    s = re.sub(r'(<loc>https://dhowpartners\.com/guides</loc><lastmod>)[^<]+', lambda m: m.group(1) + newest, s)
-    block = ''.join(f'\n  <url><loc>{SITE}/guides/{p["slug"]}</loc><lastmod>{p["date"]}</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>' for p in posts)
-    s = re.sub(r'(<loc>https://dhowpartners\.com/guides</loc>.*?</url>)', lambda m: m.group(1) + block, s, count=1)
+    s = re.sub(r'(<loc>https://dhowpartners\.com/blog</loc><lastmod>)[^<]+', lambda m: m.group(1) + newest, s)
+    block = ''.join(f'\n  <url><loc>{SITE}/blog/{p["slug"]}</loc><lastmod>{p["date"]}</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>' for p in posts)
+    s = re.sub(r'(<loc>https://dhowpartners\.com/blog</loc>.*?</url>)', lambda m: m.group(1) + block, s, count=1)
     open(path, 'w', encoding='utf-8').write(s)
 
 
@@ -288,4 +311,4 @@ if __name__ == '__main__':
         build_post(p, posts)
     update_sitemap(posts)
     for p in posts:
-        print(f"{p['date']}  {p['minutes']:>2} min  /guides/{p['slug']}")
+        print(f"{p['date']}  {p['minutes']:>2} min  /blog/{p['slug']}")

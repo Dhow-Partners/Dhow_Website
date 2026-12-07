@@ -18,13 +18,13 @@
       "permanent": false
     },
     {
-      "source": "/blog",
-      "destination": "/guides",
+      "source": "/guides",
+      "destination": "/blog",
       "permanent": true
     },
     {
-      "source": "/blog/:path*",
-      "destination": "/guides",
+      "source": "/guides/:slug",
+      "destination": "/blog/:slug",
       "permanent": true
     }
   ],
