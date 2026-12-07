@@ -54,13 +54,12 @@
 .np-archive li{break-inside:avoid;display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-bottom:1px solid var(--rule);font:600 1rem/1.3 var(--serif)}
 .np-archive time{flex:none;font:400 .82rem/1.6 var(--font-text);color:var(--ink-soft)}
 .np-end{padding:2.5rem max(1.25rem,env(safe-area-inset-left)) 4.5rem}
-.np-medium{max-width:none;margin:0 0 1.25rem;text-align:center;color:var(--ink-soft)}
+.np-medium{max-width:none;margin:1.1rem 0 0;font-size:.92rem;text-align:center;color:var(--ink-soft)}
 .np-medium a{color:var(--ink);font-weight:500}
-.np-help{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.25rem 2rem;padding:1.6rem 1.8rem;border:1px solid var(--ink);border-radius:4px;background:#fff}
-.np-help h2{margin:0 0 .3rem;font:700 1.5rem/1.2 var(--serif)}
-.np-help p{margin:0;color:var(--ink-soft);max-width:58ch}
-.np-help-acts{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem}
-.np-help .np-link{color:var(--ink)}
+.np-help{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"h b" "p b";column-gap:3rem;row-gap:.35rem;align-items:center;padding:1.6rem 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink)}
+.np-help h2{grid-area:h;margin:0;font:700 clamp(1.4rem,2.4vw,1.75rem)/1.15 'Zodiak',Georgia,serif;letter-spacing:-.01em}
+.np-help p{grid-area:p;margin:0;max-width:60ch;color:var(--ink-soft)}
+.np-help .b-btn{grid-area:b}
 .np-onmedium{margin:2.5rem 0 0;padding-top:1.1rem;border-top:1px solid var(--rule);font-size:.98rem;color:var(--ink-soft)}
 .np-onmedium a{color:var(--ink);font-weight:500}
 .np-next-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:1.25rem;padding-bottom:.6rem;border-bottom:3px double var(--ink)}
@@ -183,7 +182,8 @@
   .np-col+.np-col{padding-top:1.2rem!important}
   .np-col:last-child{border-bottom:0}
   .np-archive ul{columns:1}
-  .np-help{padding:1.3rem}
+  .np-help{grid-template-columns:1fr;grid-template-areas:"h" "p" "b";row-gap:.6rem}
+  .np-help .b-btn{justify-self:start;margin-top:.4rem}
   .b-grid{grid-template-columns:1fr}
   .b-cta,.b-medium-card{padding:1.75rem 1.4rem}
   .b-medium-logo{display:none}
@@ -197,3 +197,4 @@
   .b-prose{font-size:1.04rem}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.b-post + .g-wrap .np-help{margin-top:3rem}

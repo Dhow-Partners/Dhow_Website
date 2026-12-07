@@ -15,7 +15,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://dhowpartners.com'
 MEDIUM_PROFILE = 'https://dhowpartners.medium.com'
 CALL = 'https://calendly.com/hello-dhowpartners/dhow-partners-30-minute-call'
-CSS_V = '6'
+CSS_V = '7'
 
 
 def esc(s):
@@ -138,7 +138,7 @@ FOOT = '''<footer class="f-foot"><div class="g-wrap g-wrap-wide">
 </html>
 '''
 
-HELP = f'''<aside class="np-help"><div><h2>Want it done for you?</h2><p>Our team registers your company, sets up tax and applies for your permits, with a written plan within 48 hours of a free 30-minute call.</p></div><p class="np-help-acts"><a class="b-btn" href="{CALL}" target="_blank" rel="noopener">Book a free call<span class="b-btn-arrow">{ARROW}</span></a><a class="np-link" href="/services">Our services</a></p></aside>'''
+HELP = f'''<aside class="np-help"><h2>Want it done for you?</h2><p>We register your company, set up tax and handle your permits. Book a free 30-minute call and get a written plan within 48 hours.</p><a class="b-btn" href="{CALL}" target="_blank" rel="noopener">Book a free call<span class="b-btn-arrow">{ARROW}</span></a></aside>'''
 
 
 def chip(cat):
@@ -189,8 +189,8 @@ def build_index(posts):
   </section>
 
   <section class="g-wrap g-wrap-wide np-end">
-    <p class="np-medium">Every article is also published on <a href="{MEDIUM_PROFILE}" target="_blank" rel="noopener">our Medium page</a>.</p>
     {HELP}
+    <p class="np-medium">Every article is also published on <a href="{MEDIUM_PROFILE}" target="_blank" rel="noopener">Medium</a>.</p>
   </section>
 </main>
 <script>
