@@ -15,7 +15,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://dhowpartners.com'
 MEDIUM_PROFILE = 'https://dhowpartners.medium.com'
 CALL = 'https://calendly.com/hello-dhowpartners/dhow-partners-30-minute-call'
-CSS_V = '5'
+CSS_V = '6'
 
 
 def esc(s):
@@ -138,7 +138,7 @@ FOOT = '''<footer class="f-foot"><div class="g-wrap g-wrap-wide">
 </html>
 '''
 
-HELP = f'''<aside class="b-cta"><div><p class="b-eyebrow">Want it done for you?</p><h2>One team, every step in the right order.</h2><p>Our team registers your company, sets up tax and applies for your permits. You get a written plan within 48 hours of a free 30-minute call.</p></div><p class="b-cta-actions"><a class="b-btn b-btn-light" href="{CALL}" target="_blank" rel="noopener">Book a free call<span class="b-btn-arrow">{ARROW}</span></a><a class="b-link-light" href="/services">See our services</a></p></aside>'''
+HELP = f'''<aside class="np-help"><div><h2>Want it done for you?</h2><p>Our team registers your company, sets up tax and applies for your permits, with a written plan within 48 hours of a free 30-minute call.</p></div><p class="np-help-acts"><a class="b-btn" href="{CALL}" target="_blank" rel="noopener">Book a free call<span class="b-btn-arrow">{ARROW}</span></a><a class="np-link" href="/services">Our services</a></p></aside>'''
 
 
 def chip(cat):
@@ -150,95 +150,51 @@ def meta_line(p):
 
 
 def card(p, eager=False):
-    medium = (f'<a class="b-card-medium" href="{esc(p["medium"])}" target="_blank" rel="noopener" aria-label="Read “{esc(p["title"])}” on Medium">{MEDIUM_ICON}<span>Medium</span></a>') if p['medium'] else ''
-    return f'''<li class="b-card" data-cat="{esc(p["category"])}">
-  <a class="b-card-img" href="/blog/{p["slug"]}" tabindex="-1" aria-hidden="true"><img src="{esc(p["thumb"])}" alt="" width="800" height="500" loading="{'eager' if eager else 'lazy'}" decoding="async"></a>
-  <div class="b-card-body">
-    <div class="b-card-top">{chip(p["category"])}<span class="b-meta">{meta_line(p)}</span></div>
-    <h3><a href="/blog/{p["slug"]}">{esc(p["title"])}</a></h3>
-    <p>{esc(p["dek"])}</p>
-    <div class="b-card-foot"><a class="b-read" href="/blog/{p["slug"]}">Read article<span aria-hidden="true">→</span></a>{medium}</div>
-  </div>
-</li>'''
+    return f'''<article class="np-col"><a class="np-thumb" href="/blog/{p["slug"]}" tabindex="-1" aria-hidden="true"><img src="{esc(p["thumb"])}" alt="" width="800" height="500" loading="lazy" decoding="async"></a><h3><a href="/blog/{p["slug"]}">{esc(p["title"])}</a></h3><p class="np-by"><span class="b-meta">{meta_line(p)}</span></p></article>'''
 
 
 def build_index(posts):
     feat = posts[0]
-    cats = []
-    for p in posts:
-        if p['category'] not in cats:
-            cats.append(p['category'])
-    chips = '<button type="button" class="b-filter is-on" data-f="all" aria-pressed="true">All</button>' + ''.join(
-        f'<button type="button" class="b-filter" data-f="{esc(c)}" aria-pressed="false">{esc(c)}</button>' for c in cats)
-    feat_medium = f'<a class="b-pill" href="{esc(feat["medium"])}" target="_blank" rel="noopener">{MEDIUM_ICON}Read on Medium</a>' if feat['medium'] else ''
     url = SITE + '/blog'
     ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "Blog", "name": "Dhow Partners Blog", "url": url, "description": "Plain-English guides to setting up, staying compliant and growing a business in Kenya.",
+        {"@type": "Blog", "name": "Dhow Partners Blog", "url": url, "description": "Guides to setting up and doing business in Kenya.",
          "publisher": {"@type": "Organization", "name": "Dhow Partners", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/assets/favicon-512.png"}},
          "blogPost": [{"@type": "BlogPosting", "headline": p['title'], "url": f"{SITE}/blog/{p['slug']}", "datePublished": p['date'], "image": p['og']} for p in posts]},
         {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Dhow Partners", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": url}]}]}
     out = head('Blog: Doing Business in Kenya, Company Setup, Tax & Permits | Dhow Partners',
-               'Plain-English guides to registering a company in Kenya, KRA PIN and eTIMS, work permits, data protection and business permits, from Dhow Partners in Nairobi.',
+               'Guides to registering a company in Kenya, KRA PIN and eTIMS, work permits, data protection and business permits, from Dhow Partners in Nairobi.',
                url, feat['og'], ld, og_type='website')
-    n = len(posts)
-    topics = len(cats)
+    lead, rail, row, more = posts[0], posts[1:4], posts[4:8], posts[8:]
+    lead_medium = f'<a class="np-link" href="{esc(lead["medium"])}" target="_blank" rel="noopener">Also on Medium</a>' if lead['medium'] else ''
+    more_html = ''.join(f'''<li><a href="/blog/{p["slug"]}">{esc(p["title"])}</a><time datetime="{p["date"]}">{short_date(p["date"])}</time></li>''' for p in more)
     out += f'''<main id="main" class="b-main">
-  <section class="g-wrap g-wrap-wide np" aria-label="Front page">
-    <div class="np-top">
-      <span class="np-date" data-today>{nice_date(feat["date"])}</span>
-      <span class="np-mid">Nairobi, Kenya · Est. 2026</span>
-      <span class="np-ed">Edition No. {n} · Free</span>
-    </div>
-    <header class="np-mast">
-      <p class="np-kicker">The Dhow Partners</p>
-      <h1 class="np-title">Business <span>Brief</span></h1>
-      <p class="np-sub">Plain-English guides to setting up, staying compliant and growing in Kenya and East Africa</p>
-    </header>
-    <nav class="np-sections" aria-label="Topics">{''.join(f'<a href="#all-h" data-jump="{esc(c)}">{esc(c)}</a>' for c in cats)}<a href="{MEDIUM_PROFILE}" target="_blank" rel="noopener">On Medium ↗</a></nav>
+  <section class="g-wrap g-wrap-wide np" aria-label="Blog">
+    <div class="np-top"><span data-today>{nice_date(lead["date"])}</span><span>Nairobi, Kenya</span></div>
+    <header class="np-mast"><h1 class="np-title">The Dhow Partners Blog</h1></header>
+    <p class="np-sub">Guides to setting up and doing business in Kenya</p>
 
     <div class="np-front">
       <article class="np-lead">
-        <p class="np-label">{esc(feat["category"])} · <span>Latest</span></p>
-        <h2><a href="/blog/{feat["slug"]}">{esc(feat["title"])}</a></h2>
-        <p class="np-dek">{esc(feat["dek"])}</p>
-        <p class="np-by">By Dhow Partners · <span class="b-meta">{meta_line(feat)}</span></p>
-        <a class="np-img" href="/blog/{feat["slug"]}" tabindex="-1" aria-hidden="true"><img src="{esc(feat["cover"])}" alt="" width="1600" height="900" fetchpriority="high" decoding="async"></a>
-        <div class="np-acts"><a class="b-btn" href="/blog/{feat["slug"]}">Read the full story<span class="b-btn-arrow">{ARROW}</span></a>{feat_medium}</div>
+        <a class="np-img" href="/blog/{lead["slug"]}" tabindex="-1" aria-hidden="true"><img src="{esc(lead["cover"])}" alt="" width="1600" height="900" fetchpriority="high" decoding="async"></a>
+        <h2><a href="/blog/{lead["slug"]}">{esc(lead["title"])}</a></h2>
+        <p class="np-dek">{esc(lead["dek"])}</p>
+        <p class="np-by"><span class="b-meta">{meta_line(lead)}</span></p>
+        <p class="np-acts"><a class="np-more" href="/blog/{lead["slug"]}">Read the article</a>{lead_medium}</p>
       </article>
-      <div class="np-rail">
-        {''.join(f'''<article class="np-story"><p class="np-label">{esc(p["category"])}</p><h3><a href="/blog/{p["slug"]}">{esc(p["title"])}</a></h3><p>{esc(strip_tags(p["dek"]))}</p><p class="np-by"><span class="b-meta">{meta_line(p)}</span></p></article>''' for p in posts[1:4])}
-      </div>
+      <div class="np-rail">{''.join(f'''<article class="np-story"><h3><a href="/blog/{p["slug"]}">{esc(p["title"])}</a></h3><p>{esc(strip_tags(p["dek"]))}</p><p class="np-by"><span class="b-meta">{meta_line(p)}</span></p></article>''' for p in rail)}</div>
     </div>
 
-    <div class="np-row">
-      {''.join(f'''<article class="np-col"><a class="np-thumb" href="/blog/{p["slug"]}" tabindex="-1" aria-hidden="true"><img src="{esc(p["thumb"])}" alt="" width="800" height="500" loading="lazy" decoding="async"></a><p class="np-label">{esc(p["category"])}</p><h3><a href="/blog/{p["slug"]}">{esc(p["title"])}</a></h3><p class="np-by"><span class="b-meta">{meta_line(p)}</span></p></article>''' for p in posts[4:7])}
-      <aside class="np-col np-brief"><p class="np-brief-h">In brief</p><ol>{''.join(f'''<li><a href="/blog/{p["slug"]}">{esc(p["title"])}</a></li>''' for p in posts[7:])}</ol><p class="np-quote">“One point of contact. Every step in the right order.”</p></aside>
-    </div>
+    <div class="np-row">{''.join(card(p) for p in row)}</div>
+    {f'<div class="np-archive"><h2>More articles</h2><ul>{more_html}</ul></div>' if more else ''}
   </section>
 
-  <section class="g-wrap g-wrap-wide b-all" aria-labelledby="all-h">
-    <div class="b-all-head"><h2 id="all-h">Every article</h2><div class="b-filters" role="group" aria-label="Filter by topic">{chips}</div></div>
-    <ul class="b-grid">{''.join(card(p) for p in posts)}</ul>
-  </section>
-
-  <section class="g-wrap g-wrap-wide b-duo">
-    <div class="b-medium-card">
-      <span class="b-medium-logo">{MEDIUM_ICON}</span>
-      <p class="b-eyebrow">Also on Medium</p>
-      <h2>Read us on Medium</h2>
-      <p>Every article is also published on our Medium page. Follow along to get new guides each week.</p>
-      <a class="b-btn" href="{MEDIUM_PROFILE}" target="_blank" rel="noopener">Follow on Medium<span class="b-btn-arrow">{ARROW}</span></a>
-    </div>
+  <section class="g-wrap g-wrap-wide np-end">
+    <p class="np-medium">Every article is also published on <a href="{MEDIUM_PROFILE}" target="_blank" rel="noopener">our Medium page</a>.</p>
     {HELP}
   </section>
 </main>
 <script>
-(function(){{var b=document.querySelectorAll('.b-filter'),c=document.querySelectorAll('.b-grid .b-card');
-b.forEach(function(x){{x.addEventListener('click',function(){{var f=x.getAttribute('data-f');
-b.forEach(function(y){{var on=y===x;y.classList.toggle('is-on',on);y.setAttribute('aria-pressed',on)}});
-c.forEach(function(k){{k.hidden=!(f==='all'||k.getAttribute('data-cat')===f)}});}});}});
-document.querySelectorAll('[data-jump]').forEach(function(a){{a.addEventListener('click',function(){{var t=document.querySelector('.b-filter[data-f="'+a.getAttribute('data-jump')+'"]');if(t)t.click();}});}});
-var d=document.querySelector('[data-today]');if(d){{try{{d.textContent=new Date().toLocaleDateString('en-GB',{{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Nairobi'}})}}catch(e){{}}}}}})();
+var d=document.querySelector('[data-today]');if(d){{try{{d.textContent=new Date().toLocaleDateString('en-GB',{{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Nairobi'}})}}catch(e){{}}}}
 </script>
 ''' + FOOT
     open(os.path.join(ROOT, 'blog/index.html'), 'w', encoding='utf-8').write(out)
@@ -265,7 +221,7 @@ def build_post(p, posts):
         graph += [g for g in p['ld'].get('@graph', []) if g.get('@type') == 'FAQPage']
     ld = {"@context": "https://schema.org", "@graph": graph}
     medium_top = f'<a class="b-pill" href="{esc(p["medium"])}" target="_blank" rel="noopener">{MEDIUM_ICON}Read on Medium</a>' if p['medium'] else ''
-    medium_box = (f'<aside class="b-onmedium">{MEDIUM_ICON}<p><b>Prefer Medium?</b> This guide is also published on our Medium page, where you can clap, highlight and follow for new guides.</p><a class="b-btn" href="{esc(p["medium"])}" target="_blank" rel="noopener">Read on Medium<span class="b-btn-arrow">{ARROW}</span></a></aside>') if p['medium'] else ''
+    medium_box = (f'<p class="np-onmedium">This article is also published on Medium. <a href="{esc(p["medium"])}" target="_blank" rel="noopener">Read it on Medium</a></p>') if p['medium'] else ''
     note = '' if p['medium'] else '<p class="g-note">Prices may not be exact. Check the official portal before you pay.</p>'
     body = p['body']
     # Medium articles: give the Sources list its own small style
@@ -277,7 +233,6 @@ def build_post(p, posts):
   <article class="b-post">
     <header class="g-wrap b-post-head">
       <a class="b-back" href="/blog"><span aria-hidden="true">←</span> Back to the blog</a>
-      {chip(p["category"])}
       <h1>{esc(p["title"])}</h1>
       <p class="b-dek">{p["dek"] if not p["medium"] else esc(p["dek"])}</p>
       <div class="b-byline">
@@ -294,8 +249,8 @@ def build_post(p, posts):
   </article>
   <section class="g-wrap g-wrap-wide">{HELP}</section>
   <section class="g-wrap g-wrap-wide b-next" aria-labelledby="next-h">
-    <div class="b-all-head"><h2 id="next-h">Read next</h2><a class="b-read" href="/blog">All articles<span aria-hidden="true">→</span></a></div>
-    <ul class="b-grid">{''.join(card(q) for q in related)}</ul>
+    <div class="np-next-head"><h2 id="next-h">Read next</h2><a class="np-link" href="/blog">All articles</a></div>
+    <div class="np-row np-row-3">{''.join(card(q) for q in related)}</div>
   </section>
 </main>
 ''' + FOOT
