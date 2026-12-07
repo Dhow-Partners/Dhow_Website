@@ -77,6 +77,8 @@ details[open] .faq-plus{transform:rotate(45deg);background:#00846D}
 }
 @media (max-width:399px){.wrap{width:calc(100% - 40px)}.plans{margin:0 -20px;padding:12px 20px 44px;scroll-padding:0 20px}}
 @media (prefers-reduced-motion: reduce){.c3d,.c3d:hover,.bcard,.bcard:hover{transition:none;transform:none}}
+@keyframes promoFade{from{opacity:0}to{opacity:1}}
+@keyframes promoRise{from{opacity:0;transform:translateY(24px) scale(0.97)}to{opacity:1;transform:none}}
 </style>
 </helmet>
 <div style="--ground:#EBEFF2;--ground-2:#F5F7F9;--mint:#EEF3F1;--card:#FFFFFF;--ink:#00395F;--ink-soft:#4A6478;--rule:#DDE4EA;--green:#00846D;--green-soft:#63B8A8;--error:#A3221F;--font-display:'Cabinet Grotesk','Schibsted Grotesk',system-ui,sans-serif;--font-text:'Switzer','Inter',system-ui,sans-serif;--slab:inset 0 1px 0 #FFFFFF,0 7px 0 -1px #D3DEE5,0 9px 2px -1px rgba(0,57,95,0.08),0 22px 34px -14px rgba(0,57,95,0.22),0 46px 70px -34px rgba(0,57,95,0.30);background: #FFFFFF; min-height: 100vh; overflow-x: clip; font-family: var(--font-text); color: var(--ink)">
@@ -437,6 +439,15 @@ details[open] .faq-plus{transform:rotate(45deg);background:#00846D}
       </div>
     </div>
   </sc-if>
+
+  <sc-if value="{{ showPromo }}" hint-placeholder-val="{{ false }}">
+    <div role="dialog" aria-modal="true" aria-label="Dhow Partners Membership" onClick="{{ promoBackdrop }}" style="position:fixed;inset:0;z-index:140;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,26,44,0.74);animation:promoFade 260ms ease-out">
+      <div style="position:relative;width:min(420px,calc(100vw - 48px),calc((100vh - 96px) * 0.5625));animation:promoRise 380ms cubic-bezier(0.22,1,0.36,1)">
+        <a href="#apply" onClick="{{ promoGo }}" aria-label="Apply for Dhow Partners Membership" style="display:block;border-radius:20px;overflow:hidden;box-shadow:0 30px 80px -20px rgba(0,0,0,0.65)"><img src="/assets/membership-open.webp" alt="Applications are open. Dhow Partners Membership, spaces are limited. Deadline Wednesday 13 January 2027. Apply now." width="900" height="1600" style="display:block;width:100%;height:auto"></a>
+        <button type="button" data-promo-close onClick="{{ closePromo }}" aria-label="Close" style="position:absolute;top:-16px;right:-16px;width:48px;height:48px;border-radius:999px;border:0;background:#FFFFFF;color:#00395F;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,0.4)" style-focus="outline:3px solid #63B8A8;outline-offset:3px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+      </div>
+    </div>
+  </sc-if>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7800}}'>
@@ -447,7 +458,7 @@ class Component extends DCLogic {
     let host = '';
     try { host = window.location.hostname || ''; } catch (err) {}
     this._live = /(^|\.)dhowpartners\.com$|\.vercel\.app$|\.netlify\.app$|\.github\.io$|^localhost$|^127\.0\.0\.1$/.test(host);
-    this.state = { plan: '', sent: false, wd: 0, pIdx: 0, m: vw0 < 860, xs: vw0 < 400, lg: vw0 >= 1200, menu: false, open: {}, cookie: this.readConsent(), cookieOpen: false };
+    this.state = { plan: '', sent: false, wd: 0, pIdx: 0, m: vw0 < 860, xs: vw0 < 400, lg: vw0 >= 1200, menu: false, open: {}, cookie: this.readConsent(), cookieOpen: false, promo: false };
   }
   componentDidMount() {
     this._rz = () => { const vw = window.innerWidth || 1200; const m = vw < 860, xs = vw < 400, lg = vw >= 1200; if (m !== this.state.m || xs !== this.state.xs || lg !== this.state.lg) { this.setState({ m: m, xs: xs, lg: lg }); setTimeout(() => this.initStage(), 120); } if (!m && this.state.menu) { try { document.body.style.overflow = ''; } catch (e) {} this.setState({ menu: false }); } };
@@ -456,16 +467,46 @@ class Component extends DCLogic {
     this._initT = setTimeout(() => this.initStage(), 200);
     try { document.documentElement.lang = 'en-GB'; } catch (e) {}
     if (this.state.cookie === 'accepted') this.loadGA();
+    this._ps = () => this.maybePromo();
+    window.addEventListener('scroll', this._ps, { passive: true });
+    this._pk = (e) => { if (e.key === 'Escape' && this.state.promo) this.closePromo(); };
+    window.addEventListener('keydown', this._pk);
   }
   componentWillUnmount() {
     try {
       window.removeEventListener('resize', this._rz);
+      if (this._ps) window.removeEventListener('scroll', this._ps);
+      if (this._pk) window.removeEventListener('keydown', this._pk);
       document.body.style.overflow = '';
       if (this._pu) window.removeEventListener('pointerup', this._pu);
       if (this._pInt) clearInterval(this._pInt);
       if (this._io) this._io.disconnect();
       clearTimeout(this._initT);
     } catch (e) {}
+  }
+  // "Applications are open" pop-up: only on this page, once per visit, after scrolling, until 31 December 2026 (Nairobi).
+  promoActive() { return this._live && Date.now() < Date.UTC(2026, 11, 31, 21, 0, 0); }
+  maybePromo() {
+    const s = this.state;
+    if (s.promo || this._promoDone || !this.promoActive()) return;
+    if (s.cookie === null || s.cookieOpen || s.menu) return;
+    let seen = false;
+    try { seen = sessionStorage.getItem('dp-membership-popup') === 'seen'; } catch (e) {}
+    if (seen) { this._promoDone = true; return; }
+    const y = window.scrollY || document.documentElement.scrollTop || 0;
+    if (y < (window.innerHeight || 800) * 0.5) return;
+    this._promoDone = true;
+    this._promoFocus = document.activeElement;
+    try { document.body.style.overflow = 'hidden'; } catch (e) {}
+    this.setState({ promo: true });
+    setTimeout(() => { try { const b = document.querySelector('[data-promo-close]'); if (b) b.focus(); } catch (e) {} }, 60);
+    this.trackEv('membership_popup_view', { page: 'apply' });
+  }
+  closePromo() {
+    try { sessionStorage.setItem('dp-membership-popup', 'seen'); } catch (e) {}
+    try { document.body.style.overflow = ''; } catch (e) {}
+    this.setState({ promo: false });
+    try { if (this._promoFocus && this._promoFocus.focus) this._promoFocus.focus(); } catch (e) {}
   }
   readConsent() { try { const v = localStorage.getItem('dp-cookie-consent'); return (v === 'accepted' || v === 'declined') ? v : null; } catch (e) { return null; } }
   setConsent(v) { try { localStorage.setItem('dp-cookie-consent', v); } catch (e) {} this.setState({ cookie: v, cookieOpen: false }); if (v === 'accepted') this.loadGA(); else if (window.gtag) window.gtag('consent', 'update', { analytics_storage: 'denied' }); }
@@ -576,6 +617,15 @@ class Component extends DCLogic {
     const tabs = wdData.map((d, i) => ({ t: d.t, pressed: i === wi ? 'true' : 'false', on: () => this.setState({ wd: i }), style: 'flex:1 1 0;min-width:0;max-width:240px;min-height:54px;padding:0 10px;border-radius:999px;cursor:pointer;font:500 clamp(1rem,1.6vw,1.1875rem) var(--font-text);transition:background 240ms,color 240ms;border:1.5px solid #00395F;' + (i === wi ? 'background:#63B8A8;color:#00395F;' : 'background:#00395F;color:#FFFFFF;') }));
 
     return {
+      showPromo: !!s.promo,
+      closePromo: () => this.closePromo(),
+      promoBackdrop: (e) => { if (e && e.target === e.currentTarget) this.closePromo(); },
+      promoGo: (e) => {
+        try { if (e && e.preventDefault) e.preventDefault(); } catch (err) {}
+        this.closePromo();
+        this.trackEv('membership_popup_click', { page: 'apply' });
+        setTimeout(() => { try { const t = document.getElementById('apply'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) {} }, 30);
+      },
       plan: s.plan || '',
       sent: !!s.sent,
       notSent: !s.sent,

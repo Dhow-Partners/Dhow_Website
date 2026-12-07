@@ -619,7 +619,8 @@ class Component extends DCLogic {
   gaId(){ return 'G-RQ47K2QC7H'; }
   readConsent(){ try{ const v=localStorage.getItem('dp-cookie-consent'); return (v==='accepted'||v==='declined')?v:null; }catch(e){ return null; } }
   memberPhase(){ const t=Date.now(); if(t<Date.UTC(2026,10,8,21,0,0)) return 'soon'; if(t<Date.UTC(2027,0,13,21,0,0)) return 'open'; return 'closed'; }
-  promoActive(){ return Date.now()<Date.UTC(2027,0,11,21,0,0); }
+  // The membership pop-up now shows only on the Membership page (apply.dc.html), so it is off here.
+  promoActive(){ return false; }
   maybePromo(){ const s=this.state; if(s.promo||this._promoDone) return; if(!this.promoActive()) return; if(s.cookie===null||s.cookieOpen||s.menu) return; if(['home','services','about','contact','work'].indexOf(s.page)<0) return; let seen=false; try{ seen=sessionStorage.getItem('dp-membership-popup')==='seen'; }catch(e){} if(seen){ this._promoDone=true; return; } const y=window.scrollY||document.documentElement.scrollTop||0; const h=window.innerHeight||800; if(y<h*0.5) return; this._promoDone=true; this._promoFocus=document.activeElement; try{ document.body.style.overflow='hidden'; }catch(e){} this.setState({promo:true}); setTimeout(()=>{ try{ const b=document.querySelector('[data-promo-close]'); if(b) b.focus(); }catch(e){} },60); this.track('membership_popup_view',{page:s.page}); }
   closePromo(){ try{ sessionStorage.setItem('dp-membership-popup','seen'); }catch(e){} try{ document.body.style.overflow=''; }catch(e){} this.setState({promo:false}); try{ if(this._promoFocus&&this._promoFocus.focus) this._promoFocus.focus(); }catch(e){} }
   setConsent(v){ try{ localStorage.setItem('dp-cookie-consent',v); }catch(e){} this.setState({cookie:v,cookieOpen:false}); if(v==='accepted'){ this.loadGA(); this.trackView(); } else if(window.gtag){ window.gtag('consent','update',{analytics_storage:'denied'}); } }
