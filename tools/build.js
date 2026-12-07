@@ -48,7 +48,7 @@ const PAGES = [
   { route: '/privacy', source: 'site', out: 'privacy.html', crumb: 'Privacy policy' },
   { route: '/terms', source: 'site', out: 'terms.html', crumb: 'Terms and agreement' },
   { route: '/refunds', source: 'site', out: 'refunds.html', crumb: 'Refund policy' },
-  { route: '/apply', source: 'apply', out: 'apply.html', crumb: 'Membership' },
+  { route: '/apply', source: 'apply', out: 'apply.html', crumb: 'Membership', faq: true },
 ];
 
 const TYPES = {
@@ -93,13 +93,33 @@ function parseSource(text, file) {
   return { head: head.trim(), css: css.join('\n\n'), ld, tpl: tpl.trim(), dcScript };
 }
 
-// One JSON-LD block per page: the shared graph, page-only items, and a breadcrumb.
-function structuredData(ld, page) {
+// The questions and answers exactly as they appear on the built page (<details><summary>Q</summary><p>A</p></details>),
+// so the FAQ data can never drift from what visitors read.
+function faqFromHtml(html) {
+  const text = (h) => h.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&#x27;/g, "'")
+    .replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
+  const out = [];
+  const re = /<details[^>]*>\s*<summary[^>]*>([\s\S]*?)<\/summary>\s*<p[^>]*>([\s\S]*?)<\/p>\s*<\/details>/g;
+  let m;
+  while ((m = re.exec(html))) { const q = text(m[1]), a = text(m[2]); if (q && a) out.push({ q, a }); }
+  return out;
+}
+
+// One JSON-LD block per page: the shared graph, page-only items, the page's own FAQ, and a breadcrumb.
+function structuredData(ld, page, html) {
   const graph = [];
   for (const item of ld) {
     if (item.only && item.only !== page.route) continue;
     const d = item.data;
     for (const node of (d['@graph'] || [d])) { const n = { ...node }; delete n['@context']; graph.push(n); }
+  }
+  if (page.faq) {
+    const faqs = faqFromHtml(html || '');
+    if (!faqs.length) throw new Error(page.route + ': expected questions and answers on the page, found none');
+    graph.push({
+      '@type': 'FAQPage', '@id': SITE + page.route + '#faq',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    });
   }
   if (page.crumb) {
     graph.push({
@@ -285,10 +305,14 @@ function minifiedRuntime() {
       '<meta name="viewport" content="width=device-width, initial-scale=1">',
       pageHead(data.meta, page),
       src.head,
-      structuredData(src.ld, page),
+      // Pages whose source has no company data of its own (Membership) get the shared company graph from the main site.
+      structuredData(src.ld.length ? src.ld : parsed.site.ld.filter((x) => !x.only), page, data.html),
       '<link rel="stylesheet" href="' + files[page.source].css + '">',
       '<noscript><link rel="stylesheet" href="' + preCssUrl + '"></noscript>',
       '<script src="' + runtimeUrl + '" defer></script>',
+      // Start fetching React (served from our own site) straight away, alongside the runtime that uses it.
+      '<link rel="preload" as="script" href="/assets/vendor/react-18.3.1.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous">',
+      '<link rel="preload" as="script" href="/assets/vendor/react-dom-18.3.1.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous">',
       '</head>',
       '<body>',
       '<div id="dc-prerender" data-css="' + preCssUrl + '">' + data.html + '</div>',

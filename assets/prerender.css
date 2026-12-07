@@ -123,7 +123,6 @@
 .p1lrnpb0{display: inline-block; width: 0.5em; height: 0.5em; border-radius: 50%; background: rgb(255, 255, 255); margin: 0px 0.035em; transform: translateY(0.012em);}
 .p1m44qna{display: block; flex: 0 0 auto;}
 .p1m5id34{position: relative; aspect-ratio: 16 / 6; border-radius: var(--r-sm); overflow: hidden; background: rgb(12, 58, 94);}
-.p1mj11hx{display: flex; align-items: center; gap: 14px; padding: 12px 14px; border: 1px solid var(--rule); border-radius: var(--r-input);}
 .p1mufm2q{position: relative; color: var(--ink); text-decoration: none; font: 500 1.0625rem var(--font-text); transition: color 320ms;}
 .p1mx725z{box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 24px; width: min(1340px, 100% - 80px); height: 68px; margin: 14px auto 0px; padding: 0px 10px 0px 24px; background: rgb(255, 255, 255); border: 1px solid rgb(225, 232, 236); border-radius: 20px; box-shadow: rgba(0, 57, 95, 0.28) 0px 12px 32px -14px, rgba(0, 57, 95, 0.06) 0px 2px 6px; pointer-events: auto;}
 .p1myw3p2{width: min(1340px, 100% - 80px); margin: 0px auto; padding: 0px;}
@@ -311,6 +310,7 @@
 .ppdgji7{display: flex; align-items: center; gap: 14px; padding: 12px 14px; border: 1px solid var(--rule); border-radius: var(--r-input); text-decoration: none; transition: border-color 160ms;}
 .ppqgi8h{grid-area: 1 / 1; place-self: stretch center; position: relative; margin: 0px; width: clamp(300px, 29vw, 24rem); background: var(--card); border-radius: 24px; padding: 32px 30px 34px; display: flex; flex-direction: column; align-items: center; text-align: center; cursor: pointer; user-select: none; transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 800ms, opacity 600ms; transform: translateX(0px) scale(1); z-index: 3; --tO: 1; box-shadow: rgba(0, 57, 95, 0.05) 0px 2px 4px, rgba(0, 57, 95, 0.38) 0px 30px 60px -24px;}
 .pq62poy{display: flex; flex-direction: column; align-items: center; text-align: center;}
+.pqeauwv{display: block; margin-top: 3px; color: var(--ink-soft); font: 400 0.875rem/1.4 var(--font-text);}
 .pqfmgbp{display: block; margin: 26px auto 0px; color: rgb(62, 85, 104); font: 400 clamp(1.25rem,1.7vw,1.5rem)/1.5 var(--font-text); letter-spacing: normal; max-width: 34ch; text-wrap: balance;}
 .pr12yhj{margin-top: 32px; display: flex; justify-content: center;}
 .pr3etn2{text-align: center;}
