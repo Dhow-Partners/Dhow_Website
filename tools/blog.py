@@ -15,7 +15,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://dhowpartners.com'
 MEDIUM_PROFILE = 'https://dhowpartners.medium.com'
 CALL = 'https://calendly.com/hello-dhowpartners/dhow-partners-30-minute-call'
-CSS_V = '4'
+CSS_V = '5'
 
 
 def esc(s):
@@ -101,7 +101,7 @@ def head(title, desc, url, image, ld, og_type='article', extra=''):
 <link rel="alternate" type="application/rss+xml" title="Dhow Partners on Medium" href="{MEDIUM_PROFILE}/feed">
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://miro.medium.com">
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&f[]=switzer@400,500&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&f[]=switzer@400,500&f[]=zodiak@400,700,800&display=swap">
 <link rel="stylesheet" href="/assets/guide.css?v={CSS_V}">
 <link rel="stylesheet" href="/assets/blog.css?v={CSS_V}">
 {extra}<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
@@ -183,35 +183,42 @@ def build_index(posts):
     n = len(posts)
     topics = len(cats)
     out += f'''<main id="main" class="b-main">
-  <section class="g-wrap g-wrap-wide b-hero">
-    <div class="b-hero-row">
-      <div>
-        <p class="b-eyebrow">The Dhow Partners blog</p>
-        <h1>Doing business in Kenya, <span>explained.</span></h1>
+  <section class="g-wrap g-wrap-wide np" aria-label="Front page">
+    <div class="np-top">
+      <span class="np-date" data-today>{nice_date(feat["date"])}</span>
+      <span class="np-mid">Nairobi, Kenya · Est. 2026</span>
+      <span class="np-ed">Edition No. {n} · Free</span>
+    </div>
+    <header class="np-mast">
+      <p class="np-kicker">The Dhow Partners</p>
+      <h1 class="np-title">Business <span>Brief</span></h1>
+      <p class="np-sub">Plain-English guides to setting up, staying compliant and growing in Kenya and East Africa</p>
+    </header>
+    <nav class="np-sections" aria-label="Topics">{''.join(f'<a href="#all-h" data-jump="{esc(c)}">{esc(c)}</a>' for c in cats)}<a href="{MEDIUM_PROFILE}" target="_blank" rel="noopener">On Medium ↗</a></nav>
+
+    <div class="np-front">
+      <article class="np-lead">
+        <p class="np-label">{esc(feat["category"])} · <span>Latest</span></p>
+        <h2><a href="/blog/{feat["slug"]}">{esc(feat["title"])}</a></h2>
+        <p class="np-dek">{esc(feat["dek"])}</p>
+        <p class="np-by">By Dhow Partners · <span class="b-meta">{meta_line(feat)}</span></p>
+        <a class="np-img" href="/blog/{feat["slug"]}" tabindex="-1" aria-hidden="true"><img src="{esc(feat["cover"])}" alt="" width="1600" height="900" fetchpriority="high" decoding="async"></a>
+        <div class="np-acts"><a class="b-btn" href="/blog/{feat["slug"]}">Read the full story<span class="b-btn-arrow">{ARROW}</span></a>{feat_medium}</div>
+      </article>
+      <div class="np-rail">
+        {''.join(f'''<article class="np-story"><p class="np-label">{esc(p["category"])}</p><h3><a href="/blog/{p["slug"]}">{esc(p["title"])}</a></h3><p>{esc(strip_tags(p["dek"]))}</p><p class="np-by"><span class="b-meta">{meta_line(p)}</span></p></article>''' for p in posts[1:4])}
       </div>
-      <div class="b-hero-side">
-        <p class="b-hero-lead">Step-by-step guides to company setup, tax, permits and compliance, written by the team that does this work every week. Every fact links to an official source.</p>
-        <ul class="b-stats"><li><b>{n}</b><span>guides</span></li><li><b>{topics}</b><span>topics</span></li><li><b>Weekly</b><span>new articles</span></li></ul>
-      </div>
+    </div>
+
+    <div class="np-row">
+      {''.join(f'''<article class="np-col"><a class="np-thumb" href="/blog/{p["slug"]}" tabindex="-1" aria-hidden="true"><img src="{esc(p["thumb"])}" alt="" width="800" height="500" loading="lazy" decoding="async"></a><p class="np-label">{esc(p["category"])}</p><h3><a href="/blog/{p["slug"]}">{esc(p["title"])}</a></h3><p class="np-by"><span class="b-meta">{meta_line(p)}</span></p></article>''' for p in posts[4:7])}
+      <aside class="np-col np-brief"><p class="np-brief-h">In brief</p><ol>{''.join(f'''<li><a href="/blog/{p["slug"]}">{esc(p["title"])}</a></li>''' for p in posts[7:])}</ol><p class="np-quote">“One point of contact. Every step in the right order.”</p></aside>
     </div>
   </section>
 
-  <section class="g-wrap g-wrap-wide" aria-label="Latest article">
-    <article class="b-feature">
-      <a class="b-feature-img" href="/blog/{feat["slug"]}" tabindex="-1" aria-hidden="true"><img src="{esc(feat["cover"])}" alt="" width="1600" height="900" fetchpriority="high" decoding="async"></a>
-      <div class="b-feature-body">
-        <div class="b-card-top">{chip(feat["category"])}<span class="b-new"><span class="b-pulse" aria-hidden="true"></span>Latest</span></div>
-        <h2><a href="/blog/{feat["slug"]}">{esc(feat["title"])}</a></h2>
-        <p>{esc(feat["dek"])}</p>
-        <span class="b-meta">{meta_line(feat)}</span>
-        <div class="b-feature-actions"><a class="b-btn" href="/blog/{feat["slug"]}">Read article<span class="b-btn-arrow">{ARROW}</span></a>{feat_medium}</div>
-      </div>
-    </article>
-  </section>
-
   <section class="g-wrap g-wrap-wide b-all" aria-labelledby="all-h">
-    <div class="b-all-head"><h2 id="all-h">All articles</h2><div class="b-filters" role="group" aria-label="Filter by topic">{chips}</div></div>
-    <ul class="b-grid">{''.join(card(p, i < 3) for i, p in enumerate(posts))}</ul>
+    <div class="b-all-head"><h2 id="all-h">Every article</h2><div class="b-filters" role="group" aria-label="Filter by topic">{chips}</div></div>
+    <ul class="b-grid">{''.join(card(p) for p in posts)}</ul>
   </section>
 
   <section class="g-wrap g-wrap-wide b-duo">
@@ -229,7 +236,9 @@ def build_index(posts):
 (function(){{var b=document.querySelectorAll('.b-filter'),c=document.querySelectorAll('.b-grid .b-card');
 b.forEach(function(x){{x.addEventListener('click',function(){{var f=x.getAttribute('data-f');
 b.forEach(function(y){{var on=y===x;y.classList.toggle('is-on',on);y.setAttribute('aria-pressed',on)}});
-c.forEach(function(k){{k.hidden=!(f==='all'||k.getAttribute('data-cat')===f)}});}});}});}})();
+c.forEach(function(k){{k.hidden=!(f==='all'||k.getAttribute('data-cat')===f)}});}});}});
+document.querySelectorAll('[data-jump]').forEach(function(a){{a.addEventListener('click',function(){{var t=document.querySelector('.b-filter[data-f="'+a.getAttribute('data-jump')+'"]');if(t)t.click();}});}});
+var d=document.querySelector('[data-today]');if(d){{try{{d.textContent=new Date().toLocaleDateString('en-GB',{{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Nairobi'}})}}catch(e){{}}}}}})();
 </script>
 ''' + FOOT
     open(os.path.join(ROOT, 'blog/index.html'), 'w', encoding='utf-8').write(out)
