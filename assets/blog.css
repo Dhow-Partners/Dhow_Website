@@ -175,12 +175,27 @@
   .b-hero-row{grid-template-columns:1fr;gap:1rem}
 }
 @media (max-width:640px){
-  .np{border-radius:0;border-left:0;border-right:0;margin-top:.75rem}
+  .np{border-radius:0;border-left:0;border-right:0;margin-top:.75rem;padding:1rem 1.1rem 1.5rem}
+  .np-top{font-size:.78rem;padding-bottom:.5rem}
+  .np-mast{padding:.85rem 0 .7rem}
+  .np-title{font-size:clamp(1.7rem,8.6vw,2.4rem);line-height:1.02;letter-spacing:-.02em}
+  .np-sub{font-size:.9rem;margin-top:.55rem}
+  .np-front{margin-top:.9rem;padding:1.1rem 0}
+  .np-img{margin-bottom:.9rem}
+  .np-lead h2{font-size:1.65rem;line-height:1.12;margin-bottom:.5rem}
+  .np-dek{font-size:1rem;line-height:1.5}
+  .np-story h3{font-size:1.2rem}
+  .np-col h3{font-size:1.1rem}
+  .b-post-head h1{font-size:1.9rem;line-height:1.1}
+  .b-dek{font-size:1.05rem}
   .np-top span+span{display:none}.np-top{justify-content:center}
-  .np-row,.np-row-3{grid-template-columns:1fr;margin:0}
+  .np-row,.np-row-3{grid-template-columns:1fr;margin:0;row-gap:0}
   .np-col{padding:0 0 1.2rem!important;border-left:0!important;border-bottom:1px solid var(--rule)}
   .np-col+.np-col{padding-top:1.2rem!important}
   .np-col:last-child{border-bottom:0}
+  .np-col{display:grid;grid-template-columns:112px 1fr;grid-template-rows:auto 1fr;column-gap:.9rem;align-items:start}
+  .np-thumb{grid-row:1 / span 2;margin:0;aspect-ratio:4/3}
+  .np-col h3{font-size:1.05rem;margin-bottom:.3rem}
   .np-archive ul{columns:1}
   .np-help{grid-template-columns:1fr;grid-template-areas:"h" "p" "b";row-gap:.6rem}
   .np-help .b-btn{justify-self:start;margin-top:.4rem}
