@@ -17,3 +17,4 @@ node_modules/
 # Hosting tool folders
 .vercel/
 .netlify/
+__pycache__/

@@ -19,8 +19,13 @@
     },
     {
       "source": "/blog",
-      "destination": "https://medium.com/@dhowpartners",
-      "permanent": false
+      "destination": "/guides",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:path*",
+      "destination": "/guides",
+      "permanent": true
     }
   ],
   "headers": [
@@ -46,7 +51,7 @@
       ]
     },
     {
-      "source": "/(src|tools)/(.*)",
+      "source": "/(src|tools|content)/(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",

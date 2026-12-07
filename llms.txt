@@ -18,9 +18,16 @@ Dhow Partners Ltd is based in Nairobi, Kenya. Clients deal with one named contac
 - [Blog (Medium)](https://medium.com/@dhowpartners)
 
 ## Guides
-- [How to register a company in Kenya](https://dhowpartners.com/guides/company-registration-kenya): BRS eCitizen steps, KES 10,650 fee, 3–5 days, after incorporation
-- [How to get a KRA PIN](https://dhowpartners.com/guides/kra-pin-registration): iTax steps for individuals, companies and foreigners
-- [Business permit in Nairobi](https://dhowpartners.com/guides/business-permit-nairobi): the Unified Business Permit, requirements, renewal
+- [All guides](https://dhowpartners.com/guides): plain-English guides to doing business in Kenya
+- [Does Your Business Need to Register With Kenya’s Data Protection Commissioner?](https://dhowpartners.com/guides/data-protection-registration-kenya): Probably yes.
+- [KRA PIN and eTIMS: What Every New Company in Kenya Must Know](https://dhowpartners.com/guides/kra-pin-etims-new-company-kenya): Your tax set-up starts on the day you register.
+- [How to register a company in Kenya](https://dhowpartners.com/guides/company-registration-kenya): Every company in Kenya is registered online with the Business Registration Service (BRS) on eCitizen.
+- [How to get a business permit in Nairobi](https://dhowpartners.com/guides/business-permit-nairobi): Every business operating in Nairobi needs a county business permit.
+- [How to get a KRA PIN](https://dhowpartners.com/guides/kra-pin-registration): A KRA PIN is your tax identification number in Kenya.
+- [Work Permits in Kenya: A Plain Guide for Foreign Staff and Investors](https://dhowpartners.com/guides/work-permit-kenya): Which permit you need, what it costs, what immigration asks for, and the rules every employer needs to know.
+- [9 Mistakes Foreign Companies Make When Entering Kenya](https://dhowpartners.com/guides/mistakes-foreign-companies-entering-kenya): None of them is about strategy.
+- [How to Set Up a Company in Kenya as a Foreign Investor](https://dhowpartners.com/guides/company-setup-kenya-foreign-investor): The steps in the order they actually happen, with the official fees and timelines, and the checks that save you weeks.
+- [Why Nairobi Is the Gateway to East Africa](https://dhowpartners.com/guides/nairobi-gateway-east-africa): Eight markets from one base, a workforce that does business in English, and what the city will not do for you.
 
 ## Membership
 - [Dhow Partners Membership](https://dhowpartners.com/apply)

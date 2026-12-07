@@ -221,3 +221,14 @@ hello@dhowpartners.com · +254 716 688 988
 https://dhowpartners.com
 
 © 2026 Dhow Partners Ltd. All rights reserved.
+
+---
+
+## Guides (blog)
+
+`/guides` is a blog built by `tools/blog.py` (Python 3 with the `markdown` package):
+
+- `content/medium/*.md`: articles also published on Medium. Front matter holds the title, SEO slug, date, category, Medium cover image id and Medium link. Each page gets a "Read on Medium" button.
+- `content/site/*.html`: guides written only for this site.
+
+Add or edit a file there, then run `python3 tools/blog.py`. It rebuilds `guides/index.html`, every `guides/<slug>.html` and the guide entries in `sitemap.xml`. Styles live in `assets/blog.css`.
