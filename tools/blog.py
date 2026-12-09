@@ -111,8 +111,8 @@ def head(title, desc, url, image, ld, og_type='article', extra=''):
 <header class="g-top"><div class="g-bar">
   <a class="g-brand" href="/" aria-label="Dhow Partners home"><span class="g-mark">Dh<span class="g-dot"></span>w</span><span class="g-mark-2">Partners</span></a>
   <nav class="g-nav" aria-label="Main"><a href="/services">Services</a><a href="/about">About</a><a href="/apply">Membership</a><a href="/contact">Contact</a></nav>
-  <a class="g-cta" href="https://workspace.dhowpartners.com/start">Start a project<span class="g-cta-arrow" aria-hidden="true">{ARROW}</span></a>
-  <details class="g-menu"><summary aria-label="Menu"><span></span><span></span></summary><nav class="g-menu-list" aria-label="Menu"><a href="/services">Services</a><a href="/about">About</a><a href="/apply">Membership</a><a href="/contact">Contact</a><a class="g-btn" href="https://workspace.dhowpartners.com/start">Start a project</a></nav></details>
+  <a class="g-cta" href="/start">Start a project<span class="g-cta-arrow" aria-hidden="true">{ARROW}</span></a>
+  <details class="g-menu"><summary aria-label="Menu"><span></span><span></span></summary><nav class="g-menu-list" aria-label="Menu"><a href="/services">Services</a><a href="/about">About</a><a href="/apply">Membership</a><a href="/contact">Contact</a><a class="g-btn" href="/start">Start a project</a></nav></details>
 </div></header>
 '''
 

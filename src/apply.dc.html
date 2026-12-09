@@ -299,7 +299,7 @@ details[open] .faq-plus{transform:rotate(45deg);background:#00846D}
           <h3 style="margin: 22px 0 0; color: var(--ink); font: 700 clamp(1.5rem, 2.6vw, 2rem)/1.2 var(--font-display); letter-spacing: -0.02em; max-width: 22ch; text-wrap: balance">Applications open on Monday 9 November 2026</h3>
           <p style="margin: 14px 0 0; color: var(--ink-soft); font: 400 1.0625rem/1.6 var(--font-text); max-width: 44ch">Leave your name and email, and we will remind you the day applications open.</p>
           <sc-if value="{{ rNotSent }}" hint-placeholder-val="{{ true }}">
-            <form onSubmit="{{ remind }}" style="margin: 28px auto 0; width: 100%; max-width: 520px; text-align: left">
+            <form onSubmit="{{ remind }}" data-draft="reminder" style="margin: 28px auto 0; width: 100%; max-width: 520px; text-align: left">
               <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 14px">
                 <div><label for="r-name" style="display: block; margin-bottom: 8px; color: var(--ink); font: 500 0.875rem var(--font-text)">Name</label><input id="r-name" name="name" type="text" autocomplete="name" required="true" style="box-sizing: border-box; width: 100%; background: var(--ground-2); border: 1px solid var(--rule); border-radius: 12px; padding: 13px 15px; min-height: 50px; font: 400 16px var(--font-text); color: var(--ink)"></div>
                 <div><label for="r-email" style="display: block; margin-bottom: 8px; color: var(--ink); font: 500 0.875rem var(--font-text)">Email</label><input id="r-email" name="email" type="email" autocomplete="email" required="true" style="box-sizing: border-box; width: 100%; background: var(--ground-2); border: 1px solid var(--rule); border-radius: 12px; padding: 13px 15px; min-height: 50px; font: 400 16px var(--font-text); color: var(--ink)"></div>
@@ -326,7 +326,7 @@ details[open] .faq-plus{transform:rotate(45deg);background:#00846D}
         </div>
       </sc-if>
       <sc-if value="{{ showForm }}" hint-placeholder-val="{{ true }}">
-        <form onSubmit="{{ submit }}">
+        <form onSubmit="{{ submit }}" data-draft="membership">
           <p style="margin: 0 0 18px; color: var(--ink); font: 700 1.375rem/1.2 var(--font-display); letter-spacing: -0.01em">About you</p>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 20px">
             <div><label for="a-name" style="display: block; margin-bottom: 8px; color: var(--ink); font: 500 0.875rem var(--font-text)">Full name<span style="color: var(--error)" aria-hidden="true"> *</span></label><input id="a-name" name="name" type="text" autocomplete="name" required="true" style="box-sizing: border-box; width: 100%; background: var(--ground-2); border: 1px solid var(--rule); border-radius: 12px; padding: 13px 15px; min-height: 50px; font: 400 16px var(--font-text); color: var(--ink)"></div>
@@ -471,11 +471,47 @@ class Component extends DCLogic {
     window.addEventListener('scroll', this._ps, { passive: true });
     this._pk = (e) => { if (e.key === 'Escape' && this.state.promo) this.closePromo(); };
     window.addEventListener('keydown', this._pk);
+    this._dr = (e) => { const f = e.target && e.target.form; if (f && f.hasAttribute('data-draft')) this.saveDraft(f); };
+    document.addEventListener('input', this._dr, true);
+    document.addEventListener('change', this._dr, true);
+    this.restoreDrafts();
   }
+  componentDidUpdate() { this.restoreDrafts(); }
+  // Keep what people type through a call, a reload or a closed tab: on this device only, for a day after
+  // the last change, and cleared once sent. Tick boxes for consent are never kept; people tick them again.
+  draftSkip(el) { return !el.name || el.name === 'hp' || el.name === 'consent' || el.name === 'investors' || el.type === 'password' || el.type === 'file' || el.type === 'hidden'; }
+  saveDraft(f) {
+    try {
+      const v = {};
+      Array.prototype.forEach.call(f.elements, (el) => { if (this.draftSkip(el)) return; if (el.type === 'checkbox') { if (el.checked) (v[el.name] = v[el.name] || []).push(el.value); } else if (el.value) v[el.name] = el.value; });
+      localStorage.setItem('dp-draft-' + f.getAttribute('data-draft'), JSON.stringify({ v: v, at: Date.now() }));
+    } catch (e) {}
+  }
+  restoreDrafts() {
+    try {
+      document.querySelectorAll('form[data-draft]').forEach((f) => {
+        if (f.__draftDone) return;
+        f.__draftDone = true;
+        const k = 'dp-draft-' + f.getAttribute('data-draft');
+        const r = JSON.parse(localStorage.getItem(k) || 'null');
+        if (!r) return;
+        if (!r.at || Date.now() - r.at > 864e5) { localStorage.removeItem(k); return; }
+        const v = r.v || {};
+        Array.prototype.forEach.call(f.elements, (el) => {
+          if (this.draftSkip(el) || !(el.name in v)) return;
+          if (el.type === 'checkbox') el.checked = [].concat(v[el.name]).indexOf(el.value) >= 0;
+          else if (el.name === 'plan') this.setState({ plan: v.plan });
+          else el.value = v[el.name];
+        });
+      });
+    } catch (e) {}
+  }
+  dropDraft(name) { try { localStorage.removeItem('dp-draft-' + name); } catch (e) {} }
   componentWillUnmount() {
     try {
       window.removeEventListener('resize', this._rz);
       if (this._ps) window.removeEventListener('scroll', this._ps);
+      if (this._dr) { document.removeEventListener('input', this._dr, true); document.removeEventListener('change', this._dr, true); }
       if (this._pk) window.removeEventListener('keydown', this._pk);
       document.body.style.overflow = '';
       if (this._pu) window.removeEventListener('pointerup', this._pu);
@@ -654,7 +690,7 @@ class Component extends DCLogic {
         if (!SHEET_URL || !this._live) { this.setState({ rSent: true, preview: true }); return; }
         this.setState({ rSending: true, rErr: '' });
         fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) })
-          .then(() => { this.setState({ rSent: true, rSending: false }); this.trackEv('membership_reminder', {}); })
+          .then(() => { this.dropDraft('reminder'); this.setState({ rSent: true, rSending: false }); this.trackEv('membership_reminder', {}); })
           .catch(() => this.setState({ rSending: false, rErr: 'That did not send. Please check your connection and try again.' }));
       },
       setPlan: (e) => this.setState({ plan: e.target.value }),
@@ -672,7 +708,7 @@ class Component extends DCLogic {
         if (!SHEET_URL || !this._live) { this.setState({ sent: true, preview: true }); return; }
         this.setState({ sending: true, err: '' });
         fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) })
-          .then(() => { this.setState({ sent: true, sending: false }); this.trackEv('membership_application', { plan: data.plan || '' }); })
+          .then(() => { this.dropDraft('membership'); this.setState({ sent: true, sending: false }); this.trackEv('membership_application', { plan: data.plan || '' }); })
           .catch(() => this.setState({ sending: false, err: 'Your application did not send. Please check your connection and try again, or email hello@dhowpartners.com.' }));
       },
       sending: !!s.sending,
