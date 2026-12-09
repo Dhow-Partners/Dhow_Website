@@ -471,6 +471,7 @@ class Component extends DCLogic {
   };
   componentDidMount(){
     try{document.documentElement.lang='en-GB';}catch(e){}
+    this._lastPage=this.state.page; this._lastMenu=this.state.menu;
     this.updateLayout();
     this.restoreDraft();
     this._rz=()=>this.updateLayout();
@@ -490,9 +491,11 @@ class Component extends DCLogic {
     this.applyReveal();
     setTimeout(()=>this.initTesti(),200);
   }
-  componentDidUpdate(prev){
-    if(prev.page!==this.state.page){ if(!this._fromPop && this.state.page!=='notfound') this.pushUrl(this.state.page); this._fromPop=false; this.setTitle(); this.trackView(); this.applyReveal(); setTimeout(()=>this.initTesti(),150); }
-    if(prev.menu!==this.state.menu){ try{ document.body.style.overflow=this.state.menu?'hidden':''; }catch(e){} }
+  componentDidUpdate(){
+    // The framework passes the previous props here, not the previous state, so remember page and menu ourselves.
+    // (Comparing with props counted a page view on every keystroke.)
+    if(this._lastPage!==this.state.page){ this._lastPage=this.state.page; if(!this._fromPop && this.state.page!=='notfound') this.pushUrl(this.state.page); this._fromPop=false; this.setTitle(); this.trackView(); this.applyReveal(); setTimeout(()=>this.initTesti(),150); }
+    if(this._lastMenu!==this.state.menu){ this._lastMenu=this.state.menu; try{ document.body.style.overflow=this.state.menu?'hidden':''; }catch(e){} }
     this.keepDraft();
   }
   componentWillUnmount(){ try{ if(this._tInt) clearInterval(this._tInt); }catch(e){} try{window.removeEventListener('popstate',this._pop);window.removeEventListener('hashchange',this._pop);document.removeEventListener('click',this._clk,true);window.removeEventListener('keydown',this._kd);window.removeEventListener('resize',this._rz);window.removeEventListener('scroll',this._sc,{capture:true});document.removeEventListener('scroll',this._sc,{capture:true});if(this._io)this._io.disconnect();}catch(e){} }
