@@ -28,6 +28,20 @@
       "permanent": true
     }
   ],
+  "rewrites": [
+    {
+      "source": "/_next/:path*",
+      "destination": "https://workspace.dhowpartners.com/_next/:path*"
+    },
+    {
+      "source": "/icon.png",
+      "destination": "https://workspace.dhowpartners.com/icon.png"
+    },
+    {
+      "source": "/apple-icon.png",
+      "destination": "https://workspace.dhowpartners.com/apple-icon.png"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
