@@ -236,7 +236,7 @@ def build_post(p, posts):
       <h1>{esc(p["title"])}</h1>
       <p class="b-dek">{p["dek"] if not p["medium"] else esc(p["dek"])}</p>
       <div class="b-byline">
-        <span class="b-author"><img src="/assets/dp-icon.png" alt="" width="36" height="36"><span><b><a href="/about" rel="author" style="color:inherit;text-decoration:none">Samuel Ogera</a>, Co-founder and CEO</b><span class="b-meta">{meta_line(p)}</span></span></span>
+        <span class="b-author"><img src="/assets/dp-icon.png" alt="" width="36" height="36"><span><b><a href="/about" rel="author" style="color:inherit;text-decoration:none">Samuel Ogera</a></b><span class="b-meta">{meta_line(p)}</span></span></span>
         {medium_top}
       </div>
     </header>
