@@ -158,7 +158,7 @@ def build_index(posts):
     url = SITE + '/blog'
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Blog", "name": "Dhow Partners Blog", "url": url, "description": "Guides to setting up and doing business in Kenya.",
-         "publisher": {"@type": "Organization", "name": "Dhow Partners", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/assets/favicon-512.png"}},
+         "publisher": {"@type": "Organization", "@id": SITE + "/#org", "name": "Dhow Partners", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/assets/favicon-512.png"}},
          "blogPost": [{"@type": "BlogPosting", "headline": p['title'], "url": f"{SITE}/blog/{p['slug']}", "datePublished": p['date'], "image": p['og']} for p in posts]},
         {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Dhow Partners", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": url}]}]}
     out = head('Blog: Doing Business in Kenya, Company Setup, Tax & Permits | Dhow Partners',
@@ -208,8 +208,8 @@ def build_post(p, posts):
     article = {"@type": "BlogPosting", "headline": p['title'], "description": p['description'], "url": url,
                "datePublished": p['date'], "dateModified": p['date'], "inLanguage": "en-KE", "image": p['og'],
                "articleSection": p['category'], "wordCount": len(strip_tags(p['body']).split()),
-               "author": {"@type": "Organization", "name": "Dhow Partners", "url": SITE + "/"},
-               "publisher": {"@type": "Organization", "name": "Dhow Partners", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/assets/favicon-512.png"}},
+               "author": {"@type": "Person", "@id": SITE + "/#samuel-ogera", "name": "Samuel Ogera", "jobTitle": "Co-founder and CEO, Dhow Partners", "url": SITE + "/about", "sameAs": ["https://www.linkedin.com/in/samuelogera/"], "worksFor": {"@id": SITE + "/#org"}},
+               "publisher": {"@type": "Organization", "@id": SITE + "/#org", "name": "Dhow Partners", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/assets/favicon-512.png"}},
                "mainEntityOfPage": url}
     if p['medium']:
         article["sameAs"] = p['medium']
