@@ -44,7 +44,7 @@
 
     <section class="wrap" style="padding: clamp(140px, 15vw, 210px) 0 clamp(80px, 10vw, 130px); text-align: center">
       <h1 style="margin: 0 auto; color: var(--ink); font: 700 clamp(2.5rem, 6vw, 4.75rem)/1.0 var(--font-display); letter-spacing: -0.035em; max-width: 15ch; text-wrap: balance">Dhow Partners Membership</h1>
-      <p style="margin: 26px auto 0; color: var(--ink-soft); font: 400 clamp(1.125rem, 1.6vw, 1.3125rem)/1.6 var(--font-text); max-width: 48ch; text-wrap: pretty">Opportunities, investors and advice for businesses growing in Kenya, with one team behind you. Spaces are limited.</p>
+      <p style="margin: 26px auto 0; color: var(--ink-soft); font: 400 clamp(1.125rem, 1.6vw, 1.3125rem)/1.6 var(--font-text); max-width: 48ch; text-wrap: pretty">Stay compliant, get advice every month and meet the right investors, buyers and partners in Kenya. Coming from abroad? Market Entry sets up your company for you.</p>
       <div class="heroBtns" style="margin-top: 34px">
         <a href="#apply" class="pbtn" style="display: inline-flex; align-items: center; gap: 14px; background: var(--ink); color: #FFFFFF; border-radius: 999px; padding: 14px 14px 14px 30px; font: 500 15px var(--font-text); text-decoration: none; box-shadow: 0 12px 24px -10px rgba(0,57,95,0.5)">{{ heroCta }}<span style="width: 38px; height: 38px; border-radius: 999px; background: var(--green); color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true"><line x1="6" y1="18" x2="18" y2="6"></line><polyline points="8 6 18 6 18 16"></polyline></svg></span></a>
         <a href="#plans" style="color: var(--ink); font: 500 0.9375rem var(--font-text); text-decoration: underline; text-decoration-color: var(--green); text-underline-offset: 4px; text-align: center; padding: 8px 0">See plans and pricing</a>
@@ -55,7 +55,7 @@
   <section class="wrap" style="padding: clamp(56px, 8vw, 100px) 0 0">
     <div style="background: var(--ground); border-radius: clamp(24px, 3.5vw, 44px); padding: clamp(40px, 7vw, 88px) clamp(22px, 7vw, 96px); text-align: center">
       <h2 style="margin: 0 auto; color: var(--ink); font: 500 clamp(1.6rem, 2.6vw, 2.25rem)/1.1 var(--font-display); letter-spacing: -0.02em">Membership</h2>
-      <p class="introtext" style="margin: clamp(22px, 3vw, 34px) auto 0; color: var(--ink-soft); font: 400 clamp(1.1875rem, 2.2vw, 1.75rem)/1.5 var(--font-text); letter-spacing: -0.01em; max-width: 46ch; text-wrap: pretty">Growing a business in Kenya means finding the right opportunities, people and advice at the right time. Dhow Partners Membership brings all three together: <span style="color: var(--ink); font-weight: 600">curated opportunities every week</span>, <span style="color: var(--ink); font-weight: 600">access to vetted investors</span>, <span style="color: var(--ink); font-weight: 600">free advice calls on a need basis</span> and <span style="color: var(--ink); font-weight: 600">member offers on our packages</span>. Only 50 applicants will be accepted in round one.</p>
+      <p class="introtext" style="margin: clamp(22px, 3vw, 34px) auto 0; color: var(--ink-soft); font: 400 clamp(1.1875rem, 2.2vw, 1.75rem)/1.5 var(--font-text); letter-spacing: -0.01em; max-width: 46ch; text-wrap: pretty">Growing a business in Kenya means finding the right opportunities, people and advice at the right time. Dhow Partners Membership brings all three together: <span style="color: var(--ink); font-weight: 600">KRA and registry deadline reminders</span>, <span style="color: var(--ink); font-weight: 600">an advice call every month</span>, <span style="color: var(--ink); font-weight: 600">introductions to investors, buyers and partners</span> and <span style="color: var(--ink); font-weight: 600">discounts with our partner firms</span>. Only 50 applicants will be accepted in round one.</p>
     </div>
   </section>
 
@@ -111,7 +111,8 @@
     <div class="wrap">
       <div style="text-align: center">
         <h2 style="margin: 0 auto; color: var(--ink); font: 500 clamp(1.9rem, 3.1vw, 3rem)/1.08 var(--font-display); letter-spacing: -0.025em">Plans and pricing</h2>
-        <p style="margin: 20px auto 0; color: var(--ink-soft); font: 400 clamp(1.0625rem, 1.4vw, 1.1875rem)/1.6 var(--font-text); max-width: 50ch; text-wrap: pretty">Choose a card to see what is included. Yearly plans include two months free, and round one members keep their rate for as long as they stay.</p>
+        <p style="margin: 20px auto 0; color: var(--ink-soft); font: 400 clamp(1.0625rem, 1.4vw, 1.1875rem)/1.6 var(--font-text); max-width: 50ch; text-wrap: pretty">Choose a card to see what is included. Yearly plans include two months free.</p>
+        <p style="margin: 18px auto 0; display: inline-block; background: var(--card); border: 1px solid #CFE3DC; border-radius: 999px; padding: 10px 20px; color: var(--ink); font: 500 0.9375rem/1.5 var(--font-text)"><strong style="font-weight: 600; color: var(--green)">Founding members:</strong> join before Wednesday 13 January 2027 and keep your rate for as long as you stay.</p>
       </div>
       <div class="plans" style="margin-top: clamp(32px, 4vw, 48px)">
         <div class="pcol"><div class="pinner">
@@ -119,19 +120,19 @@
             <div style="display: flex; justify-content: space-between; align-items: center"><span style="display: inline-flex; align-items: baseline; gap: 0.27em; font: 700 clamp(15px, 1.4vw, 18px)/1 var(--font-display); letter-spacing: -0.025em; white-space: nowrap"><span style="display: inline-flex; align-items: baseline">Dh<span style="display: inline-block; width: 0.5em; height: 0.5em; border-radius: 50%; background: #00846D; margin: 0 0.035em; transform: translateY(0.012em)"></span>w</span><span style="font-weight: 500">Partners</span></span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="opacity: 0.75"><path d="M8.5 7.5a6 6 0 0 1 0 9M12 5a9.5 9.5 0 0 1 0 14M15.5 2.5a13 13 0 0 1 0 19"></path></svg></div>
             <svg width="44" height="34" viewBox="0 0 44 34" aria-hidden="true" style="display: block"><defs><linearGradient id="chipS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3E6B8"></stop><stop offset="1" stop-color="#C6A55A"></stop></linearGradient></defs><rect x="0.5" y="0.5" width="43" height="33" rx="7" fill="url(#chipS)" stroke="rgba(0,0,0,0.15)"></rect><path d="M0 12h14M0 22h14M30 12h14M30 22h14M14 0v34M30 0v34M14 17h16" stroke="rgba(90,70,20,0.35)" stroke-width="1" fill="none"></path></svg>
             <div>
-              <div style="font: 700 clamp(24px, 2.3vw, 30px)/1 var(--font-display); letter-spacing: -0.02em">Starter</div>
-              <div style="margin-top: 8px; font: 600 clamp(16px, 1.4vw, 18px)/1.2 var(--font-text); color: #4A6478">KSh 1,000 <span style="font-weight: 400; font-size: 0.85em">/ month</span></div>
+              <div style="font: 700 clamp(24px, 2.3vw, 30px)/1 var(--font-display); letter-spacing: -0.02em">Founder</div>
+              <div style="margin-top: 8px; font: 600 clamp(16px, 1.4vw, 18px)/1.2 var(--font-text); color: #4A6478">KSh 2,500 <span style="font-weight: 400; font-size: 0.85em">/ month</span></div>
             </div>
           </div>
-          <p style="margin: 20px 0 0; color: var(--ink-soft); font: 400 1rem/1.5 var(--font-text)">For small and micro businesses.</p>
+          <p style="margin: 20px 0 0; color: var(--ink-soft); font: 400 1rem/1.5 var(--font-text)">For new and small companies.</p>
           <button type="button" class="ptoggle" aria-expanded="{{ SExp }}" aria-controls="plan-S" onClick="{{ toggleS }}" style="margin-top: 10px; display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; padding: 6px 0; color: var(--ink); font: 600 15px var(--font-text); cursor: pointer">{{ SLabel }}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00846D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{ SChev }}"><path d="M6 9l6 6 6-6"></path></svg></button>
           <sc-if value="{{ SOpen }}" hint-placeholder-val="{{ false }}">
             <div id="plan-S" style="margin-top: 12px; background: #FFFFFF; border: 1px solid #FFFFFF; border-radius: 22px; box-shadow: inset 0 1px 0 #FFFFFF, 0 5px 0 -1px #D3DEE5, 0 18px 30px -18px rgba(0,57,95,0.28); padding: clamp(22px, 2.4vw, 28px)">
-              <p style="margin: 0; color: var(--ink); font: 500 0.9375rem/1.5 var(--font-text)">Or KSh 10,000 a year, with two months free.</p>
+              <p style="margin: 0; color: var(--ink); font: 500 0.9375rem/1.5 var(--font-text)">Or KSh 25,000 a year, with two months free.</p>
               <div style="margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--rule); display: flex; flex-direction: column; gap: 13px">
-                <sc-for list="{{ starter }}" as="f" hint-placeholder-count="5"><div style="display: flex; gap: 12px; align-items: flex-start; color: var(--ink); font: 400 1rem/1.45 var(--font-text)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00846D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M4 12.5l5 5L20 6.5"></path></svg>{{ f.t }}</div></sc-for>
+                <sc-for list="{{ founder }}" as="f" hint-placeholder-count="5"><div style="display: flex; gap: 12px; align-items: flex-start; color: var(--ink); font: 400 1rem/1.45 var(--font-text)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00846D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M4 12.5l5 5L20 6.5"></path></svg>{{ f.t }}</div></sc-for>
               </div>
-              <a href="#apply" onClick="{{ pickStarter }}" style="margin-top: 22px; display: flex; align-items: center; justify-content: center; min-height: 50px; border-radius: 999px; background: var(--ink); color: #FFFFFF; font: 500 15px var(--font-text); text-decoration: none">Apply for Starter</a>
+              <a href="#apply" onClick="{{ pickFounder }}" style="margin-top: 22px; display: flex; align-items: center; justify-content: center; min-height: 50px; border-radius: 999px; background: var(--ink); color: #FFFFFF; font: 500 15px var(--font-text); text-decoration: none">Apply for Founder</a>
             </div>
           </sc-if>
         </div></div>
@@ -141,16 +142,16 @@
             <svg width="44" height="34" viewBox="0 0 44 34" aria-hidden="true" style="display: block"><defs><linearGradient id="chipG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3E6B8"></stop><stop offset="1" stop-color="#C6A55A"></stop></linearGradient></defs><rect x="0.5" y="0.5" width="43" height="33" rx="7" fill="url(#chipG)" stroke="rgba(0,0,0,0.15)"></rect><path d="M0 12h14M0 22h14M30 12h14M30 22h14M14 0v34M30 0v34M14 17h16" stroke="rgba(90,70,20,0.35)" stroke-width="1" fill="none"></path></svg>
             <div>
               <div style="font: 700 clamp(24px, 2.3vw, 30px)/1 var(--font-display); letter-spacing: -0.02em">Growth</div>
-              <div style="margin-top: 8px; font: 600 clamp(16px, 1.4vw, 18px)/1.2 var(--font-text); color: #E3F4EF">KSh 5,000 <span style="font-weight: 400; font-size: 0.85em">/ month</span></div>
+              <div style="margin-top: 8px; font: 600 clamp(16px, 1.4vw, 18px)/1.2 var(--font-text); color: #E3F4EF">KSh 7,500 <span style="font-weight: 400; font-size: 0.85em">/ month</span></div>
             </div>
           </div>
-          <p style="margin: 20px 0 0; color: var(--ink-soft); font: 400 1rem/1.5 var(--font-text)">For businesses trading 2 years or more.</p>
+          <p style="margin: 20px 0 0; color: var(--ink-soft); font: 400 1rem/1.5 var(--font-text)">For companies raising money or selling to bigger buyers.</p>
           <button type="button" class="ptoggle" aria-expanded="{{ GExp }}" aria-controls="plan-G" onClick="{{ toggleG }}" style="margin-top: 10px; display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; padding: 6px 0; color: var(--ink); font: 600 15px var(--font-text); cursor: pointer">{{ GLabel }}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00846D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{ GChev }}"><path d="M6 9l6 6 6-6"></path></svg></button>
           <sc-if value="{{ GOpen }}" hint-placeholder-val="{{ false }}">
             <div id="plan-G" style="margin-top: 12px; background: #FFFFFF; border: 1px solid #FFFFFF; border-radius: 22px; box-shadow: inset 0 1px 0 #FFFFFF, 0 5px 0 -1px #D3DEE5, 0 18px 30px -18px rgba(0,57,95,0.28); padding: clamp(22px, 2.4vw, 28px)">
-              <p style="margin: 0; color: var(--ink); font: 500 0.9375rem/1.5 var(--font-text)">Or KSh 50,000 a year, with two months free.</p>
+              <p style="margin: 0; color: var(--ink); font: 500 0.9375rem/1.5 var(--font-text)">Or KSh 75,000 a year, with two months free.</p>
               <div style="margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--rule); display: flex; flex-direction: column; gap: 13px">
-                <span style="font: 600 0.875rem var(--font-text); color: var(--green)">Everything in Starter, plus</span><sc-for list="{{ growth }}" as="f" hint-placeholder-count="5"><div style="display: flex; gap: 12px; align-items: flex-start; color: var(--ink); font: 400 1rem/1.45 var(--font-text)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00846D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M4 12.5l5 5L20 6.5"></path></svg>{{ f.t }}</div></sc-for>
+                <span style="font: 600 0.875rem var(--font-text); color: var(--green)">Everything in Founder, plus</span><sc-for list="{{ growth }}" as="f" hint-placeholder-count="5"><div style="display: flex; gap: 12px; align-items: flex-start; color: var(--ink); font: 400 1rem/1.45 var(--font-text)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00846D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M4 12.5l5 5L20 6.5"></path></svg>{{ f.t }}</div></sc-for>
               </div>
               <a href="#apply" onClick="{{ pickGrowth }}" style="margin-top: 22px; display: flex; align-items: center; justify-content: center; min-height: 50px; border-radius: 999px; background: var(--ink); color: #FFFFFF; font: 500 15px var(--font-text); text-decoration: none">Apply for Growth</a>
             </div>
@@ -162,14 +163,14 @@
             <svg width="44" height="34" viewBox="0 0 44 34" aria-hidden="true" style="display: block"><defs><linearGradient id="chipE" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3E6B8"></stop><stop offset="1" stop-color="#C6A55A"></stop></linearGradient></defs><rect x="0.5" y="0.5" width="43" height="33" rx="7" fill="url(#chipE)" stroke="rgba(0,0,0,0.15)"></rect><path d="M0 12h14M0 22h14M30 12h14M30 22h14M14 0v34M30 0v34M14 17h16" stroke="rgba(90,70,20,0.35)" stroke-width="1" fill="none"></path></svg>
             <div>
               <div style="font: 700 clamp(24px, 2.3vw, 30px)/1 var(--font-display); letter-spacing: -0.02em">Market Entry</div>
-              <div style="margin-top: 8px; font: 600 clamp(16px, 1.4vw, 18px)/1.2 var(--font-text); color: #BFD3DF">Custom quote</div>
+              <div style="margin-top: 8px; font: 600 clamp(16px, 1.4vw, 18px)/1.2 var(--font-text); color: #BFD3DF">From KSh 150,000 <span style="font-weight: 400; font-size: 0.85em">one-off</span></div>
             </div>
           </div>
-          <p style="margin: 20px 0 0; color: var(--ink-soft); font: 400 1rem/1.5 var(--font-text)">For businesses that want their full setup done for them.</p>
+          <p style="margin: 20px 0 0; color: var(--ink-soft); font: 400 1rem/1.5 var(--font-text)">For founders and companies coming to Kenya, from abroad or coming home.</p>
           <button type="button" class="ptoggle" aria-expanded="{{ EExp }}" aria-controls="plan-E" onClick="{{ toggleE }}" style="margin-top: 10px; display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; padding: 6px 0; color: var(--ink); font: 600 15px var(--font-text); cursor: pointer">{{ ELabel }}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00846D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{ EChev }}"><path d="M6 9l6 6 6-6"></path></svg></button>
           <sc-if value="{{ EOpen }}" hint-placeholder-val="{{ false }}">
             <div id="plan-E" style="margin-top: 12px; background: #FFFFFF; border: 1px solid #FFFFFF; border-radius: 22px; box-shadow: inset 0 1px 0 #FFFFFF, 0 5px 0 -1px #D3DEE5, 0 18px 30px -18px rgba(0,57,95,0.28); padding: clamp(22px, 2.4vw, 28px)">
-              <p style="margin: 0; color: var(--ink); font: 500 0.9375rem/1.5 var(--font-text)">Priced for your setup, by application.</p>
+              <p style="margin: 0; color: var(--ink); font: 500 0.9375rem/1.5 var(--font-text)">One-off package, quoted for your setup. Includes 6 months of Growth.</p>
               <div style="margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--rule); display: flex; flex-direction: column; gap: 13px">
                 <span style="font: 600 0.875rem var(--font-text); color: var(--green)">Everything in Growth, plus</span><sc-for list="{{ entry }}" as="f" hint-placeholder-count="5"><div style="display: flex; gap: 12px; align-items: flex-start; color: var(--ink); font: 400 1rem/1.45 var(--font-text)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00846D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M4 12.5l5 5L20 6.5"></path></svg>{{ f.t }}</div></sc-for>
               </div>
@@ -184,7 +185,6 @@
         <ul style="list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
           <li style="display: flex; gap: 12px; align-items: flex-start; color: var(--ink); font: 400 1.0625rem/1.5 var(--font-text)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00846D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M4 12.5l5 5L20 6.5"></path></svg><span><strong style="font-weight: 600">Your first 30-minute call</strong> with us, for anyone.</span></li>
           <li style="display: flex; gap: 12px; align-items: flex-start; color: var(--ink); font: 400 1.0625rem/1.5 var(--font-text)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00846D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M4 12.5l5 5L20 6.5"></path></svg><span><strong style="font-weight: 600">Applying for membership.</strong> Nothing is charged when you apply.</span></li>
-          <li style="display: flex; gap: 12px; align-items: flex-start; color: var(--ink); font: 400 1.0625rem/1.5 var(--font-text)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00846D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M4 12.5l5 5L20 6.5"></path></svg><span><strong style="font-weight: 600">Advice calls for members</strong>, on a need basis, whenever you want a follow-up.</span></li>
         </ul>
         <p style="margin: 16px 0 0; text-align: center; color: var(--ink-soft); font: 400 0.9375rem/1.6 var(--font-text)">Everything else is covered by your plan, or quoted before any work starts.</p>
       </div>
@@ -265,7 +265,7 @@
 
           <p style="margin: 36px 0 18px; padding-top: 30px; border-top: 1px solid var(--rule); color: var(--ink); font: 700 1.375rem/1.2 var(--font-display); letter-spacing: -0.01em">Your membership</p>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 20px">
-            <div style="position: relative"><label for="a-plan" style="display: block; margin-bottom: 8px; color: var(--ink); font: 500 0.875rem var(--font-text)">Plan<span style="color: var(--error)" aria-hidden="true"> *</span></label><select id="a-plan" name="plan" required="true" value="{{ plan }}" onChange="{{ setPlan }}" style="box-sizing: border-box; width: 100%; appearance: none; -webkit-appearance: none; background: var(--ground-2); border: 1px solid var(--rule); border-radius: 12px; padding: 13px 40px 13px 15px; min-height: 50px; font: 400 16px var(--font-text); color: var(--ink)"><option value="">Choose one</option><option value="Starter">Starter</option><option value="Growth">Growth</option><option value="Market Entry">Market Entry</option><option value="Not sure">Not sure, help me choose</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4A6478" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; right: 15px; bottom: 17px; pointer-events: none"><path d="M6 9l6 6 6-6"></path></svg></div>
+            <div style="position: relative"><label for="a-plan" style="display: block; margin-bottom: 8px; color: var(--ink); font: 500 0.875rem var(--font-text)">Plan<span style="color: var(--error)" aria-hidden="true"> *</span></label><select id="a-plan" name="plan" required="true" value="{{ plan }}" onChange="{{ setPlan }}" style="box-sizing: border-box; width: 100%; appearance: none; -webkit-appearance: none; background: var(--ground-2); border: 1px solid var(--rule); border-radius: 12px; padding: 13px 40px 13px 15px; min-height: 50px; font: 400 16px var(--font-text); color: var(--ink)"><option value="">Choose one</option><option value="Founder">Founder (KSh 2,500 a month)</option><option value="Growth">Growth (KSh 7,500 a month)</option><option value="Market Entry">Market Entry (from KSh 150,000)</option><option value="Not sure">Not sure, help me choose</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4A6478" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; right: 15px; bottom: 17px; pointer-events: none"><path d="M6 9l6 6 6-6"></path></svg></div>
             <div style="position: relative"><label for="a-heard" style="display: block; margin-bottom: 8px; color: var(--ink); font: 500 0.875rem var(--font-text)">How did you hear about us?</label><select id="a-heard" name="heard" style="box-sizing: border-box; width: 100%; appearance: none; -webkit-appearance: none; background: var(--ground-2); border: 1px solid var(--rule); border-radius: 12px; padding: 13px 40px 13px 15px; min-height: 50px; font: 400 16px var(--font-text); color: var(--ink)"><option value="">Choose one</option><option>LinkedIn</option><option>Instagram</option><option>WhatsApp</option><option>Facebook or TikTok</option><option>A friend or colleague</option><option>An event</option><option>Other</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4A6478" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; right: 15px; bottom: 17px; pointer-events: none"><path d="M6 9l6 6 6-6"></path></svg></div>
           </div>
 
@@ -376,7 +376,10 @@ class Component extends DCLogic {
     let host = '';
     try { host = window.location.hostname || ''; } catch (err) {}
     this._live = /(^|\.)dhowpartners\.com$|\.vercel\.app$|\.netlify\.app$|\.github\.io$|^localhost$|^127\.0\.0\.1$/.test(host);
-    this.state = { plan: '', sent: false, wd: 0, pIdx: 0, m: vw0 < 860, xs: vw0 < 400, lg: vw0 >= 1200, menu: false, open: {}, cookie: this.readConsent(), cookieOpen: false, promo: false };
+    // A plan picked on the home page arrives as ?plan=Founder (or Growth, Market Entry) and is preselected in the form.
+    let plan0 = '';
+    try { const q = new URLSearchParams(window.location.search).get('plan') || ''; if (['Founder', 'Growth', 'Market Entry'].indexOf(q) >= 0) plan0 = q; } catch (err) {}
+    this.state = { plan: plan0, sent: false, wd: 0, pIdx: 0, m: vw0 < 860, xs: vw0 < 400, lg: vw0 >= 1200, menu: false, open: {}, cookie: this.readConsent(), cookieOpen: false, promo: false };
   }
   componentDidMount() {
     this._rz = () => { const vw = window.innerWidth || 1200; const m = vw < 860, xs = vw < 400, lg = vw >= 1200; if (m !== this.state.m || xs !== this.state.xs || lg !== this.state.lg) { this.setState({ m: m, xs: xs, lg: lg }); setTimeout(() => this.initStage(), 120); } if (!m && this.state.menu) { try { document.body.style.overflow = ''; } catch (e) {} this.setState({ menu: false }); } };
@@ -418,7 +421,7 @@ class Component extends DCLogic {
         Array.prototype.forEach.call(f.elements, (el) => {
           if (this.draftSkip(el) || !(el.name in v)) return;
           if (el.type === 'checkbox') el.checked = [].concat(v[el.name]).indexOf(el.value) >= 0;
-          else if (el.name === 'plan') this.setState({ plan: v.plan });
+          else if (el.name === 'plan') { if (!this.state.plan) this.setState({ plan: v.plan === 'Starter' ? 'Founder' : v.plan }); }
           else el.value = v[el.name];
         });
       });
@@ -528,11 +531,11 @@ class Component extends DCLogic {
     const icon = (ds) => E('svg', { width: 28, height: 28, viewBox: '0 0 24 24', fill: 'none', stroke: '#FFFFFF', strokeWidth: 1.9, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true' }, ds.map((d, i) => E('path', { key: i, d: d })));
 
     const perks = [
-      { t: 'Weekly opportunities', b: 'Five curated opportunities every week: events, expos and programmes that fit your sector, with the next step for each.', g: true, ic: [circ(12, 12, 9), 'M15.5 8.5l-2.2 4.8-4.8 2.2 2.2-4.8z'] },
-      { t: 'Events access', b: 'Hear about the right events early, join our live Q&A every month, and have us represent you at major events at a discounted rate.', g: false, ic: ['M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z', 'M3 10h18', 'M8 3v4M16 3v4', 'M12 12.6l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z'] },
-      { t: 'Investor access', b: 'Introductions to vetted investors, only with your consent. Growth members also get an investor-readiness review.', g: true, ic: ['M4 8h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z', 'M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2', 'M3 13.5h18', 'M12 12.5v2'] },
-      { t: 'Free advice calls', b: 'Advice calls on setup, permits and compliance, free and on a need basis, whenever you want a follow-up.', g: false, ic: ['M21 12a8.5 8.5 0 0 1-12.3 7.6L4 21l1.4-4.4A8.5 8.5 0 1 1 21 12z', 'M9.8 9.8a2.3 2.3 0 1 1 3.2 2.1c-.6.3-1 .8-1 1.4v.4', 'M12 16.6v.1'] },
-      { t: 'Member offers', b: 'Members save on our packages: 5% off Dhow Partners fees on Starter and 10% off on Growth.', g: true, ic: ['M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z', circ(7.5, 7.5, 1.4)] },
+      { t: 'Stay compliant', b: 'A compliance calendar with KRA and registry deadline reminders, so you never pay a late penalty. Growth members also get a quarterly check with a partner accountant.', g: true, ic: [circ(12, 12, 9), 'M15.5 8.5l-2.2 4.8-4.8 2.2 2.2-4.8z'] },
+      { t: 'Members and events', b: 'A members-only WhatsApp group and a meetup every quarter. Growth members also have us represent their company at one event each quarter.', g: false, ic: ['M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z', 'M3 10h18', 'M8 3v4M16 3v4', 'M12 12.6l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z'] },
+      { t: 'Introductions', b: 'Growth members get 2 curated introductions each quarter to investors, buyers or partners, only with their consent, and a pitch slot at our quarterly investor showcase.', g: true, ic: ['M4 8h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z', 'M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2', 'M3 13.5h18', 'M12 12.5v2'] },
+      { t: 'Monthly advice call', b: 'A 30-minute call with our team every month on setup, permits, tax deadlines or whatever is next for your business.', g: false, ic: ['M21 12a8.5 8.5 0 0 1-12.3 7.6L4 21l1.4-4.4A8.5 8.5 0 1 1 21 12z', 'M9.8 9.8a2.3 2.3 0 1 1 3.2 2.1c-.6.3-1 .8-1 1.4v.4', 'M12 16.6v.1'] },
+      { t: 'Member offers', b: 'Discounts with our partner firms, plus 5% off Dhow Partners fees on Founder and 10% off on Growth.', g: true, ic: ['M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z', circ(7.5, 7.5, 1.4)] },
       { t: 'One team', b: 'One team that knows your business, with vetted law, tax and accounting firms ready when you need them.', g: false, ic: ['M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z', 'M8.5 12l2.5 2.5 4.5-5'] }
     ];
     const n = perks.length; this._pN = n;
@@ -612,7 +615,7 @@ class Component extends DCLogic {
           .catch(() => this.setState({ rSending: false, rErr: 'That did not send. Please check your connection and try again.' }));
       },
       setPlan: (e) => this.setState({ plan: e.target.value }),
-      pickStarter: () => this.setState({ plan: 'Starter' }),
+      pickFounder: () => this.setState({ plan: 'Founder' }),
       pickGrowth: () => this.setState({ plan: 'Growth' }),
       pickEntry: () => this.setState({ plan: 'Market Entry' }),
       submit: (e) => {
@@ -664,9 +667,9 @@ class Component extends DCLogic {
         { k: 'Welcome', v: 'your acceptance email, then a welcome call with our team' },
         { k: 'Programme starts', v: 'Monday 18 January 2027, and runs for one year' }
       ],
-      starter: L(['5 curated opportunities every week', 'A live Q&A every month', 'Free advice calls, on a need basis', 'Representation at major events, at a discounted rate', '5% off Dhow Partners fees']),
-      growth: L(['An investor-readiness review', 'Introductions to vetted investors', 'A one-on-one strategy call each quarter', 'Priority when we represent members at events', '10% off Dhow Partners fees']),
-      entry: L(['Your full setup, coordinated for you', 'One named contact from start to finish', 'Vetted law, tax and accounting firms', 'A written setup plan', 'Weekly check-ins until setup is done']),
+      founder: L(['A compliance calendar with KRA and registry deadline reminders', 'One 30-minute advisory call every month', 'Discounts with our partner firms', 'The members-only WhatsApp group', 'A members\' meetup every quarter', '5% off Dhow Partners fees']),
+      growth: L(['A compliance health check each quarter with a partner accountant', '2 curated introductions each quarter: investors, buyers or partners', 'A pitch slot at our quarterly investor showcase', 'We represent your company at one event each quarter', '10% off Dhow Partners fees']),
+      entry: L(['Company registration, KRA PIN and statutory registrations', 'Your work permit, handled with a licensed partner firm', 'Introductions to banks and office space', 'One named contact and a written setup plan', 'Weekly check-ins until setup is done', '6 months of Growth membership included']),
       rules: L(['You run a business in Kenya, or are about to start one', 'You lead it: founder, director or manager', 'You send one application per business', 'You apply before Wednesday 13 January 2027']),
       needs: L(['Opportunities and events', 'Investor access', 'Company setup and permits', 'Tax and accounting', 'Legal and compliance', 'Hiring and payroll', 'Marketing and launch', 'Technology']),
       faqs: [
@@ -676,12 +679,13 @@ class Component extends DCLogic {
         { q: 'How do you choose members?', a: 'Our team reads every application. We look at what your business needs, the stage it is at, and whether our membership can genuinely help you.' },
         { q: 'When will I hear back?', a: 'By Friday 15 January 2027. Every applicant gets a decision by email. If you are accepted, your acceptance email is followed by a welcome call.' },
         { q: 'How long does membership last?', a: 'One year. The programme officially starts on Monday 18 January 2027 and runs for a full year.' },
-        { q: 'What is free?', a: 'Your first 30-minute call with us is free for anyone, and applying for membership is free. Members also get free advice calls on a need basis, whenever they want a follow-up. Everything else is covered by your plan, or quoted before any work starts.' },
+        { q: 'What is free?', a: 'Your first 30-minute call with us is free for anyone, and applying for membership is free. Founder and Growth members also get a 30-minute advice call every month as part of their plan. Everything else is covered by your plan, or quoted before any work starts.' },
         { q: 'When do I pay?', a: 'Only after you are accepted. Nothing is charged when you apply. Once we accept you, we send you a payment link.' },
         { q: 'Can I cancel, and can I get a refund?', a: 'Yes, you can cancel at any time and your plan stays active until the end of the period you paid for. Yearly plans can be refunded in full within 14 days if you have not used a paid benefit, and any duplicate or mistaken charge is always refunded. To cancel, use Settings in your workspace or email hello@dhowpartners.com. Full details are in our refund policy at dhowpartners.com/refunds.' },
-        { q: 'Can I pay yearly?', a: 'Yes. Yearly plans include two months free: KSh 10,000 a year for Starter and KSh 50,000 a year for Growth.' },
-        { q: 'Will my price go up later?', a: 'Not if you join in round one. You keep your round one rate for as long as you stay a member.' },
-        { q: 'Can you represent my business at events?', a: 'Yes. Every member can ask us to represent their business at major events, at a discounted member rate. Growth members get priority.' },
+        { q: 'Can I pay yearly?', a: 'Yes. Yearly plans include two months free: KSh 25,000 a year for Founder and KSh 75,000 a year for Growth.' },
+        { q: 'What does Market Entry cost?', a: 'Market Entry starts at KSh 150,000 as a one-off package. We quote your exact price after a free call, once we know your company type, permits and timeline. It includes 6 months of Growth membership.' },
+        { q: 'Will my price go up later?', a: 'Not if you join as a founding member, before Wednesday 13 January 2027. You keep your founding rate for as long as you stay a member.' },
+        { q: 'Can you represent my business at events?', a: 'Yes. Growth members have us represent their company at one event each quarter. Founder members can ask for it at a member rate.' },
         { q: 'Will you share my details with investors?', a: 'Only if you tick the investor box on the form, and even then we ask you before every introduction. We never share your details without your consent.' },
         { q: 'Is Dhow Partners a law or accounting firm?', a: 'No. Our own team handles company setup: registration, KRA PIN and business permits. Legal, tax, accounting and other specialist work is done by independent, licensed partner firms that contract with you directly, and we coordinate them.' }
       ]
