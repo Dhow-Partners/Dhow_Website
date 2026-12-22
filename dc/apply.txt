@@ -52,61 +52,6 @@
     </section>
   </div>
 
-  <section class="wrap" style="padding: clamp(56px, 8vw, 100px) 0 0">
-    <div style="background: var(--ground); border-radius: clamp(24px, 3.5vw, 44px); padding: clamp(40px, 7vw, 88px) clamp(22px, 7vw, 96px); text-align: center">
-      <h2 style="margin: 0 auto; color: var(--ink); font: 500 clamp(1.6rem, 2.6vw, 2.25rem)/1.1 var(--font-display); letter-spacing: -0.02em">Why join</h2>
-      <p class="introtext" style="margin: clamp(22px, 3vw, 34px) auto 0; color: var(--ink-soft); font: 400 clamp(1.1875rem, 2.2vw, 1.75rem)/1.5 var(--font-text); letter-spacing: -0.01em; max-width: 46ch; text-wrap: pretty">Growing a business in Kenya takes the right advice and the right people at the right time. Every member gets <span style="color: var(--ink); font-weight: 600">KRA and registry deadline reminders</span>, <span style="color: var(--ink); font-weight: 600">an advice call every month</span>, <span style="color: var(--ink); font-weight: 600">a members’ network</span> and <span style="color: var(--ink); font-weight: 600">discounts with our partner firms</span>. Navigator adds <span style="color: var(--ink); font-weight: 600">introductions to investors, buyers and partners</span>. Round one has 50 places.</p>
-    </div>
-  </section>
-
-  <section class="wrap" style="padding: clamp(72px, 10vw, 128px) 0 0; text-align: center">
-    <h2 style="margin: 0 auto; color: var(--ink); font: 500 clamp(1.9rem, 3.1vw, 3rem)/1.08 var(--font-display); letter-spacing: -0.025em">What we do</h2>
-    <div role="group" aria-label="What we do" style="margin: clamp(28px, 4vw, 44px) auto 0; max-width: 760px; display: flex; justify-content: center; gap: clamp(8px, 1.4vw, 16px)">
-      <sc-for list="{{ tabs }}" as="b" hint-placeholder-count="3"><button type="button" aria-pressed="{{ b.pressed }}" onClick="{{ b.on }}" style="{{ b.style }}">{{ b.t }}</button></sc-for>
-    </div>
-    <p aria-live="polite" style="margin: clamp(28px, 4vw, 44px) auto 0; min-height: 4.5em; color: var(--ink); font: 400 clamp(1.1875rem, 2.2vw, 1.75rem)/1.5 var(--font-text); letter-spacing: -0.01em; max-width: 42ch; text-wrap: pretty">{{ wdText }}</p>
-  </section>
-
-  <section id="perks" class="wrap" aria-label="What members get" style="padding: clamp(56px, 8vw, 104px) 0 0">
-    <div style="{{ pPanel }}">
-      <h2 style="margin: 0 auto; position: relative; color: var(--ink); font: 700 clamp(1.9rem, 3.1vw, 3rem)/1.08 var(--font-display); letter-spacing: -0.03em">What members get</h2>
-      <div aria-hidden="true" style="position: relative; display: flex; justify-content: center; gap: 6px; margin-top: 22px"><span style="width: 64px; height: 3px; border-radius: 3px; background: var(--green)"></span><span style="width: 12px; height: 3px; border-radius: 3px; background: var(--green-soft)"></span></div>
-    </div>
-    <sc-if value="{{ lg }}" hint-placeholder-val="{{ true }}">
-      <div style="position: relative; z-index: 1; margin-top: calc(-1 * clamp(140px, 13vw, 180px)); padding: 0 clamp(24px, 3vw, 44px) 8px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px">
-        <sc-for list="{{ gCards }}" as="c" hint-placeholder-count="6"><div class="c3d" style="{{ gCard }}">
-          <span style="{{ c.tile }}">{{ c.icon }}</span>
-          <h3 style="margin: 24px 0 0; color: var(--ink); font: 600 clamp(1.3rem, 1.8vw, 1.5rem)/1.2 var(--font-display); letter-spacing: -0.015em">{{ c.t }}</h3>
-          <p style="margin: 12px 0 0; color: var(--ink-soft); font: 400 clamp(1rem, 1.2vw, 1.0625rem)/1.65 var(--font-text)">{{ c.b }}</p>
-        </div></sc-for>
-      </div>
-    </sc-if>
-    <sc-if value="{{ notLg }}" hint-placeholder-val="{{ false }}">
-    <div id="pStage" role="region" aria-roledescription="carousel" aria-label="What members get" tabindex="0" style="{{ pStage }}">
-      <sc-for list="{{ pCards }}" as="c" hint-placeholder-count="6"><div data-pcard="" aria-hidden="{{ c.hidden }}" onClick="{{ c.on }}" style="{{ c.style }}">
-        <span style="{{ c.tile }}">{{ c.icon }}</span>
-        <h3 style="margin: 24px 0 0; color: var(--ink); font: 600 clamp(1.3rem, 1.8vw, 1.5rem)/1.2 var(--font-display); letter-spacing: -0.015em; opacity: var(--tO, 1); transition: opacity 600ms">{{ c.t }}</h3>
-        <p style="margin: 12px 0 0; color: var(--ink-soft); font: 400 clamp(1rem, 1.2vw, 1.0625rem)/1.65 var(--font-text); opacity: var(--tO, 1); transition: opacity 600ms">{{ c.b }}</p>
-      </div></sc-for>
-    </div>
-    <div style="display: flex; justify-content: center; align-items: center; gap: 18px; margin-top: 4px">
-      <button type="button" class="parrow" aria-label="Previous" onClick="{{ pPrev }}" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--rule); background: #FFFFFF; color: var(--ink); display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
-      <div style="display: flex; align-items: center; gap: 2px">
-        <sc-for list="{{ dots }}" as="d" hint-placeholder-count="6"><button type="button" aria-label="{{ d.label }}" onClick="{{ d.on }}" style="height: 28px; padding: 0 3px; border: 0; background: none; cursor: pointer; display: inline-flex; align-items: center"><span style="{{ d.bar }}"></span></button></sc-for>
-      </div>
-      <button type="button" class="parrow" aria-label="Next" onClick="{{ pNext }}" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--rule); background: #FFFFFF; color: var(--ink); display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
-    </div>
-    </sc-if>
-  </section>
-
-  <section id="timeline" class="wrap" style="padding: clamp(80px, 11vw, 140px) 0; text-align: center">
-    <h2 style="margin: 0 auto; color: var(--ink); font: 500 clamp(1.9rem, 3.1vw, 3rem)/1.08 var(--font-display); letter-spacing: -0.025em">The timeline</h2>
-    <p style="margin: 22px auto 0; color: var(--ink-soft); font: 400 clamp(1.0625rem, 1.4vw, 1.1875rem)/1.6 var(--font-text); max-width: 52ch; text-wrap: pretty">Here is what happens from the day you apply to the end of your first year.</p>
-    <div style="margin: clamp(32px, 4vw, 44px) auto 0; width: fit-content; max-width: 100%; text-align: left; display: flex; flex-direction: column; gap: 18px">
-      <sc-for list="{{ timeline }}" as="l" hint-placeholder-count="4"><p style="margin: 0; display: flex; align-items: baseline; gap: 12px; color: var(--ink-soft); font: 400 clamp(1.0625rem, 1.6vw, 1.25rem)/1.5 var(--font-text)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00846D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; position: relative; top: 2px"><path d="M4 12h15M13 6l6 6-6 6"></path></svg><span><span style="color: var(--ink); font-weight: 600">{{ l.k }}:</span> {{ l.v }}</span></p></sc-for>
-    </div>
-  </section>
-
   <section id="plans" style="background: var(--ground); padding: clamp(80px, 10vw, 128px) 0">
     <div class="wrap">
       <div style="text-align: center">
@@ -189,15 +134,10 @@
       <p style="margin: 32px auto 0; text-align: center; color: var(--ink-soft); font: 400 0.9375rem/1.6 var(--font-text); max-width: 60ch">Are you an investor? Our investor network is by invitation. Write to <a href="mailto:hello@dhowpartners.com" style="color: var(--ink); text-decoration: underline; text-decoration-color: var(--green); text-underline-offset: 4px">hello@dhowpartners.com</a>.</p>
     </div>
   </section>
-
   <section id="apply" class="wrap" style="padding: clamp(80px, 10vw, 128px) 0">
     <div style="text-align: center">
       <h2 style="margin: 0 auto; color: var(--ink); font: 500 clamp(1.9rem, 3.1vw, 3rem)/1.08 var(--font-display); letter-spacing: -0.025em">Apply</h2>
       <p style="margin: 22px auto 0; color: var(--ink); font: 400 clamp(1.1875rem, 2.2vw, 1.75rem)/1.45 var(--font-text); letter-spacing: -0.01em; max-width: 36ch; text-wrap: balance">{{ applyLine }}</p>
-      <h3 style="margin: clamp(40px, 5vw, 56px) auto 16px; color: var(--ink); font: 600 1.375rem/1.3 var(--font-display)">You can apply if</h3>
-      <div style="margin: 0 auto; width: fit-content; max-width: 100%; text-align: left; display: flex; flex-direction: column; gap: 12px">
-        <sc-for list="{{ rules }}" as="r" hint-placeholder-count="4"><div style="display: flex; gap: 12px; align-items: flex-start; color: var(--ink-soft); font: 400 1.0625rem/1.55 var(--font-text)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00846D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 4px"><path d="M4 12.5l5 5L20 6.5"></path></svg>{{ r.t }}</div></sc-for>
-      </div>
     </div>
 
     <sc-if value="{{ isDesign }}" hint-placeholder-val="{{ true }}">
@@ -242,50 +182,19 @@
         </div>
       </sc-if>
       <sc-if value="{{ showForm }}" hint-placeholder-val="{{ true }}">
-        <form onSubmit="{{ submit }}" data-draft="membership">
-          <p style="margin: 0 0 18px; color: var(--ink); font: 700 1.375rem/1.2 var(--font-display); letter-spacing: -0.01em">About you</p>
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 20px">
-            <div><label for="a-name" style="display: block; margin-bottom: 8px; color: var(--ink); font: 500 0.875rem var(--font-text)">Full name<span style="color: var(--error)" aria-hidden="true"> *</span></label><input id="a-name" name="name" type="text" autocomplete="name" required="true" style="box-sizing: border-box; width: 100%; background: var(--ground-2); border: 1px solid var(--rule); border-radius: 12px; padding: 13px 15px; min-height: 50px; font: 400 16px var(--font-text); color: var(--ink)"></div>
-            <div><label for="a-role" style="display: block; margin-bottom: 8px; color: var(--ink); font: 500 0.875rem var(--font-text)">Your role<span style="color: var(--error)" aria-hidden="true"> *</span></label><input id="a-role" name="role" type="text" autocomplete="organization-title" placeholder="Founder, director, manager" required="true" style="box-sizing: border-box; width: 100%; background: var(--ground-2); border: 1px solid var(--rule); border-radius: 12px; padding: 13px 15px; min-height: 50px; font: 400 16px var(--font-text); color: var(--ink)"></div>
-            <div><label for="a-email" style="display: block; margin-bottom: 8px; color: var(--ink); font: 500 0.875rem var(--font-text)">Email<span style="color: var(--error)" aria-hidden="true"> *</span></label><input id="a-email" name="email" type="email" autocomplete="email" required="true" style="box-sizing: border-box; width: 100%; background: var(--ground-2); border: 1px solid var(--rule); border-radius: 12px; padding: 13px 15px; min-height: 50px; font: 400 16px var(--font-text); color: var(--ink)"></div>
-            <div><label for="a-phone" style="display: block; margin-bottom: 8px; color: var(--ink); font: 500 0.875rem var(--font-text)">Phone or WhatsApp<span style="color: var(--error)" aria-hidden="true"> *</span></label><input id="a-phone" name="phone" type="tel" autocomplete="tel" placeholder="+254" required="true" style="box-sizing: border-box; width: 100%; background: var(--ground-2); border: 1px solid var(--rule); border-radius: 12px; padding: 13px 15px; min-height: 50px; font: 400 16px var(--font-text); color: var(--ink)"></div>
+        <form onSubmit="{{ submit }}" data-draft="membership" style="max-width: 560px; margin: 0 auto">
+          <sc-if value="{{ hasPlan }}" hint-placeholder-val="{{ false }}"><p style="margin: 0 0 22px; color: var(--ink); font: 500 0.9375rem/1.5 var(--font-text)">Your plan: {{ plan }}. <a href="#plans" style="color: var(--ink); text-decoration: underline; text-decoration-color: var(--green); text-underline-offset: 3px">Change</a></p></sc-if>
+          <div style="display: flex; flex-direction: column; gap: 20px">
+            <div><label for="a-company" style="display: block; margin-bottom: 8px; color: var(--ink); font: 500 0.9375rem var(--font-text)">Business name</label><input id="a-company" name="company" type="text" autocomplete="organization" required="true" style="box-sizing: border-box; width: 100%; background: var(--ground-2); border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px; min-height: 54px; font: 400 16px/1.5 var(--font-text); color: var(--ink)"></div>
+            <div><label for="a-goals" style="display: block; margin-bottom: 8px; color: var(--ink); font: 500 0.9375rem var(--font-text)">What does it do?</label><textarea id="a-goals" name="goals" rows="2" required="true" placeholder="For example: we sell solar pumps to farms" style="box-sizing: border-box; width: 100%; background: var(--ground-2); border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px; min-height: 54px; font: 400 16px/1.5 var(--font-text); color: var(--ink); resize: vertical"></textarea></div>
+            <div><label for="a-web" style="display: block; margin-bottom: 8px; color: var(--ink); font: 500 0.9375rem var(--font-text)">Website or social page <span style="color: var(--ink-soft); font-weight: 400">(optional)</span></label><input id="a-web" name="website" type="text" inputmode="url" autocomplete="url" style="box-sizing: border-box; width: 100%; background: var(--ground-2); border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px; min-height: 54px; font: 400 16px/1.5 var(--font-text); color: var(--ink)"></div>
+            <div><label for="a-contact" style="display: block; margin-bottom: 8px; color: var(--ink); font: 500 0.9375rem var(--font-text)">Email or WhatsApp number</label><input id="a-contact" name="contact" type="text" autocomplete="email" autocapitalize="none" spellcheck="false" required="true" style="box-sizing: border-box; width: 100%; background: var(--ground-2); border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px; min-height: 54px; font: 400 16px/1.5 var(--font-text); color: var(--ink)"></div>
           </div>
-
-          <p style="margin: 36px 0 18px; padding-top: 30px; border-top: 1px solid var(--rule); color: var(--ink); font: 700 1.375rem/1.2 var(--font-display); letter-spacing: -0.01em">Your business</p>
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 20px">
-            <div><label for="a-company" style="display: block; margin-bottom: 8px; color: var(--ink); font: 500 0.875rem var(--font-text)">Company name<span style="color: var(--error)" aria-hidden="true"> *</span></label><input id="a-company" name="company" type="text" autocomplete="organization" required="true" style="box-sizing: border-box; width: 100%; background: var(--ground-2); border: 1px solid var(--rule); border-radius: 12px; padding: 13px 15px; min-height: 50px; font: 400 16px var(--font-text); color: var(--ink)"></div>
-            <div style="position: relative"><label for="a-reg" style="display: block; margin-bottom: 8px; color: var(--ink); font: 500 0.875rem var(--font-text)">Is the business registered?<span style="color: var(--error)" aria-hidden="true"> *</span></label><select id="a-reg" name="registered" required="true" style="box-sizing: border-box; width: 100%; appearance: none; -webkit-appearance: none; background: var(--ground-2); border: 1px solid var(--rule); border-radius: 12px; padding: 13px 40px 13px 15px; min-height: 50px; font: 400 16px var(--font-text); color: var(--ink)"><option value="">Choose one</option><option>Yes, in Kenya</option><option>Not yet</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4A6478" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; right: 15px; bottom: 17px; pointer-events: none"><path d="M6 9l6 6 6-6"></path></svg></div>
-            <div style="position: relative"><label for="a-sector" style="display: block; margin-bottom: 8px; color: var(--ink); font: 500 0.875rem var(--font-text)">Sector<span style="color: var(--error)" aria-hidden="true"> *</span></label><select id="a-sector" name="sector" required="true" style="box-sizing: border-box; width: 100%; appearance: none; -webkit-appearance: none; background: var(--ground-2); border: 1px solid var(--rule); border-radius: 12px; padding: 13px 40px 13px 15px; min-height: 50px; font: 400 16px var(--font-text); color: var(--ink)"><option value="">Choose one</option><option>Agriculture and agribusiness</option><option>Manufacturing</option><option>Retail and trade</option><option>Technology</option><option>Finance and fintech</option><option>Health</option><option>Education</option><option>Energy</option><option>Logistics and transport</option><option>Real estate and construction</option><option>Tourism and hospitality</option><option>Creative and media</option><option>Professional services</option><option>Other</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4A6478" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; right: 15px; bottom: 17px; pointer-events: none"><path d="M6 9l6 6 6-6"></path></svg></div>
-            <div style="position: relative"><label for="a-years" style="display: block; margin-bottom: 8px; color: var(--ink); font: 500 0.875rem var(--font-text)">Years trading<span style="color: var(--error)" aria-hidden="true"> *</span></label><select id="a-years" name="years" required="true" style="box-sizing: border-box; width: 100%; appearance: none; -webkit-appearance: none; background: var(--ground-2); border: 1px solid var(--rule); border-radius: 12px; padding: 13px 40px 13px 15px; min-height: 50px; font: 400 16px var(--font-text); color: var(--ink)"><option value="">Choose one</option><option>Not started yet</option><option>Under 1 year</option><option>1 to 2 years</option><option>2 to 5 years</option><option>Over 5 years</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4A6478" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; right: 15px; bottom: 17px; pointer-events: none"><path d="M6 9l6 6 6-6"></path></svg></div>
-            <div style="position: relative"><label for="a-revenue" style="display: block; margin-bottom: 8px; color: var(--ink); font: 500 0.875rem var(--font-text)">Annual revenue</label><select id="a-revenue" name="revenue" style="box-sizing: border-box; width: 100%; appearance: none; -webkit-appearance: none; background: var(--ground-2); border: 1px solid var(--rule); border-radius: 12px; padding: 13px 40px 13px 15px; min-height: 50px; font: 400 16px var(--font-text); color: var(--ink)"><option value="">Choose one</option><option>Under KSh 1 million</option><option>KSh 1 to 5 million</option><option>KSh 5 to 50 million</option><option>Over KSh 50 million</option><option>Prefer not to say</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4A6478" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; right: 15px; bottom: 17px; pointer-events: none"><path d="M6 9l6 6 6-6"></path></svg></div>
-            <div><label for="a-web" style="display: block; margin-bottom: 8px; color: var(--ink); font: 500 0.875rem var(--font-text)">Website or social page</label><input id="a-web" name="website" type="text" placeholder="Optional" style="box-sizing: border-box; width: 100%; background: var(--ground-2); border: 1px solid var(--rule); border-radius: 12px; padding: 13px 15px; min-height: 50px; font: 400 16px var(--font-text); color: var(--ink)"></div>
-          </div>
-
-          <p style="margin: 36px 0 18px; padding-top: 30px; border-top: 1px solid var(--rule); color: var(--ink); font: 700 1.375rem/1.2 var(--font-display); letter-spacing: -0.01em">Your membership</p>
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 20px">
-            <div style="position: relative"><label for="a-plan" style="display: block; margin-bottom: 8px; color: var(--ink); font: 500 0.875rem var(--font-text)">Plan<span style="color: var(--error)" aria-hidden="true"> *</span></label><select id="a-plan" name="plan" required="true" value="{{ plan }}" onChange="{{ setPlan }}" style="box-sizing: border-box; width: 100%; appearance: none; -webkit-appearance: none; background: var(--ground-2); border: 1px solid var(--rule); border-radius: 12px; padding: 13px 40px 13px 15px; min-height: 50px; font: 400 16px var(--font-text); color: var(--ink)"><option value="">Choose one</option><option value="Flagship">Flagship (from KSh 150,000)</option><option value="Navigator">Navigator (KSh 7,500 a month)</option><option value="Harbour">Harbour (KSh 2,500 a month)</option><option value="Not sure">Not sure, help me choose</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4A6478" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; right: 15px; bottom: 17px; pointer-events: none"><path d="M6 9l6 6 6-6"></path></svg></div>
-            <div style="position: relative"><label for="a-heard" style="display: block; margin-bottom: 8px; color: var(--ink); font: 500 0.875rem var(--font-text)">How did you hear about us?</label><select id="a-heard" name="heard" style="box-sizing: border-box; width: 100%; appearance: none; -webkit-appearance: none; background: var(--ground-2); border: 1px solid var(--rule); border-radius: 12px; padding: 13px 40px 13px 15px; min-height: 50px; font: 400 16px var(--font-text); color: var(--ink)"><option value="">Choose one</option><option>LinkedIn</option><option>Instagram</option><option>WhatsApp</option><option>Facebook or TikTok</option><option>A friend or colleague</option><option>An event</option><option>Other</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4A6478" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; right: 15px; bottom: 17px; pointer-events: none"><path d="M6 9l6 6 6-6"></path></svg></div>
-          </div>
-
-          <fieldset style="margin: 22px 0 0; padding: 0; border: 0; min-width: 0">
-            <legend style="padding: 0; margin-bottom: 12px; color: var(--ink); font: 500 0.875rem var(--font-text)">What do you need most? Pick any.</legend>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 10px">
-              <sc-for list="{{ needs }}" as="n" hint-placeholder-count="8"><label style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--rule); border-radius: 12px; background: var(--ground-2); color: var(--ink); font: 400 15px var(--font-text); cursor: pointer"><input type="checkbox" name="needs" value="{{ n.t }}" style="width: 18px; height: 18px; margin: 0; flex: none; accent-color: #00846D">{{ n.t }}</label></sc-for>
-            </div>
-          </fieldset>
-
-          <div style="margin-top: 22px"><label for="a-goals" style="display: block; margin-bottom: 8px; color: var(--ink); font: 500 0.875rem var(--font-text)">What do you want to achieve in the next 12 months? One or two sentences is enough.<span style="color: var(--error)" aria-hidden="true"> *</span></label><textarea id="a-goals" name="goals" rows="5" required="true" style="box-sizing: border-box; width: 100%; background: var(--ground-2); border: 1px solid var(--rule); border-radius: 12px; padding: 13px 15px; font: 400 16px/1.55 var(--font-text); color: var(--ink); resize: vertical"></textarea></div>
-
-          <div style="margin-top: 26px; display: flex; flex-direction: column; gap: 14px">
-            <label style="display: flex; align-items: flex-start; gap: 12px; color: var(--ink-soft); font: 400 15px/1.55 var(--font-text); cursor: pointer"><input type="checkbox" name="consent" value="Yes" required="true" style="width: 18px; height: 18px; margin: 3px 0 0; flex: none; accent-color: #00846D"><span>I agree that Dhow Partners may use these details to assess my application and contact me, as set out in the <a href="/privacy" style="color: var(--ink); text-decoration: underline; text-decoration-color: var(--green); text-underline-offset: 3px">privacy policy</a>.<span style="color: var(--error)" aria-hidden="true"> *</span></span></label>
-            <label style="display: flex; align-items: flex-start; gap: 12px; color: var(--ink-soft); font: 400 15px/1.55 var(--font-text); cursor: pointer"><input type="checkbox" name="investors" value="Yes" style="width: 18px; height: 18px; margin: 3px 0 0; flex: none; accent-color: #00846D"><span>Optional: I agree that my business profile may be shared with vetted investors. You will ask me before each introduction.</span></label>
-          </div>
-
           <div aria-hidden="true" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap"><label>Leave this empty<input type="text" name="hp" tabindex="-1" autocomplete="off"></label></div>
           <sc-if value="{{ hasErr }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 26px 0 0; padding: 14px 16px; border-radius: 12px; background: #FBECEC; color: var(--error); font: 500 15px/1.5 var(--font-text); text-align: center">{{ errMsg }}</p></sc-if>
-          <div style="margin-top: 32px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+          <div style="margin-top: 28px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
             <button type="submit" disabled="{{ sending }}" style="display: inline-flex; align-items: center; gap: 14px; background: var(--ink); color: #FFFFFF; border: 0; border-radius: 999px; padding: 14px 14px 14px 30px; font: 500 15px var(--font-text); cursor: pointer; box-shadow: 0 12px 24px -10px rgba(0,57,95,0.5)">{{ submitLabel }}<span style="width: 38px; height: 38px; border-radius: 999px; background: var(--green); color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true"><line x1="6" y1="18" x2="18" y2="6"></line><polyline points="8 6 18 6 18 16"></polyline></svg></span></button>
-            <span style="color: var(--ink-soft); font: 400 14px var(--font-text)">Deadline: Wednesday 13 January 2027</span>
+            <span style="color: var(--ink-soft); font: 400 14px/1.5 var(--font-text); max-width: 44ch; text-wrap: balance">By applying, you agree that we use these details to review your application and contact you. See our <a href="/privacy" style="color: var(--ink); text-decoration: underline; text-decoration-color: var(--green); text-underline-offset: 3px">privacy policy</a>.</span>
           </div>
         </form>
       </sc-if>
@@ -293,13 +202,69 @@
         <div style="padding: 32px 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px">
           <span style="width: 68px; height: 68px; border-radius: 22px; background: linear-gradient(145deg, #63B8A8 0%, #00846D 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), inset 0 -3px 0 rgba(0,0,0,0.12), 0 10px 18px -6px rgba(0,132,109,0.55); display: inline-flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"></path></svg></span>
           <h3 style="margin: 0; color: var(--ink); font: 700 2rem/1.15 var(--font-display); letter-spacing: -0.02em">Application received.</h3>
-          <p style="margin: 0; color: var(--ink-soft); font: 400 1.125rem/1.6 var(--font-text); max-width: 44ch">Thank you. We will email you our decision by Friday 15 January 2027. If you are accepted, you will get an acceptance email and a welcome call before the programme starts on Monday 18 January.</p>
+          <p style="margin: 0; color: var(--ink-soft); font: 400 1.125rem/1.6 var(--font-text); max-width: 44ch">Thank you. You will hear from us by Friday 15 January 2027. If you are accepted, we set up a welcome call before the programme starts on Monday 18 January.</p>
           <a href="/" style="margin-top: 8px; color: var(--ink); font: 500 0.9375rem var(--font-text); text-decoration: underline; text-decoration-color: var(--green); text-underline-offset: 4px">Back to dhowpartners.com</a>
           <sc-if value="{{ isPreview }}" hint-placeholder-val="{{ false }}"><p style="margin: 10px 0 0; color: var(--ink-soft); font: 400 13px/1.5 var(--font-text)">Design preview: nothing was saved. On dhowpartners.com this form saves to your Google Sheet.</p></sc-if>
         </div>
       </sc-if>
     </div>
   </section>
+  <section class="wrap" style="padding: 0">
+    <div style="background: var(--ground); border-radius: clamp(24px, 3.5vw, 44px); padding: clamp(40px, 7vw, 88px) clamp(22px, 7vw, 96px); text-align: center">
+      <h2 style="margin: 0 auto; color: var(--ink); font: 500 clamp(1.6rem, 2.6vw, 2.25rem)/1.1 var(--font-display); letter-spacing: -0.02em">Why join</h2>
+      <p class="introtext" style="margin: clamp(22px, 3vw, 34px) auto 0; color: var(--ink-soft); font: 400 clamp(1.1875rem, 2.2vw, 1.75rem)/1.5 var(--font-text); letter-spacing: -0.01em; max-width: 46ch; text-wrap: pretty">Growing a business in Kenya takes the right advice and the right people at the right time. Every member gets <span style="color: var(--ink); font-weight: 600">KRA and registry deadline reminders</span>, <span style="color: var(--ink); font-weight: 600">an advice call every month</span>, <span style="color: var(--ink); font-weight: 600">a members’ network</span> and <span style="color: var(--ink); font-weight: 600">discounts with our partner firms</span>. Navigator adds <span style="color: var(--ink); font-weight: 600">introductions to investors, buyers and partners</span>. Round one has 50 places.</p>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding: clamp(72px, 10vw, 128px) 0 0; text-align: center">
+    <h2 style="margin: 0 auto; color: var(--ink); font: 500 clamp(1.9rem, 3.1vw, 3rem)/1.08 var(--font-display); letter-spacing: -0.025em">What we do</h2>
+    <div role="group" aria-label="What we do" style="margin: clamp(28px, 4vw, 44px) auto 0; max-width: 760px; display: flex; justify-content: center; gap: clamp(8px, 1.4vw, 16px)">
+      <sc-for list="{{ tabs }}" as="b" hint-placeholder-count="3"><button type="button" aria-pressed="{{ b.pressed }}" onClick="{{ b.on }}" style="{{ b.style }}">{{ b.t }}</button></sc-for>
+    </div>
+    <p aria-live="polite" style="margin: clamp(28px, 4vw, 44px) auto 0; min-height: 4.5em; color: var(--ink); font: 400 clamp(1.1875rem, 2.2vw, 1.75rem)/1.5 var(--font-text); letter-spacing: -0.01em; max-width: 42ch; text-wrap: pretty">{{ wdText }}</p>
+  </section>
+
+  <section id="perks" class="wrap" aria-label="What members get" style="padding: clamp(56px, 8vw, 104px) 0 0">
+    <div style="{{ pPanel }}">
+      <h2 style="margin: 0 auto; position: relative; color: var(--ink); font: 700 clamp(1.9rem, 3.1vw, 3rem)/1.08 var(--font-display); letter-spacing: -0.03em">What members get</h2>
+      <div aria-hidden="true" style="position: relative; display: flex; justify-content: center; gap: 6px; margin-top: 22px"><span style="width: 64px; height: 3px; border-radius: 3px; background: var(--green)"></span><span style="width: 12px; height: 3px; border-radius: 3px; background: var(--green-soft)"></span></div>
+    </div>
+    <sc-if value="{{ lg }}" hint-placeholder-val="{{ true }}">
+      <div style="position: relative; z-index: 1; margin-top: calc(-1 * clamp(140px, 13vw, 180px)); padding: 0 clamp(24px, 3vw, 44px) 8px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px">
+        <sc-for list="{{ gCards }}" as="c" hint-placeholder-count="6"><div class="c3d" style="{{ gCard }}">
+          <span style="{{ c.tile }}">{{ c.icon }}</span>
+          <h3 style="margin: 24px 0 0; color: var(--ink); font: 600 clamp(1.3rem, 1.8vw, 1.5rem)/1.2 var(--font-display); letter-spacing: -0.015em">{{ c.t }}</h3>
+          <p style="margin: 12px 0 0; color: var(--ink-soft); font: 400 clamp(1rem, 1.2vw, 1.0625rem)/1.65 var(--font-text)">{{ c.b }}</p>
+        </div></sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{ notLg }}" hint-placeholder-val="{{ false }}">
+    <div id="pStage" role="region" aria-roledescription="carousel" aria-label="What members get" tabindex="0" style="{{ pStage }}">
+      <sc-for list="{{ pCards }}" as="c" hint-placeholder-count="6"><div data-pcard="" aria-hidden="{{ c.hidden }}" onClick="{{ c.on }}" style="{{ c.style }}">
+        <span style="{{ c.tile }}">{{ c.icon }}</span>
+        <h3 style="margin: 24px 0 0; color: var(--ink); font: 600 clamp(1.3rem, 1.8vw, 1.5rem)/1.2 var(--font-display); letter-spacing: -0.015em; opacity: var(--tO, 1); transition: opacity 600ms">{{ c.t }}</h3>
+        <p style="margin: 12px 0 0; color: var(--ink-soft); font: 400 clamp(1rem, 1.2vw, 1.0625rem)/1.65 var(--font-text); opacity: var(--tO, 1); transition: opacity 600ms">{{ c.b }}</p>
+      </div></sc-for>
+    </div>
+    <div style="display: flex; justify-content: center; align-items: center; gap: 18px; margin-top: 4px">
+      <button type="button" class="parrow" aria-label="Previous" onClick="{{ pPrev }}" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--rule); background: #FFFFFF; color: var(--ink); display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+      <div style="display: flex; align-items: center; gap: 2px">
+        <sc-for list="{{ dots }}" as="d" hint-placeholder-count="6"><button type="button" aria-label="{{ d.label }}" onClick="{{ d.on }}" style="height: 28px; padding: 0 3px; border: 0; background: none; cursor: pointer; display: inline-flex; align-items: center"><span style="{{ d.bar }}"></span></button></sc-for>
+      </div>
+      <button type="button" class="parrow" aria-label="Next" onClick="{{ pNext }}" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--rule); background: #FFFFFF; color: var(--ink); display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+    </div>
+    </sc-if>
+  </section>
+
+  <section id="timeline" class="wrap" style="padding: clamp(80px, 11vw, 140px) 0; text-align: center">
+    <h2 style="margin: 0 auto; color: var(--ink); font: 500 clamp(1.9rem, 3.1vw, 3rem)/1.08 var(--font-display); letter-spacing: -0.025em">The timeline</h2>
+    <p style="margin: 22px auto 0; color: var(--ink-soft); font: 400 clamp(1.0625rem, 1.4vw, 1.1875rem)/1.6 var(--font-text); max-width: 52ch; text-wrap: pretty">Here is what happens from the day you apply to the end of your first year.</p>
+    <div style="margin: clamp(32px, 4vw, 44px) auto 0; width: fit-content; max-width: 100%; text-align: left; display: flex; flex-direction: column; gap: 18px">
+      <sc-for list="{{ timeline }}" as="l" hint-placeholder-count="4"><p style="margin: 0; display: flex; align-items: baseline; gap: 12px; color: var(--ink-soft); font: 400 clamp(1.0625rem, 1.6vw, 1.25rem)/1.5 var(--font-text)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00846D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; position: relative; top: 2px"><path d="M4 12h15M13 6l6 6-6 6"></path></svg><span><span style="color: var(--ink); font-weight: 600">{{ l.k }}:</span> {{ l.v }}</span></p></sc-for>
+    </div>
+  </section>
+
+
 
   <section id="faq" style="background: var(--ground); padding: clamp(80px, 10vw, 128px) 0">
     <div class="wrap">
@@ -356,14 +321,6 @@
     </div>
   </sc-if>
 
-  <sc-if value="{{ showPromo }}" hint-placeholder-val="{{ false }}">
-    <div role="dialog" aria-modal="true" aria-label="Dhow Partners Membership" onClick="{{ promoBackdrop }}" style="position:fixed;inset:0;z-index:140;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,26,44,0.74);animation:promoFade 260ms ease-out">
-      <div style="position:relative;width:min(420px,calc(100vw - 48px),calc((100vh - 96px) * 0.5625));animation:promoRise 380ms cubic-bezier(0.22,1,0.36,1)">
-        <a href="#apply" onClick="{{ promoGo }}" aria-label="Apply for Dhow Partners Membership" style="display:block;border-radius:20px;overflow:hidden;box-shadow:0 30px 80px -20px rgba(0,0,0,0.65)"><img src="/assets/membership-open.webp" alt="Applications are open. Dhow Partners Membership, spaces are limited. Deadline Wednesday 13 January 2027. Apply now." width="900" height="1600" style="display:block;width:100%;height:auto"></a>
-        <button type="button" data-promo-close onClick="{{ closePromo }}" aria-label="Close" style="position:absolute;top:-16px;right:-16px;width:48px;height:48px;border-radius:999px;border:0;background:#FFFFFF;color:#00395F;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,0.4)" style-focus="outline:3px solid #63B8A8;outline-offset:3px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
-      </div>
-    </div>
-  </sc-if>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7800}}'>
@@ -377,7 +334,7 @@ class Component extends DCLogic {
     // A plan picked on the home page arrives as ?plan=Harbour (or Navigator, Flagship) and is preselected in the form.
     let plan0 = '';
     try { const q = new URLSearchParams(window.location.search).get('plan') || ''; if (['Harbour', 'Navigator', 'Flagship'].indexOf(q) >= 0) plan0 = q; } catch (err) {}
-    this.state = { plan: plan0, sent: false, wd: 0, pIdx: 0, m: vw0 < 860, xs: vw0 < 400, lg: vw0 >= 1200, menu: false, open: {}, cookie: this.readConsent(), cookieOpen: false, promo: false };
+    this.state = { plan: plan0, sent: false, wd: 0, pIdx: 0, m: vw0 < 860, xs: vw0 < 400, lg: vw0 >= 1200, menu: false, open: {}, cookie: this.readConsent(), cookieOpen: false };
   }
   componentDidMount() {
     this._rz = () => { const vw = window.innerWidth || 1200; const m = vw < 860, xs = vw < 400, lg = vw >= 1200; if (m !== this.state.m || xs !== this.state.xs || lg !== this.state.lg) { this.setState({ m: m, xs: xs, lg: lg }); setTimeout(() => this.initStage(), 120); } if (!m && this.state.menu) { try { document.body.style.overflow = ''; } catch (e) {} this.setState({ menu: false }); } };
@@ -386,10 +343,6 @@ class Component extends DCLogic {
     this._initT = setTimeout(() => this.initStage(), 200);
     try { document.documentElement.lang = 'en-GB'; } catch (e) {}
     if (this.state.cookie === 'accepted') this.loadGA();
-    this._ps = () => this.maybePromo();
-    window.addEventListener('scroll', this._ps, { passive: true });
-    this._pk = (e) => { if (e.key === 'Escape' && this.state.promo) this.closePromo(); };
-    window.addEventListener('keydown', this._pk);
     this._dr = (e) => { const f = e.target && e.target.form; if (f && f.hasAttribute('data-draft')) this.saveDraft(f); };
     document.addEventListener('input', this._dr, true);
     document.addEventListener('change', this._dr, true);
@@ -429,39 +382,13 @@ class Component extends DCLogic {
   componentWillUnmount() {
     try {
       window.removeEventListener('resize', this._rz);
-      if (this._ps) window.removeEventListener('scroll', this._ps);
       if (this._dr) { document.removeEventListener('input', this._dr, true); document.removeEventListener('change', this._dr, true); }
-      if (this._pk) window.removeEventListener('keydown', this._pk);
       document.body.style.overflow = '';
       if (this._pu) window.removeEventListener('pointerup', this._pu);
       if (this._pInt) clearInterval(this._pInt);
       if (this._io) this._io.disconnect();
       clearTimeout(this._initT);
     } catch (e) {}
-  }
-  // "Applications are open" pop-up: only on this page, once per visit, after scrolling, until 31 December 2026 (Nairobi).
-  promoActive() { return this._live && Date.now() < Date.UTC(2026, 11, 31, 21, 0, 0); }
-  maybePromo() {
-    const s = this.state;
-    if (s.promo || this._promoDone || !this.promoActive()) return;
-    if (s.cookie === null || s.cookieOpen || s.menu) return;
-    let seen = false;
-    try { seen = sessionStorage.getItem('dp-membership-popup') === 'seen'; } catch (e) {}
-    if (seen) { this._promoDone = true; return; }
-    const y = window.scrollY || document.documentElement.scrollTop || 0;
-    if (y < (window.innerHeight || 800) * 0.5) return;
-    this._promoDone = true;
-    this._promoFocus = document.activeElement;
-    try { document.body.style.overflow = 'hidden'; } catch (e) {}
-    this.setState({ promo: true });
-    setTimeout(() => { try { const b = document.querySelector('[data-promo-close]'); if (b) b.focus(); } catch (e) {} }, 60);
-    this.trackEv('membership_popup_view', { page: 'apply' });
-  }
-  closePromo() {
-    try { sessionStorage.setItem('dp-membership-popup', 'seen'); } catch (e) {}
-    try { document.body.style.overflow = ''; } catch (e) {}
-    this.setState({ promo: false });
-    try { if (this._promoFocus && this._promoFocus.focus) this._promoFocus.focus(); } catch (e) {}
   }
   readConsent() { try { const v = localStorage.getItem('dp-cookie-consent'); return (v === 'accepted' || v === 'declined') ? v : null; } catch (e) { return null; } }
   setConsent(v) { try { localStorage.setItem('dp-cookie-consent', v); } catch (e) {} this.setState({ cookie: v, cookieOpen: false }); if (v === 'accepted') this.loadGA(); else if (window.gtag) window.gtag('consent', 'update', { analytics_storage: 'denied' }); }
@@ -572,16 +499,8 @@ class Component extends DCLogic {
     const tabs = wdData.map((d, i) => ({ t: d.t, pressed: i === wi ? 'true' : 'false', on: () => this.setState({ wd: i }), style: 'flex:1 1 0;min-width:0;max-width:240px;min-height:54px;padding:0 10px;border-radius:999px;cursor:pointer;font:500 clamp(1rem,1.6vw,1.1875rem) var(--font-text);transition:background 240ms,color 240ms;border:1.5px solid #00395F;' + (i === wi ? 'background:#63B8A8;color:#00395F;' : 'background:#00395F;color:#FFFFFF;') }));
 
     return {
-      showPromo: !!s.promo,
-      closePromo: () => this.closePromo(),
-      promoBackdrop: (e) => { if (e && e.target === e.currentTarget) this.closePromo(); },
-      promoGo: (e) => {
-        try { if (e && e.preventDefault) e.preventDefault(); } catch (err) {}
-        this.closePromo();
-        this.trackEv('membership_popup_click', { page: 'apply' });
-        setTimeout(() => { try { const t = document.getElementById('apply'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) {} }, 30);
-      },
       plan: s.plan || '',
+      hasPlan: !!s.plan,
       sent: !!s.sent,
       notSent: !s.sent,
       showForm: phase === 'open' && !s.sent,
@@ -612,7 +531,6 @@ class Component extends DCLogic {
           .then(() => { this.dropDraft('reminder'); this.setState({ rSent: true, rSending: false }); this.trackEv('membership_reminder', {}); })
           .catch(() => this.setState({ rSending: false, rErr: 'That did not send. Please check your connection and try again.' }));
       },
-      setPlan: (e) => this.setState({ plan: e.target.value }),
       pickFounder: () => this.setState({ plan: 'Harbour' }),
       pickGrowth: () => this.setState({ plan: 'Navigator' }),
       pickEntry: () => this.setState({ plan: 'Flagship' }),
@@ -623,7 +541,15 @@ class Component extends DCLogic {
         try { new FormData(e.target).forEach((v, k) => { data[k] = data[k] ? data[k] + ', ' + v : v; }); } catch (err) {}
         if (data.hp) { this.setState({ sent: true }); return; }
         delete data.hp;
-        if (data.email) data.email = String(data.email).trim().toLowerCase();
+        // One contact field: an email or a WhatsApp number. The sheet's script skips rows without a name and an email, so both are always filled.
+        const contact = String(data.contact || '').trim(), isMail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact), digits = contact.replace(/\D/g, '').length;
+        if (!isMail && (digits < 9 || /[a-z@]/i.test(contact))) { this.setState({ err: 'Please check your email or WhatsApp number, so we can reach you.' }); return; }
+        delete data.contact;
+        data.name = data.company;
+        data.email = isMail ? contact.toLowerCase() : 'WhatsApp: ' + contact;
+        data.phone = isMail ? '' : contact;
+        data.plan = this.state.plan || 'Not chosen';
+        data.consent = 'Yes';
         if (!SHEET_URL || !this._live) { this.setState({ sent: true, preview: true }); return; }
         this.setState({ sending: true, err: '' });
         fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) })
@@ -661,15 +587,13 @@ class Component extends DCLogic {
       timeline: [
         { k: 'Applications open', v: 'Monday 9 November 2026' },
         { k: 'Applications close', v: 'Wednesday 13 January 2027' },
-        { k: 'Decisions', v: 'every applicant hears from us by email by Friday 15 January 2027' },
-        { k: 'Welcome', v: 'your acceptance email, then a welcome call with our team' },
+        { k: 'Decisions', v: 'every applicant hears from us by Friday 15 January 2027' },
+        { k: 'Welcome', v: 'a welcome call with our team' },
         { k: 'Programme starts', v: 'Monday 18 January 2027, and runs for one year' }
       ],
       founder: L(['A compliance calendar with KRA and registry deadline reminders', 'One 30-minute advisory call every month', 'Discounts with our partner firms', 'The members-only WhatsApp group', 'A members\' meetup every quarter', '5% off Dhow Partners fees']),
       growth: L(['A compliance health check each quarter with a partner accountant', '2 curated introductions each quarter: investors, buyers or partners', 'We represent your company at one event each quarter', '10% off Dhow Partners fees']),
       entry: L(['Company registration, KRA PIN and statutory registrations', 'Your work permit, handled with a licensed partner firm', 'Introductions to banks and office space', 'One team and a written setup plan', 'Weekly check-ins until setup is done', '6 months of Navigator membership included']),
-      rules: L(['You run a business in Kenya, or are about to start one', 'You lead it: founder, director or manager', 'You send one application per business', 'You apply by Wednesday 13 January 2027']),
-      needs: L(['Opportunities and events', 'Investor access', 'Company setup and permits', 'Tax and accounting', 'Legal and compliance', 'Hiring and payroll', 'Marketing and launch', 'Technology']),
       faqs: [
         { q: 'When do I pay?', a: 'Only after you are accepted. Nothing is charged when you apply. Once we accept you, we send you a payment link.' },
         { q: 'What is free?', a: 'Your first 30-minute call with us is free for anyone, and applying for membership is free. Harbour and Navigator members also get a 30-minute advice call every month as part of their plan. Everything else is covered by your plan, or quoted before any work starts.' },
@@ -681,10 +605,10 @@ class Component extends DCLogic {
         { q: 'Are spaces limited?', a: 'Yes. Spaces in round one are limited, so make sure you apply before the deadline.' },
         { q: 'When is the deadline?', a: 'Wednesday 13 January 2027. We make all our decisions after the deadline, and every applicant hears from us by Friday 15 January.' },
         { q: 'How do you choose members?', a: 'Our team reads every application. We look at what your business needs, the stage it is at, and whether our membership can genuinely help you.' },
-        { q: 'When will I hear back?', a: 'By Friday 15 January 2027. Every applicant gets a decision by email. If you are accepted, your acceptance email is followed by a welcome call.' },
+        { q: 'When will I hear back?', a: 'By Friday 15 January 2027. Every applicant gets a decision by email or WhatsApp. If you are accepted, we follow up with a welcome call.' },
         { q: 'How long does membership last?', a: 'One year. The programme officially starts on Monday 18 January 2027 and runs for a full year.' },
         { q: 'Can you represent my business at events?', a: 'Yes. Navigator members have us represent their company at one event each quarter. Harbour members can ask for it at a member rate.' },
-        { q: 'Will you share my details with investors?', a: 'Only if you tick the investor box on the form, and even then we ask you before every introduction. We never share your details without your consent.' },
+        { q: 'Will you share my details with investors?', a: 'No, not without asking you first. We ask before every introduction, and we never share your details without your consent.' },
         { q: 'Is Dhow Partners a law or accounting firm?', a: 'No. Our own team handles company setup: registration, KRA PIN and business permits. Legal, tax, accounting and other specialist work is done by independent, licensed partner firms that contract with you directly, and we coordinate them.' }
       ]
     };

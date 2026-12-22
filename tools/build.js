@@ -247,7 +247,7 @@ function minifiedRuntime() {
   const browser = await chromium.launch();
   const ctx = await browser.newContext({ viewport: { width: 1366, height: 900 } });
   await ctx.addInitScript(() => {
-    try { localStorage.setItem('dp-cookie-consent', 'declined'); sessionStorage.setItem('dp-membership-popup', 'seen'); } catch (e) {}
+    try { localStorage.setItem('dp-cookie-consent', 'declined'); } catch (e) {}
   });
   const local = process.env.LOCAL_NODE_MODULES;
   await ctx.route(/unpkg\.com/, (rt) => {
