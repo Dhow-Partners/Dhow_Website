@@ -144,6 +144,7 @@
 .p1pjd6ns{position: absolute; inset: 0px; transform: translate(2px, 2px);}
 .p1pnoenj{position: absolute; left: 0px; right: 0px; bottom: 0px; padding: 22px; display: flex; flex-direction: column; gap: 2px; z-index: 1;}
 .p1ppcddo{display: inline-block; width: 0.5em; height: 0.5em; border-radius: 50%; background: rgb(99, 184, 168); margin: 0px 0.035em; transform: translateY(0.012em);}
+.p1ppxht1{margin: 8px 0px 0px; color: var(--ink); font: 500 0.9375rem/1.5 var(--font-text);}
 .p1pxqyov{display: flex; flex-direction: column; gap: 9px;}
 .p1q93nyg{position: absolute; inset: 0px; transform: translate(6px, 6px);}
 .p1qcugq4{position: relative; z-index: 1; display: grid; width: 100vw; margin-left: calc(50% - 50vw); overflow: hidden; margin-top: calc(-1 * clamp(140px, 13vw, 180px)); padding: 36px 0px 68px; outline: none; cursor: grab;}
@@ -323,6 +324,7 @@
 .prw5gag{flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; background: var(--ink); color: rgb(255, 255, 255); display: inline-flex; align-items: center; justify-content: center;}
 .psbzyok{position: absolute; right: -8px; bottom: -10px; transform: rotate(180deg);}
 .psluzic{position: absolute; inset: 0px; transform: translate(8px, 8px);}
+.psssj68{margin-top: 16px; display: flex; align-items: center; justify-content: center; min-height: 50px; border-radius: 999px; font: 500 15px var(--font-text); text-decoration: none; background: var(--ink); color: rgb(255, 255, 255);}
 .psv2tl3{margin: 22px 0px 0px; padding: 0px; border: 0px; min-width: 0px;}
 .pswib0r{background: none; border: 0px; padding: 0px; cursor: pointer; color: rgb(220, 230, 236); font: 400 14px var(--font-text);}
 .pt6rmd3{margin: 0px; display: flex; align-items: baseline; gap: 12px; color: var(--ink-soft); font: 400 clamp(1.0625rem, 1.6vw, 1.25rem)/1.5 var(--font-text);}
