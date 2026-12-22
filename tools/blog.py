@@ -101,7 +101,7 @@ def head(title, desc, url, image, ld, og_type='article', extra=''):
 <link rel="alternate" type="application/rss+xml" title="Dhow Partners on Medium" href="{MEDIUM_PROFILE}/feed">
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://miro.medium.com">
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&f[]=switzer@400,500&f[]=zodiak@400,700,800&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&display=swap"><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap"><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=zodiak@400,700,800&display=swap">
 <link rel="stylesheet" href="/assets/guide.css?v={CSS_V}">
 <link rel="stylesheet" href="/assets/blog.css?v={CSS_V}">
 {extra}<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
