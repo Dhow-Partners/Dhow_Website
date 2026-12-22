@@ -227,7 +227,7 @@ def build_post(p, posts):
     # Medium articles: give the Sources list its own small style
     body = re.sub(r'<h2>Sources</h2>\s*<ol>', '<h2>Sources</h2><ol class="b-sources">', body)
     body = re.sub(r'<a href="(https?://(?!dhowpartners\.com)[^"]+)"', r'<a href="\1" target="_blank" rel="noopener"', body)
-    out = head(p['seo_title'] + ' | Dhow Partners', p['description'], url, p['og'], ld,
+    out = head(p['seo_title'] + (' | Dhow Partners' if len(p['seo_title']) <= 45 else ''), p['description'], url, p['og'], ld,
                extra=f'<meta property="article:published_time" content="{p["date"]}"><meta property="article:section" content="{esc(p["category"])}">\n')
     out += f'''<main id="main" class="b-main">
   <article class="b-post">

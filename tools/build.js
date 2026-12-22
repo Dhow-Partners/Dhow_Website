@@ -218,7 +218,8 @@ async function renderPage(ctx, page) {
       html: root.innerHTML,
       styles,
       meta: {
-        title: document.title, desc: g('meta[name="description"]'), robots: g('meta[name="robots"]'),
+        // The site's pages share one source file, so the tab title can still be the home page's here. setTitle() writes each page's own title to og:title.
+        title: /\/apply$/.test(location.pathname) ? document.title : (g('meta[property="og:title"]') || document.title), desc: g('meta[name="description"]'), robots: g('meta[name="robots"]'),
         ogTitle: g('meta[property="og:title"]'), ogDesc: g('meta[property="og:description"]'),
         twTitle: g('meta[name="twitter:title"]'), twDesc: g('meta[name="twitter:description"]'),
       },
