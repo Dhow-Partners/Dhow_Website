@@ -198,19 +198,19 @@
 
 <sc-if value="{{ isAbout }}" hint-placeholder-val="{{ false }}">
   <section style="{{ wrap }}padding:clamp(112px,13vw,150px) 0 clamp(48px,6vw,80px)">
-    <div style="{{ grid12 }}"><div data-reveal style="{{ c_1_8 }}">
-      <h1 style="{{ h1 }}">Why we started Dhow Partners.</h1>
-      <p style="{{ lead }}margin-top:22px">We kept seeing the same thing. Good companies arrived in Kenya and lost months between lawyers, accountants, banks and regulators, with nobody running the whole process. We started Dhow Partners to be that team: one that brings in the right firms and keeps the work moving until you are up and running.</p>
-    </div></div>
+    <div data-reveal style="max-width:1080px;margin:0 auto;text-align:center">
+      <h1 style="margin:0 auto;color:var(--ink);font:700 clamp(2.75rem,6.6vw,6rem)/1 var(--font-display);letter-spacing:-0.035em;text-wrap:balance">Why we started Dhow Partners.</h1>
+      <p style="{{ lead }}margin:28px auto 0;max-width:58ch;text-wrap:pretty">We kept seeing the same thing. Good companies arrived in Kenya and lost months between lawyers, accountants, banks and regulators, with nobody running the whole process. We started Dhow Partners to be that team: one that brings in the right firms and keeps the work moving until you are up and running.</p>
+      <div style="margin-top:34px;display:flex;justify-content:center"><a class="bk" href="https://calendly.com/hello-dhowpartners/dhow-partners-30-minute-call" target="_blank" rel="noopener" aria-label="Book a call"><span class="bk-rest">Book a call<span class="bk-arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true"><line x1="6" y1="18" x2="18" y2="6"></line><polyline points="8 6 18 6 18 16"></polyline></svg></span></span><span class="bk-a" aria-hidden="true"><svg viewBox="4 5 90 90"><path fill="#FFFFFF" fill-rule="evenodd" d="M30 14 H54 A36 36 0 0 1 54 86 H30 Z M42 26 H54 A24 24 0 0 1 54 74 H42 Z M30 40 H42 V60 H30 Z"></path><path class="bk-dart" fill="#63B8A8" d="M8 46 H52 V36 L70 50 L52 64 V54 H8 Z"></path></svg></span><span class="bk-plus" aria-hidden="true">+</span><span class="bk-b" aria-hidden="true"><img src="/assets/call-person.svg" alt="" width="50" height="50"></span><span class="bk-talk" aria-hidden="true">Let's talk!</span></a></div>
+    </div>
   </section>
   <section style="{{ wrap }}padding:0 0 clamp(48px,6vw,80px)">
-    <div data-reveal style="position:relative;overflow:hidden;border-radius:var(--r-card);background:#00395F;box-shadow:var(--shadow-lift);padding:clamp(40px,6vw,88px) clamp(28px,6vw,96px)">
-      <sc-if value="{{ wideDeco }}" hint-placeholder-val="{{ true }}"><div aria-hidden="true" style="position:absolute;right:clamp(40px,7vw,110px);top:50%;transform:translateY(-50%);width:230px;height:230px;perspective:900px"><div style="position:relative;width:230px;height:230px;transform:rotateY(-18deg) rotateX(8deg);filter:drop-shadow(0 30px 30px rgba(0,0,0,0.45))"><svg viewBox="0 0 100 100" width="230" height="230" style="position:absolute;inset:0;transform:translate(12px,12px)"><path fill-rule="evenodd" d="M30 14 H54 A36 36 0 0 1 54 86 H30 Z M42 26 H54 A24 24 0 0 1 54 74 H42 Z M30 40 H42 V60 H30 Z" fill="#011B2E"></path><path d="M8 46 H52 V36 L70 50 L52 64 V54 H8 Z" fill="#004F40"></path></svg><svg viewBox="0 0 100 100" width="230" height="230" style="position:absolute;inset:0;transform:translate(10px,10px)"><path fill-rule="evenodd" d="M30 14 H54 A36 36 0 0 1 54 86 H30 Z M42 26 H54 A24 24 0 0 1 54 74 H42 Z M30 40 H42 V60 H30 Z" fill="#011B2E"></path><path d="M8 46 H52 V36 L70 50 L52 64 V54 H8 Z" fill="#004F40"></path></svg><svg viewBox="0 0 100 100" width="230" height="230" style="position:absolute;inset:0;transform:translate(8px,8px)"><path fill-rule="evenodd" d="M30 14 H54 A36 36 0 0 1 54 86 H30 Z M42 26 H54 A24 24 0 0 1 54 74 H42 Z M30 40 H42 V60 H30 Z" fill="#011B2E"></path><path d="M8 46 H52 V36 L70 50 L52 64 V54 H8 Z" fill="#004F40"></path></svg><svg viewBox="0 0 100 100" width="230" height="230" style="position:absolute;inset:0;transform:translate(6px,6px)"><path fill-rule="evenodd" d="M30 14 H54 A36 36 0 0 1 54 86 H30 Z M42 26 H54 A24 24 0 0 1 54 74 H42 Z M30 40 H42 V60 H30 Z" fill="#011B2E"></path><path d="M8 46 H52 V36 L70 50 L52 64 V54 H8 Z" fill="#004F40"></path></svg><svg viewBox="0 0 100 100" width="230" height="230" style="position:absolute;inset:0;transform:translate(4px,4px)"><path fill-rule="evenodd" d="M30 14 H54 A36 36 0 0 1 54 86 H30 Z M42 26 H54 A24 24 0 0 1 54 74 H42 Z M30 40 H42 V60 H30 Z" fill="#011B2E"></path><path d="M8 46 H52 V36 L70 50 L52 64 V54 H8 Z" fill="#004F40"></path></svg><svg viewBox="0 0 100 100" width="230" height="230" style="position:absolute;inset:0;transform:translate(2px,2px)"><path fill-rule="evenodd" d="M30 14 H54 A36 36 0 0 1 54 86 H30 Z M42 26 H54 A24 24 0 0 1 54 74 H42 Z M30 40 H42 V60 H30 Z" fill="#011B2E"></path><path d="M8 46 H52 V36 L70 50 L52 64 V54 H8 Z" fill="#004F40"></path></svg><svg viewBox="0 0 100 100" width="230" height="230" style="position:absolute;inset:0"><defs><linearGradient id="dpg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="1" stop-color="#C9D8E2"></stop></linearGradient><radialGradient id="dpd" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#9BE0D1"></stop><stop offset="1" stop-color="#00846D"></stop></radialGradient></defs><path fill-rule="evenodd" d="M30 14 H54 A36 36 0 0 1 54 86 H30 Z M42 26 H54 A24 24 0 0 1 54 74 H42 Z M30 40 H42 V60 H30 Z" fill="#FFFFFF"></path><path d="M8 46 H52 V36 L70 50 L52 64 V54 H8 Z" fill="#63B8A8"></path></svg></div></div></sc-if>
-      <div style="position:relative;max-width:{{ nameTextW }}">
-        <h2 style="margin:0;color:#FFFFFF;font:700 clamp(2rem,3.6vw,3.25rem)/1.05 var(--font-display);letter-spacing:-0.03em">The name.</h2>
-        <div style="width:48px;height:2px;background:#63B8A8;margin:26px 0"></div>
-        <p style="margin:0;color:#FFFFFF;font:400 clamp(1.125rem,1.6vw,1.375rem)/1.6 var(--font-text)">For centuries, dhows carried trade between East Africa and the rest of the world. We do the same job for modern business: getting you to where you want to be.</p>
+    <div data-reveal class="namecard">
+      <div>
+        <h2 style="{{ h2 }}">The name.</h2>
+        <p style="{{ lead }}margin:22px 0 0;max-width:36ch;text-wrap:pretty">For centuries, dhows carried trade between East Africa and the rest of the world. We do the same job for modern business: getting you to where you want to be.</p>
       </div>
+      <div id="penlogo" class="pl" role="img" aria-label="The Dhow Partners mark, drawn by hand with a fountain pen"><canvas aria-hidden="true"></canvas><svg viewBox="-22 -16 178 138" aria-hidden="true"><defs><linearGradient id="plInk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B0E11"></stop><stop offset="0.14" stop-color="#2C343B"></stop><stop offset="0.24" stop-color="#E9EFF3"></stop><stop offset="0.31" stop-color="#4A545C"></stop><stop offset="0.42" stop-color="#12161A"></stop><stop offset="0.78" stop-color="#050708"></stop><stop offset="0.93" stop-color="#3A444C"></stop><stop offset="1" stop-color="#0B0E11"></stop></linearGradient><linearGradient id="plGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A5A22"></stop><stop offset="0.2" stop-color="#F7E3AE"></stop><stop offset="0.36" stop-color="#D9AE5C"></stop><stop offset="0.62" stop-color="#A97B32"></stop><stop offset="0.86" stop-color="#E9C880"></stop><stop offset="1" stop-color="#6E4F1B"></stop></linearGradient><linearGradient id="plNib" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8D99A2"></stop><stop offset="0.3" stop-color="#FFFFFF"></stop><stop offset="0.52" stop-color="#C3CDD4"></stop><stop offset="1" stop-color="#76828B"></stop></linearGradient><filter id="plSoft" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="1.7"></feGaussianBlur></filter></defs><g class="pl-sh" transform="translate(105 102) rotate(-58)" filter="url(#plSoft)" opacity="0.26"><path d="M1 0 L14 -2.4 H96 V2.8 H14 Z" fill="#001A2C"></path></g><g class="pl-pen" transform="translate(102 98) rotate(-66)"><g class="pl-body"><path d="M0 0 C4 -1.1 8 -2.7 12.6 -3.1 L14.5 -2.9 V2.9 L12.6 3.1 C8 2.7 4 1.1 0 0 Z" fill="url(#plNib)"></path><path d="M0.6 0 H8.6" stroke="#46525B" stroke-width="0.32"></path><circle cx="9.1" cy="0" r="0.75" fill="#2B343B"></circle><path d="M7 -1.9 C9 -2.3 11 -2.6 13.6 -2.6" stroke="#FFFFFF" stroke-width="0.35" fill="none" opacity="0.9"></path><path d="M13.6 -3 C18 -3.7 24 -4 28 -4.1 V4.1 C24 4 18 3.7 13.6 3 Z" fill="url(#plInk)"></path><rect x="13.2" y="-3.15" width="1.5" height="6.3" rx="0.5" fill="url(#plGold)"></rect><rect x="28" y="-4.6" width="2.6" height="9.2" rx="0.6" fill="url(#plGold)"></rect><path d="M30.6 -4.8 H84 C89 -4.7 93 -4.1 95 -3.5 V3.5 C93 4.1 89 4.7 84 4.8 H30.6 Z" fill="url(#plInk)"></path><rect x="31.8" y="-4.85" width="0.7" height="9.7" fill="url(#plGold)"></rect><path d="M95 -3.7 H97.4 C98.3 -2.6 98.3 2.6 97.4 3.7 H95 Z" fill="url(#plGold)"></path></g></g></svg></div>
     </div>
   </section>
   
@@ -238,7 +238,7 @@
           <div style="{{ teamBio }}">
             <span style="{{ teamBioName }}">Samuel Ogera</span>
             <span style="{{ teamBioRole }}">Co-founder & CEO</span>
-            <p style="{{ teamBioText }}">Samuel is a founder and developer who likes turning ideas into working systems. His work at Dhow Partners includes technology support for Brandables International and setup and tech advice for GridFlow Solar. He leads the team that looks after clients from the first call until the agreed steps are done.</p>
+            <p data-notype style="{{ teamBioText }}">Samuel is a founder and developer who likes turning ideas into working systems. His work at Dhow Partners includes technology support for Brandables International and setup and tech advice for GridFlow Solar. He leads the team that looks after clients from the first call until the agreed steps are done.</p>
             <a href="https://www.linkedin.com/in/samuelogera/" target="_blank" rel="noopener" style="{{ teamBioLink }}" style-hover="background:var(--green);color:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 1 1 0 3.5a2.5 2.5 0 0 1 4.98 0zM.5 8h4V24h-4V8zM8 8h3.8v2.2h.05c.53-1 1.83-2.2 3.77-2.2 4.03 0 4.78 2.65 4.78 6.1V24h-4v-7.1c0-1.7-.03-3.9-2.38-3.9-2.38 0-2.74 1.86-2.74 3.78V24H8V8z"></path></svg><span>View LinkedIn</span></a>
           </div>
         </div>
@@ -252,7 +252,7 @@
           <div style="{{ teamBio }}">
             <span style="{{ teamBioName }}">Chemutai Ruto</span>
             <span style="{{ teamBioRole }}">Co-founder, Marketing</span>
-            <p style="{{ teamBioText }}">Chemutai has spent more than a decade building and running a real business, not just advising on them, which is why her marketing work is never theory. She leads Dhow Partners’s brand and go-to-market practice, turning positioning into plans a team can act on the next morning. Clients trust her because she has sat on their side of the table, raised the capital, and made the hard calls herself.</p>
+            <p data-notype style="{{ teamBioText }}">Chemutai has spent more than a decade building and running a real business, not just advising on them, which is why her marketing work is never theory. She leads Dhow Partners’s brand and go-to-market practice, turning positioning into plans a team can act on the next morning. Clients trust her because she has sat on their side of the table, raised the capital, and made the hard calls herself.</p>
             <a href="https://www.linkedin.com/in/chemutairuto/" target="_blank" rel="noopener" style="{{ teamBioLink }}" style-hover="background:var(--green);color:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 1 1 0 3.5a2.5 2.5 0 0 1 4.98 0zM.5 8h4V24h-4V8zM8 8h3.8v2.2h.05c.53-1 1.83-2.2 3.77-2.2 4.03 0 4.78 2.65 4.78 6.1V24h-4v-7.1c0-1.7-.03-3.9-2.38-3.9-2.38 0-2.74 1.86-2.74 3.78V24H8V8z"></path></svg><span>View LinkedIn</span></a>
           </div>
         </div>
@@ -305,8 +305,8 @@
           <div aria-hidden="true" style="display:flex;gap:6px;margin-bottom:14px"><span style="{{ stepBar1 }}"></span><span style="{{ stepBar2 }}"></span></div>
           <p style="margin:0 0 6px;color:var(--ink-soft);font:500 12px var(--font-text);letter-spacing:0.08em;text-transform:uppercase">Step {{ stepNo }} of 2</p>
           <sc-if value="{{ onStep1 }}" hint-placeholder-val="{{ true }}">
-            <h2 style="margin:0 0 8px;color:var(--ink);font:700 1.5rem/1.2 var(--font-display);letter-spacing:-0.01em">What would you like to know?</h2>
-            <p id="q-help" style="margin:0 0 20px;color:var(--ink-soft);font:400 15px/1.55 var(--font-text)">These are the questions we hear most. Tap any that fit.</p>
+            <h2 style="margin:0 0 8px;color:var(--ink);font:700 1.5rem/1.2 var(--font-display);letter-spacing:-0.01em">What do you need help with?</h2>
+            <p id="q-help" style="margin:0 0 20px;color:var(--ink-soft);font:400 15px/1.55 var(--font-text)">Pick the topics that fit.</p>
             <div role="group" aria-labelledby="q-help" style="display:flex;flex-wrap:wrap;gap:10px"><sc-for list="{{ qTopics }}" as="t" hint-placeholder-count="12"><button type="button" aria-pressed="{{ t.pressed }}" onClick="{{ t.on }}" style="{{ t.style }}"><span aria-hidden="true" style="{{ t.markStyle }}">{{ t.mark }}</span>{{ t.name }}</button></sc-for></div>
             <sc-if value="{{ hasQuick }}" hint-placeholder-val="{{ false }}"><div role="status" style="margin-top:20px;padding:18px 20px;border-radius:16px;background:#EEF3F1"><p style="margin:0;color:var(--ink);font:500 15px/1.5 var(--font-text)">{{ quickQ }}</p><p style="margin:4px 0 0;color:var(--ink-soft);font:400 15px/1.6 var(--font-text)">{{ quickA }}</p></div></sc-if>
             <div style="margin-top:22px"><label for="c-other" style="{{ fLabel }}">{{ otherLabel }}</label><textarea id="c-other" value="{{ otherVal }}" onChange="{{ setOther }}" style="{{ fOther }}" style-focus="border-color:var(--green);background:var(--card)"></textarea></div>
@@ -469,7 +469,7 @@ class Component extends DCLogic {
     step:1,
     errors:{}, sent:'idle', sendError:''
   };
-  componentDidMount(){
+  componentDidMount(){ setTimeout(()=>{ this.typeIn(); this.penLogo(); },0);
     try{document.documentElement.lang='en-GB';}catch(e){}
     this._lastPage=this.state.page; this._lastMenu=this.state.menu;
     this.updateLayout();
@@ -491,7 +491,7 @@ class Component extends DCLogic {
     this.applyReveal();
     setTimeout(()=>this.initTesti(),200);
   }
-  componentDidUpdate(){
+  componentDidUpdate(){ this.typeIn(); this.penLogo();
     // The framework passes the previous props here, not the previous state, so remember page and menu ourselves.
     // (Comparing with props counted a page view on every keystroke.)
     if(this._lastPage!==this.state.page){ this._lastPage=this.state.page; if(!this._fromPop && this.state.page!=='notfound') this.pushUrl(this.state.page); this._fromPop=false; this.setTitle(); this.trackView(); this.applyReveal(); setTimeout(()=>this.initTesti(),150); }
@@ -566,6 +566,81 @@ class Component extends DCLogic {
   inView(el){ const r=el.getBoundingClientRect(); const h=window.innerHeight||document.documentElement.clientHeight; return r.top < h*0.92; }
   reveal(el,delay){ if(!el||el.__rv) return; el.__rv=true; var self=this; setTimeout(()=>{ el.style.opacity='1'; el.style.transform='none'; if(el.querySelectorAll){ el.querySelectorAll('[data-count]').forEach(function(n){ self.countUp(n); }); } }, delay||0); }
   countUp(node){ if(node.__cu) return; node.__cu=true; var to=parseFloat(node.getAttribute('data-count'))||0; var suf=node.getAttribute('data-suffix')||''; if(this.state.reduceMotion){ node.textContent=to+suf; return; } var dur=1100,t0=null; var step=function(ts){ if(!t0)t0=ts; var p=Math.min(1,(ts-t0)/dur); var e=1-Math.pow(1-p,3); node.textContent=Math.round(e*to)+suf; if(p<1){requestAnimationFrame(step);} else {node.textContent=to+suf;} }; requestAnimationFrame(step); }
+  // Titles and longer paragraphs type themselves in, letter by letter, once, when they come into view.
+  // The letters are only there while it plays: afterwards the original text goes back, so copying, search and screen readers work as normal.
+  typeIn(){
+    if(this._tyOff===undefined) this._tyOff=!('IntersectionObserver' in window)||!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(this._tyOff||/^\/(privacy|terms|refunds)/.test(location.pathname)) return;
+    const root=document.getElementById('main')||document.body, list=[];
+    root.querySelectorAll('h1,h2,p').forEach(el=>{
+      if(el.__ty) return; el.__ty=true;
+      if(el.closest('[data-notype],figure,details,form,footer,header,[role="dialog"],[role="button"],[aria-live],[role="status"],[role="alert"],[aria-hidden="true"]')||el.querySelector('[data-count],svg,button')) return;
+      if(el.tagName==='P'&&el.textContent.trim().length<70) return;
+      const parts=el.tagName==='H1'?[].filter.call(el.children,c=>getComputedStyle(c).display==='block'):[];
+      (parts.length?parts:[el]).forEach(t=>list.push(t)); });
+    if(!list.length) return;
+    if(!this._tyIo) this._tyIo=new IntersectionObserver(es=>{ let wait=0; es.filter(e=>e.isIntersecting).forEach(e=>{ this._tyIo.unobserve(e.target); this.typePlay(e.target,wait); wait+=260; }); },{rootMargin:'0px 0px -8% 0px'});
+    list.forEach(t=>{ t.style.visibility='hidden'; });
+    let gone=false; const go=()=>{ if(gone) return; gone=true; list.forEach(t=>this._tyIo.observe(t)); };
+    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(go); setTimeout(go,700);
+  }
+  typePlay(el,wait){
+    const nodes=[], w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT); while(w.nextNode()) if(w.currentNode.nodeValue.trim()) nodes.push(w.currentNode);
+    const total=el.textContent.length, big=parseFloat(getComputedStyle(el).fontSize)>=26&&total<90;
+    const gap=big?Math.min(48,1300/total):Math.min(15,1500/total), dur=big?900:420, range=document.createRange(); let n=0;
+    // Measure every letter first, so the split text sits exactly where the real text sits.
+    const plan=nodes.map(node=>{ const t=node.nodeValue, W=[]; for(let i=0;i<t.length;i++){ range.setStart(node,i); range.setEnd(node,i+1); W.push(range.getBoundingClientRect().width); } return {node:node,t:t,W:W}; });
+    const swaps=plan.map(p=>{ const box=document.createElement('span'); let word=null;
+      for(let i=0;i<p.t.length;i++){ const ch=p.t[i]; if(/[ \n\t]/.test(ch)){ word=null; box.appendChild(document.createTextNode(ch)); n++; continue; }
+        if(!word){ word=document.createElement('span'); word.className='ty-w'; box.appendChild(word); }
+        const c=document.createElement('span'); c.className=big?'ty-c':'ty-c ty-s'; c.textContent=ch; c.style.width=p.W[i]+'px'; c.style.animationDelay=Math.round(wait+n*gap)+'ms'; word.appendChild(c); n++; }
+      p.node.parentNode.replaceChild(box,p.node); return [box,p.node]; });
+    el.style.visibility='';
+    setTimeout(()=>{ swaps.forEach(s=>{ if(s[0].parentNode) s[0].parentNode.replaceChild(s[1],s[0]); }); }, wait+n*gap+dur+60);
+  }
+  // About: a fountain pen draws our mark by hand, once, when it comes into view. The nib is a slanted ellipse stamped along
+  // each stroke, so lines go thick and thin and the ink gathers where the pen slows down, as on real paper.
+  penLogo(){ const el=document.getElementById('penlogo'); if(!el||el.__pl) return; el.__pl=true;
+    const cv=el.querySelector('canvas'), g=cv.getContext('2d'), pen=el.querySelector('.pl-pen'), sh=el.querySelector('.pl-sh'); if(!g) return;
+    const still=!('IntersectionObserver' in window)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const NAVY=[[0,33,58],[0,57,95],[34,92,132]], TEAL=[[0,104,86],[0,132,109],[74,170,152]], REST={x:104,y:96,r:-64,h:0.4};
+    const STROKES=[
+      {d:'M35.2 13.5 C34 21 33.8 30 34.6 40.5',ms:420,ink:NAVY,w:6.4},
+      {d:'M34.4 60.5 C33.6 69 33.8 78 35 88',ms:420,ink:NAVY,w:6.4},
+      {d:'M24.5 19.5 C33 13.6 46 12.4 56.5 14.6 C76 18.6 88.6 33 88.2 50.6 C87.8 69.4 73.6 84.4 54.4 86.6 C44 87.8 33.4 86.4 23 82.4',ms:1750,ink:NAVY,w:6.8},
+      {d:'M3.5 52.6 C17 49.4 30 50.8 43 50.2 C52 49.8 60 49.6 69.5 49.2',ms:760,ink:TEAL,w:5.6},
+      {d:'M53.4 34.6 C59.4 39.4 65.4 44.2 71.6 49.4 C65.6 54.4 59.6 59.6 52.2 65.8',ms:720,ink:TEAL,w:5.6}];
+    let seed=7; const rnd=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; };
+    const wave=(a,b,c)=>u=>Math.sin(u*a+b)*0.6+Math.sin(u*a*2.3+c)*0.4;
+    const P=STROKES.map(o=>{ const p=document.createElementNS('http://www.w3.org/2000/svg','path'); p.setAttribute('d',o.d); const L=p.getTotalLength(), n=Math.ceil(L*4), nx=wave(0.13,rnd()*6,rnd()*6), ny=wave(0.11,rnd()*6,rnd()*6), nw=wave(0.21,rnd()*6,rnd()*6), nc=wave(0.09,rnd()*6,rnd()*6), pts=[];
+      for(let i=0;i<=n;i++){ const u=L*i/n, q=p.getPointAtLength(u), k=i/n, end=Math.min(u,L-u);
+        const press=0.62+0.38*Math.min(1,end/7), tail=k>0.94?1-(k-0.94)/0.06*0.45:1;
+        const pool=Math.max(0,1-end/5), tone=Math.max(0,Math.min(1,0.5+nc(u)*0.42-pool*0.6));
+        pts.push({x:q.x+nx(u)*0.32,y:q.y+ny(u)*0.32,w:o.w*press*tail*(1+nw(u)*0.07),t:tone,s:rnd()}); }
+      return pts; });
+    const mix=(I,t)=>{ const a=t<0.5?I[0]:I[1], b=t<0.5?I[1]:I[2], k=t<0.5?t*2:t*2-1; return 'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*k)).join(',')+')'; };
+    let done=STROKES.map(()=>-1);
+    const size=()=>{ const r=Math.min(3,window.devicePixelRatio||1), w=el.clientWidth, h=el.clientHeight; cv.width=Math.round(w*r); cv.height=Math.round(h*r); const k=cv.width/178; g.setTransform(k,0,0,k,22*k,16*k); };
+    const stamp=(i,to)=>{ const I=STROKES[i].ink; for(let j=done[i]+1;j<=to;j++){ const q=P[i][j]; g.fillStyle=mix(I,q.t); g.beginPath(); g.ellipse(q.x,q.y,q.w/2,q.w*0.17,-0.72,0,6.2832); g.fill();
+        if(q.s>0.965){ g.globalAlpha=0.5; g.beginPath(); g.arc(q.x+(q.s-0.98)*q.w*30,q.y+(q.s-0.985)*q.w*26,0.16,0,6.2832); g.fill(); g.globalAlpha=1; } } if(to>done[i]) done[i]=to; };
+    const put=(x,y,r,h)=>{ pen.setAttribute('transform','translate('+(x+h*1.5).toFixed(2)+' '+(y-h*6).toFixed(2)+') rotate('+r.toFixed(2)+')'); sh.setAttribute('transform','translate('+(x+1+h*6).toFixed(2)+' '+(y+1+h*7).toFixed(2)+') rotate('+(r+9).toFixed(2)+')'); sh.setAttribute('opacity',(0.28-h*0.13).toFixed(3)); };
+    const rest=()=>put(REST.x,REST.y,REST.r,REST.h);
+    const redraw=()=>{ const was=done.slice(); size(); done=done.map(()=>-1); was.forEach((to,i)=>{ if(to>=0) stamp(i,to); }); };
+    if(window.ResizeObserver){ let w0=0; new ResizeObserver(()=>{ if(Math.abs(el.clientWidth-w0)>1){ w0=el.clientWidth; redraw(); } }).observe(el); }
+    size(); rest(); if(still){ P.forEach((p,i)=>stamp(i,p.length-1)); return; }
+    const lean=(x,y)=>-57+(x-50)*0.08+(y-50)*0.06, ease=k=>k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2, steps=[]; let from=[REST.x,REST.y,REST.r,REST.h];
+    P.forEach((p,i)=>{ const a=p[0], b=p[p.length-1], d=Math.hypot(a.x-from[0],a.y-from[1]); steps.push({ms:Math.min(620,190+d*5),f:from,t:[a.x,a.y,lean(a.x,a.y),0]}); steps.push({ms:STROKES[i].ms,i:i}); from=[b.x,b.y,lean(b.x,b.y),0]; });
+    steps.push({ms:800,f:from,t:[REST.x,REST.y,REST.r,REST.h]});
+    const run=()=>{ if(el.__run) return; el.__run=true; done=done.map(()=>-1); size(); let n=0, t0=0;
+      const tick=now=>{ if(!document.body.contains(el)) return; if(!t0) t0=now; let s=steps[n], k=(now-t0)/s.ms;
+        while(k>=1){ if(s.i!=null) stamp(s.i,P[s.i].length-1); t0+=s.ms; n++; if(n>=steps.length){ rest(); el.__run=false; return; } s=steps[n]; k=(now-t0)/s.ms; }
+        const e=ease(Math.max(0,k));
+        if(s.i!=null){ const p=P[s.i], j=Math.round(e*(p.length-1)), q=p[j]; stamp(s.i,j); put(q.x,q.y,lean(q.x,q.y)+Math.sin(now/110)*0.7,0); }
+        else put(s.f[0]+(s.t[0]-s.f[0])*e, s.f[1]+(s.t[1]-s.f[1])*e, s.f[2]+(s.t[2]-s.f[2])*e, s.f[3]+(s.t[3]-s.f[3])*e+Math.sin(Math.PI*e));
+        requestAnimationFrame(tick); };
+      requestAnimationFrame(tick); };
+    const io=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)){ io.disconnect(); setTimeout(run,400); } },{threshold:0.45}); io.observe(el);
+    el.addEventListener('click',run); }
   checkReveal(){ if(this.state.reduceMotion) return; const els=document.querySelectorAll('[data-reveal]'); els.forEach(el=>{ if(!el.__rv && this.inView(el)) this.reveal(el,0); }); }
   applyReveal(){
     if(this.state.reduceMotion) return;
@@ -591,25 +666,26 @@ class Component extends DCLogic {
   applyBlur(k){ { if(this.state.sent!=='idle') return; const all=this.validate(); const cur=Object.assign({},this.state.errors); const keys=(k==='email'||k==='country')?['email','country']:[k]; keys.forEach(x=>{ if(all[x]&&(x===k||cur[x]))cur[x]=all[x]; else delete cur[x]; }); this.setState({errors:cur}); } }
   // Questions people ask most, each with the short answer shown when it is tapped.
   commonQuestions(){ return [
-    ['How much will it cost?','Every quote is custom. Tell us what you need, and after a free 30-minute call you get the full cost in writing, before you commit to anything.'],
-    ['How long will it take?','As soon as possible. It depends on the permits, bank and licences you need, so your written plan shows what can run together.'],
-    ['How do I register a company?','Dhow Partners handles it: company registration, KRA PIN and business permits. You approve the names and sign online.'],
-    ['What documents do I need?','Usually ID or passport copies, a passport photo, contact details, three to five company names, and how the shares are split.'],
-    ['Which permits and licences do I need?','Most businesses need a county business permit. Some sectors need extra licences, which we list in your written plan.'],
-    ['How do I get a work permit?','A licensed partner firm prepares the application, and we line it up with your company registration.'],
-    ['Do I have to be in Kenya?','Registration is done online. We tell you on the call if any step needs you in person.'],
-    ['Can I own the whole company?','Yes, for most private limited companies. Some sectors have local-ownership rules, so we check yours first.'],
-    ['How do I open a business bank account?','We introduce you to a bank and tell you which documents to bring. The bank makes the final decision.'],
-    ['Can you handle KRA, tax and payroll?','Yes, through certified accountants and payroll firms we have checked first.'],
-    ['Which membership plan fits me?','Tell us your stage and what you need most, and we will suggest a plan, or tell you if you do not need one.'],
-    ['Can my firm partner with you?','Yes. Tell us what your firm does and where you work.']
+    ['Company registration','Dhow Partners handles it: company registration, KRA PIN and business permits. You approve the names and sign online.'],
+    ['Business permits and licences','Most businesses need a county business permit. Some sectors need extra licences, which we list in your written plan.'],
+    ['Work permits','A licensed partner firm prepares the application, and we line it up with your company registration.'],
+    ['Legal and contracts','Contracts, leases, data protection and more, through licensed law firms we have checked first.'],
+    ['KRA, tax and accounting','Handled by certified accountants we have checked first, from VAT to monthly returns and audits.'],
+    ['Business bank account','We introduce you to a bank and tell you which documents to bring. The bank makes the final decision.'],
+    ['Hiring and payroll','Recruitment, employment contracts and payroll, through firms we have checked first.'],
+    ['Website and technology','Websites, business email and systems, set up around how your business works.'],
+    ['Marketing and launch','Brand, digital marketing and launch plans, through marketing firms we have checked first.'],
+    ['Funding and investors','Business plans and pitch decks, and introductions to investors for Navigator members.'],
+    ['Cost and timing','Every quote is custom. Tell us what you need, and after a free 30-minute call you get the full cost and next steps in writing.'],
+    ['Membership','Tell us your stage and what you need most, and we will suggest a plan, or tell you if you do not need one.'],
+    ['Partner with us','Tell us what your firm does and where you work.']
   ]; }
   toggleTopic(t){ return ()=>{ this.setState(s=>{ const cur=s.form.topics||[]; const topics=cur.indexOf(t)>=0?cur.filter(x=>x!==t):cur.concat([t]); const errors=Object.assign({},s.errors); delete errors.topics; return {form:Object.assign({},s.form,{topics:topics}),errors:errors}; }); }; }
-  checkTopics(){ const f=this.state.form; const t=f.topics||[]; if(!t.length&&!(f.other||'').trim()) return 'Pick a question, or choose Something else.'; if(t.indexOf('Something else')>=0&&!(f.other||'').trim()) return 'Write your question in the box.'; return ''; }
+  checkTopics(){ const f=this.state.form; const t=f.topics||[]; if(!t.length&&!(f.other||'').trim()) return 'Pick a topic, or choose Something else.'; if(t.indexOf('Something else')>=0&&!(f.other||'').trim()) return 'Tell us what you need in the box.'; return ''; }
   goStep(n){ return ()=>{ if(n===2){ const err=this.checkTopics(); if(err){ this.setState({errors:Object.assign({},this.state.errors,{topics:err})}); return; } } this.setState({step:n}); this.track&&n===2&&this.track('contact_step',{step:2}); setTimeout(()=>{ const el=document.getElementById(n===2?'c-name':'q-help'); if(el){ if(el.focus) el.focus({preventScroll:true}); const r=el.getBoundingClientRect(); if(r.top<90||r.top>window.innerHeight-120) window.scrollBy({top:r.top-140,behavior:'smooth'}); } },60); }; }
   submit(){ return (e)=>{ if(e&&e.preventDefault)e.preventDefault(); if(this.state.sent==='sending') return; const f=this.state.form; if(f.website){ this.setState({sent:'success'}); return; } const errs=this.validate(); if(Object.keys(errs).length){ this.setState({errors:errs}); return; }
     this.setState({sent:'sending',errors:{},sendError:''});
-    const body={_subject:'New question from '+f.fullname.trim()+': '+((f.topics||[]).slice(0,2).join(' ')||'General question')+' · dhowpartners.com',_template:'table',_captcha:'false',_replyto:f.email.trim().toLowerCase(),Name:f.fullname.trim(),Email:f.email.trim().toLowerCase(),Company:f.company.trim()||'Not given','Phone or WhatsApp':f.country.trim(),'Questions about':((f.topics||[]).join(' ')||'Not specified'),'Their question':(f.other||'').trim()||'None',Page:(typeof location!=='undefined'?location.href:'')};
+    const body={_subject:'New message from '+f.fullname.trim()+': '+((f.topics||[]).slice(0,2).join(', ')||'General question')+' · dhowpartners.com',_template:'table',_captcha:'false',_replyto:f.email.trim().toLowerCase(),Name:f.fullname.trim(),Email:f.email.trim().toLowerCase(),Company:f.company.trim()||'Not given','Phone or WhatsApp':f.country.trim(),'Topics':((f.topics||[]).join(', ')||'Not specified'),'Their message':(f.other||'').trim()||'None',Page:(typeof location!=='undefined'?location.href:'')};
     const mail=fetch('https://formsubmit.co/ajax/hello@dhowpartners.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)})
       .then(r=>r.json().catch(()=>({})).then(j=>r.ok && String(j.success)!=='false')).catch(()=>false);
     mail.then((m)=>({ok:m,j:{}}))
@@ -981,7 +1057,7 @@ class Component extends DCLogic {
       eTopics:s.errors.topics||'', eTopicsHas:!!s.errors.topics, fOther:fieldBase+'min-height:96px;resize:vertical;margin-top:0;',
       onStep1:(s.step||1)===1, onStep2:s.step===2, stepNo:String(s.step||1), goStep2:this.goStep(2), goStep1:this.goStep(1),
       stepBar1:'height:4px;flex:1;border-radius:999px;background:var(--green);', stepBar2:'height:4px;flex:1;border-radius:999px;background:'+(s.step===2?'var(--green)':'var(--rule)')+';',
-      topicSummary:(s.form.topics||[]).join(' ')||'Your question',
+      topicSummary:(s.form.topics||[]).join(', ')||'Your message',
        otherVal:s.form.other, setOther:this.setField('other'), sendLabel:(s.sent==='sending'?'Sending…':'Send message'), hasSendError:!!s.sendError, sendError:s.sendError||'', successName:(s.form.fullname||'').trim().split(' ')[0]||'there', notSent:s.sent!=='success', isSuccess:s.sent==='success',
       privacyToc:this.legalToc(privacyItems), privacyBody:this.legalBlock(privacyItems),
       termsToc:this.legalToc(termsItems), termsBody:this.legalBlock(termsItems),

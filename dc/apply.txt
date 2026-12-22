@@ -379,7 +379,40 @@ class Component extends DCLogic {
     try { const q = new URLSearchParams(window.location.search).get('plan') || ''; if (['Harbour', 'Navigator', 'Flagship'].indexOf(q) >= 0) plan0 = q; } catch (err) {}
     this.state = { plan: plan0, sent: false, wd: 0, pIdx: 0, m: vw0 < 860, xs: vw0 < 400, lg: vw0 >= 1200, menu: false, open: {}, cookie: this.readConsent(), cookieOpen: false, promo: false };
   }
+  // Titles and longer paragraphs type themselves in, letter by letter, once, when they come into view.
+  // The letters are only there while it plays: afterwards the original text goes back, so copying, search and screen readers work as normal.
+  typeIn(){
+    if(this._tyOff===undefined) this._tyOff=!('IntersectionObserver' in window)||!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(this._tyOff||/^\/(privacy|terms|refunds)/.test(location.pathname)) return;
+    const root=document.getElementById('main')||document.body, list=[];
+    root.querySelectorAll('h1,h2,p').forEach(el=>{
+      if(el.__ty) return; el.__ty=true;
+      if(el.closest('figure,details,form,footer,header,[role="dialog"],[role="button"],[aria-live],[role="status"],[role="alert"],[aria-hidden="true"]')||el.querySelector('[data-count],svg,button')) return;
+      if(el.tagName==='P'&&el.textContent.trim().length<70) return;
+      const parts=el.tagName==='H1'?[].filter.call(el.children,c=>getComputedStyle(c).display==='block'):[];
+      (parts.length?parts:[el]).forEach(t=>list.push(t)); });
+    if(!list.length) return;
+    if(!this._tyIo) this._tyIo=new IntersectionObserver(es=>{ let wait=0; es.filter(e=>e.isIntersecting).forEach(e=>{ this._tyIo.unobserve(e.target); this.typePlay(e.target,wait); wait+=260; }); },{rootMargin:'0px 0px -8% 0px'});
+    list.forEach(t=>{ t.style.visibility='hidden'; });
+    let gone=false; const go=()=>{ if(gone) return; gone=true; list.forEach(t=>this._tyIo.observe(t)); };
+    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(go); setTimeout(go,700);
+  }
+  typePlay(el,wait){
+    const nodes=[], w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT); while(w.nextNode()) if(w.currentNode.nodeValue.trim()) nodes.push(w.currentNode);
+    const total=el.textContent.length, big=parseFloat(getComputedStyle(el).fontSize)>=26&&total<90;
+    const gap=big?Math.min(48,1300/total):Math.min(15,1500/total), dur=big?900:420, range=document.createRange(); let n=0;
+    // Measure every letter first, so the split text sits exactly where the real text sits.
+    const plan=nodes.map(node=>{ const t=node.nodeValue, W=[]; for(let i=0;i<t.length;i++){ range.setStart(node,i); range.setEnd(node,i+1); W.push(range.getBoundingClientRect().width); } return {node:node,t:t,W:W}; });
+    const swaps=plan.map(p=>{ const box=document.createElement('span'); let word=null;
+      for(let i=0;i<p.t.length;i++){ const ch=p.t[i]; if(/[ \n\t]/.test(ch)){ word=null; box.appendChild(document.createTextNode(ch)); n++; continue; }
+        if(!word){ word=document.createElement('span'); word.className='ty-w'; box.appendChild(word); }
+        const c=document.createElement('span'); c.className=big?'ty-c':'ty-c ty-s'; c.textContent=ch; c.style.width=p.W[i]+'px'; c.style.animationDelay=Math.round(wait+n*gap)+'ms'; word.appendChild(c); n++; }
+      p.node.parentNode.replaceChild(box,p.node); return [box,p.node]; });
+    el.style.visibility='';
+    setTimeout(()=>{ swaps.forEach(s=>{ if(s[0].parentNode) s[0].parentNode.replaceChild(s[1],s[0]); }); }, wait+n*gap+dur+60);
+  }
   componentDidMount() {
+    setTimeout(() => this.typeIn(), 0);
     this._rz = () => { const vw = window.innerWidth || 1200; const m = vw < 860, xs = vw < 400, lg = vw >= 1200; if (m !== this.state.m || xs !== this.state.xs || lg !== this.state.lg) { this.setState({ m: m, xs: xs, lg: lg }); setTimeout(() => this.initStage(), 120); } if (!m && this.state.menu) { try { document.body.style.overflow = ''; } catch (e) {} this.setState({ menu: false }); } };
     this._rz();
     window.addEventListener('resize', this._rz);
@@ -395,7 +428,7 @@ class Component extends DCLogic {
     document.addEventListener('change', this._dr, true);
     this.restoreDrafts();
   }
-  componentDidUpdate() { this.restoreDrafts(); }
+  componentDidUpdate() { this.typeIn(); this.restoreDrafts(); }
   // Keep what people type through a call, a reload or a closed tab: on this device only, for a day after
   // the last change, and cleared once sent. Tick boxes for consent are never kept; people tick them again.
   draftSkip(el) { return !el.name || el.name === 'hp' || el.name === 'consent' || el.name === 'investors' || el.type === 'password' || el.type === 'file' || el.type === 'hidden'; }
