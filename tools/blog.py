@@ -138,7 +138,7 @@ FOOT = '''<footer class="f-foot"><div class="g-wrap g-wrap-wide">
 </html>
 '''
 
-HELP = f'''<aside class="np-help"><h2>Want it done for you?</h2><p>We register your company, set up tax and handle your permits. Book a free 30-minute call and get a written plan within 48 hours.</p><a class="b-btn" href="{CALL}" target="_blank" rel="noopener">Book a free call<span class="b-btn-arrow">{ARROW}</span></a></aside>'''
+HELP = f'''<aside class="np-help"><h2>Want it done for you?</h2><p>We register your company, set up tax and handle your permits. Book a free 30-minute call and get a written plan.</p><a class="b-btn" href="{CALL}" target="_blank" rel="noopener">Book a free call<span class="b-btn-arrow">{ARROW}</span></a></aside>'''
 
 
 def chip(cat):
