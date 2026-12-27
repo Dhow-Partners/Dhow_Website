@@ -17,13 +17,10 @@
       <a class="bk bk-sm" href="https://calendly.com/hello-dhowpartners/dhow-partners-30-minute-call" target="_blank" rel="noopener" aria-label="Book a call" style="{{ navBtn }}"><span class="bk-rest">Book a call<span class="bk-arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true"><line x1="6" y1="18" x2="18" y2="6"></line><polyline points="8 6 18 6 18 16"></polyline></svg></span></span><span class="bk-a" aria-hidden="true"><svg viewBox="4 5 90 90"><path fill="#FFFFFF" fill-rule="evenodd" d="M30 14 H54 A36 36 0 0 1 54 86 H30 Z M42 26 H54 A24 24 0 0 1 54 74 H42 Z M30 40 H42 V60 H30 Z"></path><path class="bk-dart" fill="#63B8A8" d="M8 46 H52 V36 L70 50 L52 64 V54 H8 Z"></path></svg></span><span class="bk-plus" aria-hidden="true">+</span><span class="bk-b" aria-hidden="true"><img src="/assets/call-person.svg" alt="" width="50" height="50"></span><span class="bk-talk" aria-hidden="true">Let's talk!</span></a>
     </sc-if>
     <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
-      <div style="display:flex;align-items:center;gap:6px;pointer-events:auto">
-      <a class="bk bk-sm bk-hdr" href="https://calendly.com/hello-dhowpartners/dhow-partners-30-minute-call" target="_blank" rel="noopener" aria-label="Book a call"><span class="bk-rest">Book a call<span class="bk-arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true"><line x1="6" y1="18" x2="18" y2="6"></line><polyline points="8 6 18 6 18 16"></polyline></svg></span></span><span class="bk-a" aria-hidden="true"><svg viewBox="4 5 90 90"><path fill="#FFFFFF" fill-rule="evenodd" d="M30 14 H54 A36 36 0 0 1 54 86 H30 Z M42 26 H54 A24 24 0 0 1 54 74 H42 Z M30 40 H42 V60 H30 Z"></path><path class="bk-dart" fill="#63B8A8" d="M8 46 H52 V36 L70 50 L52 64 V54 H8 Z"></path></svg></span><span class="bk-plus" aria-hidden="true">+</span><span class="bk-b" aria-hidden="true"><img src="/assets/call-person.svg" alt="" width="50" height="50"></span><span class="bk-talk" aria-hidden="true">Let's talk!</span></a>
       <button onClick="{{ toggleMenu }}" aria-label="Open menu" style="pointer-events:auto;background:none;border:0;padding:10px;cursor:pointer;display:flex;flex-direction:column;gap:6px" style-focus="outline:2px solid var(--green);outline-offset:3px">
         <span aria-hidden="true" style="display:block;width:20px;height:1.5px;background:{{ markInk }}"></span>
         <span aria-hidden="true" style="display:block;width:20px;height:1.5px;background:{{ markInk }}"></span>
       </button>
-      </div>
     </sc-if>
   </div>
 </header>
