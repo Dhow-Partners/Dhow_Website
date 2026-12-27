@@ -129,7 +129,7 @@ html{font-size:16px}
 @keyframes mnIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes mnFade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.mn-wrap,.mn-link,.mn-foot{animation:none}}
-.hero-sec{flex-direction:column;justify-content:center;padding-bottom:32px}.hero-wrap{padding-bottom:36px !important}.hero-cue{position:static !important;transform:none !important;margin:44px auto 0}
+.hero-wrap{padding-bottom:clamp(120px,16vh,170px) !important}.hero-cue{left:0 !important;right:0;bottom:clamp(28px,5vh,48px) !important;width:24px;margin:0 auto;transform:none !important}
 @media (max-width:859px){.hero-ctas{flex-direction:column;gap:20px !important}}
 .bk-sm{height:52px;min-width:190px}
 .bk-sm .bk-rest{gap:12px;padding:0 8px 0 22px}
