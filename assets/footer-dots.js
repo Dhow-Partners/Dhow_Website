@@ -13,6 +13,8 @@
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var slow = (navigator.connection && navigator.connection.saveData) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
   var still = reduce || slow;
+  if (/[?&]dotsForce=1/.test(location.search)) still = false; // TEMP test hook
+  window.__dotsInfo = { reduce: reduce, slow: slow, cores: navigator.hardwareConcurrency }; // TEMP
 
   var source = null;   // decoded image
   var cur = null;      // current instance
