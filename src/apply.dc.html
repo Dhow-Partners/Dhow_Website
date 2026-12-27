@@ -378,7 +378,7 @@ class Component extends DCLogic {
     try { const q = new URLSearchParams(window.location.search).get('plan') || ''; if (['Harbour', 'Navigator', 'Flagship'].indexOf(q) >= 0) plan0 = q; } catch (err) {}
     this.state = { plan: plan0, sent: false, wd: 0, pIdx: 0, m: vw0 < 860, xs: vw0 < 400, lg: vw0 >= 1200, menu: false, open: {}, cookie: this.readConsent(), cookieOpen: false };
   }
-  componentDidMount() {
+  componentDidMount() { if(!window.__dotsJs){window.__dotsJs=1;var _ld=function(){var s=document.createElement('script');s.src='/assets/footer-dots.js?v=1';s.defer=true;document.head.appendChild(s);};(window.requestIdleCallback||function(f){setTimeout(f,1200);})(_ld);} 
     this._rz = () => { const vw = window.innerWidth || 1200; const m = vw < 860, xs = vw < 400, lg = vw >= 1200; if (m !== this.state.m || xs !== this.state.xs || lg !== this.state.lg) { this.setState({ m: m, xs: xs, lg: lg }); setTimeout(() => this.initStage(), 120); } if (!m && this.state.menu) { try { document.body.style.overflow = ''; } catch (e) {} this.setState({ menu: false }); } };
     this._rz();
     window.addEventListener('resize', this._rz);
