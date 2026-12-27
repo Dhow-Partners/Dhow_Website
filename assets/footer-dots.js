@@ -100,7 +100,7 @@
     if (pts.length > MAX) { var keep = MAX / pts.length; pts = pts.filter(function () { return Math.random() < keep; }); }
     this.p = pts;
     this.size = Math.max(1.4, step * 0.55);
-    this.R = Math.max(50, w * 0.075);
+    this.R = Math.max(40, w * 0.06);
     var tr = /[?&]dotsR=(\d+)/.exec(location.search); if (tr) this.R = +tr[1]; // TEMP test hook
     this.img.style.visibility = 'hidden';
     this.draw();
@@ -122,13 +122,18 @@
     for (var i = 0; i < p.length; i++) {
       var q = p[i], dx = q.x - mx, dy = q.y - my, d2 = dx * dx + dy * dy;
       if (d2 < R2) {
-        var d = Math.sqrt(d2) || 1, f = (1 - d / R) * 2.4;
-        q.vx += dx / d * f + (Math.random() - 0.5) * 0.6;
-        q.vy += dy / d * f + (Math.random() - 0.5) * 0.6;
+        // Soft push that fades to nothing at the edge of the circle, with a touch of drift.
+        var d = Math.sqrt(d2) || 1, k = 1 - d / R, f = k * k * 1.1;
+        q.vx += dx / d * f + (Math.random() - 0.5) * 0.15;
+        q.vy += dy / d * f + (Math.random() - 0.5) * 0.15;
       }
-      q.vx = (q.vx + (q.ox - q.x) * 0.06) * 0.84;
-      q.vy = (q.vy + (q.oy - q.y) * 0.06) * 0.84;
+      // Spring home with damping, so dots glide back instead of snapping.
+      q.vx = (q.vx + (q.ox - q.x) * 0.045) * 0.86;
+      q.vy = (q.vy + (q.oy - q.y) * 0.045) * 0.86;
       q.x += q.vx; q.y += q.vy;
+      // Never let a dot wander far from its letter.
+      var ex = q.x - q.ox, ey = q.y - q.oy, e2 = ex * ex + ey * ey, lim = R * 0.5;
+      if (e2 > lim * lim) { var e = Math.sqrt(e2); q.x = q.ox + ex / e * lim; q.y = q.oy + ey / e * lim; q.vx *= 0.5; q.vy *= 0.5; }
       if (!moving && (Math.abs(q.vx) > 0.03 || Math.abs(q.vy) > 0.03)) moving = true;
       if (!away && (Math.abs(q.x - q.ox) > 0.2 || Math.abs(q.y - q.oy) > 0.2)) away = true;
     }
