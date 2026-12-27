@@ -39,6 +39,7 @@
     this.mx = -1e4; this.my = -1e4; this.active = false; this.raf = 0; this.visible = false; this.lastMove = 0;
 
     this.onMove = function (e) {
+      if (e.pointerType === 'touch') return;
       var t = e.touches ? e.touches[0] : e;
       if (!t) return;
       var r = self.cv.getBoundingClientRect();
@@ -47,6 +48,8 @@
       if (self.my > -self.R && self.my < r.height + self.R) self.kick();
     };
     this.onLeave = function () { self.mx = -1e4; self.my = -1e4; self.kick(); };
+    var lift = 0;
+    this.onTouchEnd = function () { clearTimeout(lift); lift = setTimeout(self.onLeave, 500); };
 
     this.io = new IntersectionObserver(function (en) {
       var v = en[0].isIntersecting;
@@ -112,8 +115,7 @@
   };
 
   Dots.prototype.tick = function () {
-    var self = this, p = this.p, R = this.R, R2 = R * R, mx = this.mx, my = this.my, moving = false;
-    if (performance.now() - this.lastMove > 1200) { mx = my = -1e4; }
+    var self = this, p = this.p, R = this.R, R2 = R * R, mx = this.mx, my = this.my, moving = false, away = false;
     for (var i = 0; i < p.length; i++) {
       var q = p[i], dx = q.x - mx, dy = q.y - my, d2 = dx * dx + dy * dy;
       if (d2 < R2) {
@@ -124,14 +126,17 @@
       q.vx = (q.vx + (q.ox - q.x) * 0.06) * 0.84;
       q.vy = (q.vy + (q.oy - q.y) * 0.06) * 0.84;
       q.x += q.vx; q.y += q.vy;
-      if (!moving && (Math.abs(q.vx) > 0.02 || Math.abs(q.vy) > 0.02 || Math.abs(q.x - q.ox) > 0.15 || Math.abs(q.y - q.oy) > 0.15)) moving = true;
+      if (!moving && (Math.abs(q.vx) > 0.03 || Math.abs(q.vy) > 0.03)) moving = true;
+      if (!away && (Math.abs(q.x - q.ox) > 0.2 || Math.abs(q.y - q.oy) > 0.2)) away = true;
     }
     this.draw();
     var near = mx > -R && mx < this.w + R && my > -R && my < this.h + R;
-    if (moving || near) this.raf = requestAnimationFrame(function () { self.tick(); });
+    // Keep drawing while dots move, or while they drift home after the cursor leaves.
+    // When everything has settled, stop until the cursor moves again.
+    if (moving || (!near && away)) this.raf = requestAnimationFrame(function () { self.tick(); });
     else {
-      for (var j = 0; j < p.length; j++) { p[j].x = p[j].ox; p[j].y = p[j].oy; p[j].vx = p[j].vy = 0; }
-      this.draw(); this.raf = 0;
+      if (!near) { for (var j = 0; j < p.length; j++) { p[j].x = p[j].ox; p[j].y = p[j].oy; p[j].vx = p[j].vy = 0; } this.draw(); }
+      this.raf = 0;
     }
   };
 
@@ -146,6 +151,7 @@
     window.addEventListener('pointermove', this.onMove, { passive: true });
     window.addEventListener('touchmove', this.onMove, { passive: true });
     window.addEventListener('touchstart', this.onMove, { passive: true });
+    window.addEventListener('touchend', this.onTouchEnd, { passive: true });
     document.addEventListener('pointerleave', this.onLeave);
     window.addEventListener('blur', this.onLeave);
   };
@@ -154,6 +160,7 @@
     window.removeEventListener('pointermove', this.onMove);
     window.removeEventListener('touchmove', this.onMove);
     window.removeEventListener('touchstart', this.onMove);
+    window.removeEventListener('touchend', this.onTouchEnd);
     document.removeEventListener('pointerleave', this.onLeave);
     window.removeEventListener('blur', this.onLeave);
     if (this.raf) { cancelAnimationFrame(this.raf); this.raf = 0; }
