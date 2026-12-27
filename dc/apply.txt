@@ -57,7 +57,7 @@
       <div style="text-align: center">
         <h2 style="margin: 0 auto; color: var(--ink); font: 500 clamp(1.9rem, 3.1vw, 3rem)/1.08 var(--font-display); letter-spacing: -0.025em">Choose how much we handle for you</h2>
         <p style="margin: 20px auto 0; color: var(--ink-soft); font: 400 clamp(1.0625rem, 1.4vw, 1.1875rem)/1.6 var(--font-text); max-width: 50ch; text-wrap: pretty">Have your company set up for you, or join on a monthly plan. Yearly plans include two months free.</p>
-        <p style="margin: 18px auto 0; display: inline-block; background: var(--card); border: 1px solid #CFE3DC; border-radius: 999px; padding: 10px 20px; color: var(--ink); font: 500 0.9375rem/1.5 var(--font-text)"><strong style="font-weight: 600; color: var(--green)">Founding members:</strong> apply by Wednesday 13 January 2027 and keep your rate for as long as you stay.</p>
+        <p style="margin: 18px auto 0; display: inline-block; background: var(--card); border: 1px solid #CFE3DC; border-radius: 999px; padding: 10px 20px; color: var(--ink); font: 500 0.9375rem/1.5 var(--font-text)"><strong style="font-weight: 600; color: var(--green)">Founding members:</strong> keep your rate for as long as you stay.</p>
       </div>
       <div class="plans" style="margin-top: clamp(32px, 4vw, 48px)">
         <div class="pcol"><div class="pinner">
@@ -140,47 +140,7 @@
       <p style="margin: 22px auto 0; color: var(--ink); font: 400 clamp(1.1875rem, 2.2vw, 1.75rem)/1.45 var(--font-text); letter-spacing: -0.01em; max-width: 36ch; text-wrap: balance">{{ applyLine }}</p>
     </div>
 
-    <sc-if value="{{ isDesign }}" hint-placeholder-val="{{ true }}">
-      <div style="margin: clamp(36px, 4.5vw, 52px) auto 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 12px; color: var(--ink-soft); font: 500 13px var(--font-text)">
-        <span>Design preview only:</span>
-        <div role="group" aria-label="Preview the form" style="display: flex; gap: 4px; padding: 4px; background: var(--ground); border-radius: 999px">
-          <sc-for list="{{ phaseTabs }}" as="t" hint-placeholder-count="3"><button type="button" aria-pressed="{{ t.pressed }}" onClick="{{ t.on }}" style="{{ t.style }}">{{ t.t }}</button></sc-for>
-        </div>
-      </div>
-    </sc-if>
     <div style="box-sizing: border-box; margin: clamp(20px, 3vw, 28px) auto 0; max-width: 880px; border-radius: 26px; background: #FFFFFF; border: 1px solid #E6EDF1; box-shadow: var(--slab); padding: clamp(22px, 4vw, 48px)">
-      <sc-if value="{{ showSoon }}" hint-placeholder-val="{{ false }}">
-        <div style="padding: clamp(8px, 2vw, 20px) 0; display: flex; flex-direction: column; align-items: center; text-align: center">
-          <span style="width: 68px; height: 68px; border-radius: 22px; background: linear-gradient(145deg, #1B6A9C 0%, #00395F 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.30), inset 0 -3px 0 rgba(0,0,0,0.20), 0 10px 18px -6px rgba(0,57,95,0.55); display: inline-flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"></path><path d="M3 10h18M8 3v4M16 3v4"></path><path d="M12 13v3l2 1"></path></svg></span>
-          <h3 style="margin: 22px 0 0; color: var(--ink); font: 700 clamp(1.5rem, 2.6vw, 2rem)/1.2 var(--font-display); letter-spacing: -0.02em; max-width: 22ch; text-wrap: balance">Applications open on Monday 9 November 2026</h3>
-          <p style="margin: 14px 0 0; color: var(--ink-soft); font: 400 1.0625rem/1.6 var(--font-text); max-width: 44ch">Leave your name and email, and we will remind you the day applications open.</p>
-          <sc-if value="{{ rNotSent }}" hint-placeholder-val="{{ true }}">
-            <form onSubmit="{{ remind }}" data-draft="reminder" style="margin: 28px auto 0; width: 100%; max-width: 520px; text-align: left">
-              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 14px">
-                <div><label for="r-name" style="display: block; margin-bottom: 8px; color: var(--ink); font: 500 0.875rem var(--font-text)">Name</label><input id="r-name" name="name" type="text" autocomplete="name" required="true" style="box-sizing: border-box; width: 100%; background: var(--ground-2); border: 1px solid var(--rule); border-radius: 12px; padding: 13px 15px; min-height: 50px; font: 400 16px var(--font-text); color: var(--ink)"></div>
-                <div><label for="r-email" style="display: block; margin-bottom: 8px; color: var(--ink); font: 500 0.875rem var(--font-text)">Email</label><input id="r-email" name="email" type="email" autocomplete="email" required="true" style="box-sizing: border-box; width: 100%; background: var(--ground-2); border: 1px solid var(--rule); border-radius: 12px; padding: 13px 15px; min-height: 50px; font: 400 16px var(--font-text); color: var(--ink)"></div>
-              </div>
-              <div aria-hidden="true" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap"><label>Leave this empty<input type="text" name="hp" tabindex="-1" autocomplete="off"></label></div>
-              <sc-if value="{{ rHasErr }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 18px 0 0; padding: 14px 16px; border-radius: 12px; background: #FBECEC; color: var(--error); font: 500 15px/1.5 var(--font-text); text-align: center">{{ rErrMsg }}</p></sc-if>
-              <div style="margin-top: 22px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
-                <button type="submit" disabled="{{ rSending }}" style="display: inline-flex; align-items: center; gap: 14px; background: var(--ink); color: #FFFFFF; border: 0; border-radius: 999px; padding: 14px 14px 14px 30px; font: 500 15px var(--font-text); cursor: pointer; box-shadow: 0 12px 24px -10px rgba(0,57,95,0.5)">{{ remindLabel }}<span style="width: 38px; height: 38px; border-radius: 999px; background: var(--green); color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg></span></button>
-                <span style="color: var(--ink-soft); font: 400 13px/1.5 var(--font-text)">We only use your email to send this reminder.</span>
-              </div>
-            </form>
-          </sc-if>
-          <sc-if value="{{ rSent }}" hint-placeholder-val="{{ false }}">
-            <p style="margin: 26px 0 0; display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px; background: var(--mint); color: var(--ink); font: 500 15px var(--font-text)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00846D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"></path></svg>Done. We will email you on Monday 9 November.</p>
-            <sc-if value="{{ isPreview }}" hint-placeholder-val="{{ false }}"><p style="margin: 10px 0 0; color: var(--ink-soft); font: 400 13px/1.5 var(--font-text)">Design preview: nothing was saved.</p></sc-if>
-          </sc-if>
-        </div>
-      </sc-if>
-      <sc-if value="{{ showClosed }}" hint-placeholder-val="{{ false }}">
-        <div style="padding: clamp(8px, 2vw, 20px) 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px">
-          <span style="width: 68px; height: 68px; border-radius: 22px; background: linear-gradient(145deg, #1B6A9C 0%, #00395F 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.30), inset 0 -3px 0 rgba(0,0,0,0.20), 0 10px 18px -6px rgba(0,57,95,0.55); display: inline-flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></span>
-          <h3 style="margin: 8px 0 0; color: var(--ink); font: 700 clamp(1.5rem, 2.6vw, 2rem)/1.2 var(--font-display); letter-spacing: -0.02em">Applications for round one are closed.</h3>
-          <p style="margin: 0; color: var(--ink-soft); font: 400 1.0625rem/1.6 var(--font-text); max-width: 46ch">Thank you to everyone who applied. Every applicant hears from us by Friday 15 January 2027. To hear about the next round, write to <a href="mailto:hello@dhowpartners.com" style="color: var(--ink); text-decoration: underline; text-decoration-color: var(--green); text-underline-offset: 4px">hello@dhowpartners.com</a>.</p>
-        </div>
-      </sc-if>
       <sc-if value="{{ showForm }}" hint-placeholder-val="{{ true }}">
         <form onSubmit="{{ submit }}" data-draft="membership" style="max-width: 560px; margin: 0 auto">
           <sc-if value="{{ hasPlan }}" hint-placeholder-val="{{ false }}"><p style="margin: 0 0 22px; color: var(--ink); font: 500 0.9375rem/1.5 var(--font-text)">Your plan: {{ plan }}. <a href="#plans" style="color: var(--ink); text-decoration: underline; text-decoration-color: var(--green); text-underline-offset: 3px">Change</a></p></sc-if>
@@ -202,7 +162,7 @@
         <div style="padding: 32px 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px">
           <span style="width: 68px; height: 68px; border-radius: 22px; background: linear-gradient(145deg, #63B8A8 0%, #00846D 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), inset 0 -3px 0 rgba(0,0,0,0.12), 0 10px 18px -6px rgba(0,132,109,0.55); display: inline-flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"></path></svg></span>
           <h3 style="margin: 0; color: var(--ink); font: 700 2rem/1.15 var(--font-display); letter-spacing: -0.02em">Application received.</h3>
-          <p style="margin: 0; color: var(--ink-soft); font: 400 1.125rem/1.6 var(--font-text); max-width: 44ch">Thank you. You will hear from us by Friday 15 January 2027. If you are accepted, we set up a welcome call before the programme starts on Monday 18 January.</p>
+          <p style="margin: 0; color: var(--ink-soft); font: 400 1.125rem/1.6 var(--font-text); max-width: 44ch">Thank you. We will reply by email or WhatsApp. If you are accepted, we set up a welcome call with our team.</p>
           <a href="/" style="margin-top: 8px; color: var(--ink); font: 500 0.9375rem var(--font-text); text-decoration: underline; text-decoration-color: var(--green); text-underline-offset: 4px">Back to dhowpartners.com</a>
           <sc-if value="{{ isPreview }}" hint-placeholder-val="{{ false }}"><p style="margin: 10px 0 0; color: var(--ink-soft); font: 400 13px/1.5 var(--font-text)">Design preview: nothing was saved. On dhowpartners.com this form saves to your Google Sheet.</p></sc-if>
         </div>
@@ -212,7 +172,7 @@
   <section class="wrap" style="padding: 0">
     <div style="background: var(--ground); border-radius: clamp(24px, 3.5vw, 44px); padding: clamp(40px, 7vw, 88px) clamp(22px, 7vw, 96px); text-align: center">
       <h2 style="margin: 0 auto; color: var(--ink); font: 500 clamp(1.6rem, 2.6vw, 2.25rem)/1.1 var(--font-display); letter-spacing: -0.02em">Why join</h2>
-      <p class="introtext" style="margin: clamp(22px, 3vw, 34px) auto 0; color: var(--ink-soft); font: 400 clamp(1.1875rem, 2.2vw, 1.75rem)/1.5 var(--font-text); letter-spacing: -0.01em; max-width: 46ch; text-wrap: pretty">Growing a business in Kenya takes the right advice and the right people at the right time. Every member gets <span style="color: var(--ink); font-weight: 600">KRA and registry deadline reminders</span>, <span style="color: var(--ink); font-weight: 600">an advice call every month</span>, <span style="color: var(--ink); font-weight: 600">a members’ network</span> and <span style="color: var(--ink); font-weight: 600">discounts with our partner firms</span>. Navigator adds <span style="color: var(--ink); font-weight: 600">introductions to investors, buyers and partners</span>. Round one has 50 places.</p>
+      <p class="introtext" style="margin: clamp(22px, 3vw, 34px) auto 0; color: var(--ink-soft); font: 400 clamp(1.1875rem, 2.2vw, 1.75rem)/1.5 var(--font-text); letter-spacing: -0.01em; max-width: 46ch; text-wrap: pretty">Growing a business in Kenya takes the right advice and the right people at the right time. Every member gets <span style="color: var(--ink); font-weight: 600">KRA and registry deadline reminders</span>, <span style="color: var(--ink); font-weight: 600">an advice call every month</span>, <span style="color: var(--ink); font-weight: 600">a members’ network</span> and <span style="color: var(--ink); font-weight: 600">discounts with our partner firms</span>. Navigator adds <span style="color: var(--ink); font-weight: 600">introductions to investors, buyers and partners</span>.</p>
     </div>
   </section>
 
@@ -442,11 +402,7 @@ class Component extends DCLogic {
     const s = this.state || {};
     // Paste the Google Apps Script web app URL here to send applications to the Google Sheet.
     const SHEET_URL = 'https://script.google.com/macros/s/AKfycbwfuC8rGJ_54e6gb-cMWJX77Aexy4oEFxheajdIXCnc-q68ELZrXe5GFjrCfG0hzet5Tw/exec';
-    // Applications open 00:00 Mon 9 Nov 2026 and close at the end of Wed 13 Jan 2027 (Nairobi time).
-    const OPEN_AT = Date.UTC(2026, 10, 8, 21, 0, 0), CLOSE_AT = Date.UTC(2027, 0, 13, 21, 0, 0);
-    const nowT = Date.now();
-    const realPhase = nowT < OPEN_AT ? 'soon' : (nowT < CLOSE_AT ? 'open' : 'closed');
-    const phase = (!this._live && s.previewPhase) ? s.previewPhase : realPhase;
+    // Applications are always open: there is no closing date.
     const m = !!s.m, xs = !!s.xs;
     const E = React.createElement;
     const navW = xs ? 'calc(100% - 40px)' : (m ? 'calc(100% - 48px)' : 'min(1340px, 100% - 80px)');
@@ -503,14 +459,11 @@ class Component extends DCLogic {
       hasPlan: !!s.plan,
       sent: !!s.sent,
       notSent: !s.sent,
-      showForm: phase === 'open' && !s.sent,
-      showThanks: phase === 'open' && !!s.sent,
-      showSoon: phase === 'soon',
-      showClosed: phase === 'closed',
+      showForm: !s.sent,
+      showThanks: !!s.sent,
       isDesign: !this._live,
-      phaseTabs: [['soon', 'Before 9 Nov'], ['open', 'Open'], ['closed', 'Closed']].map((x) => { const on = phase === x[0]; return { t: x[1], pressed: on ? 'true' : 'false', on: () => this.setState({ previewPhase: x[0] }), style: 'border:0;border-radius:999px;padding:7px 14px;cursor:pointer;font:500 13px var(--font-text);transition:background 200ms,color 200ms;' + (on ? 'background:#00395F;color:#FFFFFF;' : 'background:transparent;color:#00395F;') }; }),
-      heroCta: phase === 'soon' ? 'Get a reminder' : 'Apply now',
-      applyLine: phase === 'closed' ? 'Applications for round one closed on Wednesday 13 January 2027.' : (phase === 'open' ? 'Applications are open until Wednesday 13 January 2027. Applying is free, and you pay only once you are accepted.' : 'Applications open on Monday 9 November 2026 and close on Wednesday 13 January 2027.'),
+      heroCta: 'Apply now',
+      applyLine: 'Applications are always open. Applying is free, and you pay only once you are accepted.',
       rSent: !!s.rSent,
       rNotSent: !s.rSent,
       rSending: !!s.rSending,
@@ -585,11 +538,10 @@ class Component extends DCLogic {
       pPanel: 'position:relative;overflow:hidden;text-align:center;background:linear-gradient(180deg,#F8FAFB 0%,#F1F4F6 100%);border:1px solid #E1E8EC;border-radius:' + (m ? '28px' : 'clamp(32px,4vw,52px)') + ';padding:' + (m ? '44px 20px 150px' : 'clamp(52px,6vw,80px) 40px clamp(170px,16vw,210px)') + ';box-shadow:0 1px 2px rgba(0,57,95,0.04),0 30px 60px -30px rgba(0,57,95,0.18);',
       pStage: 'position:relative;z-index:1;display:grid;width:100vw;margin-left:calc(50% - 50vw);overflow:hidden;margin-top:' + (m ? '-118px' : 'calc(-1 * clamp(140px,13vw,180px))') + ';padding:' + (m ? '26px 0 34px' : '36px 0 48px') + ';outline:none;touch-action:pan-y;' + (m ? '' : 'cursor:grab;'),
       timeline: [
-        { k: 'Applications open', v: 'Monday 9 November 2026' },
-        { k: 'Applications close', v: 'Wednesday 13 January 2027' },
-        { k: 'Decisions', v: 'every applicant hears from us by Friday 15 January 2027' },
+        { k: 'Applications', v: 'always open' },
+        { k: 'Decisions', v: 'every applicant hears from us by email or WhatsApp' },
         { k: 'Welcome', v: 'a welcome call with our team' },
-        { k: 'Programme starts', v: 'Monday 18 January 2027, and runs for one year' }
+        { k: 'Membership', v: 'runs for one year. The first programme starts on Monday 18 January 2027' }
       ],
       founder: L(['A compliance calendar with KRA and registry deadline reminders', 'One 30-minute advisory call every month', 'Discounts with our partner firms', 'The members-only WhatsApp group', 'A members\' meetup every quarter', '5% off Dhow Partners fees']),
       growth: L(['A compliance health check each quarter with a partner accountant', '2 curated introductions each quarter: investors, buyers or partners', 'We represent your company at one event each quarter', '10% off Dhow Partners fees']),
@@ -600,13 +552,13 @@ class Component extends DCLogic {
         { q: 'Can I cancel, and can I get a refund?', a: 'Yes, you can cancel at any time and your plan stays active until the end of the period you paid for. Yearly plans can be refunded in full within 14 days if you have not used a paid benefit, and any duplicate or mistaken charge is always refunded. To cancel, use Settings in your workspace or email hello@dhowpartners.com. Full details are in our refund policy at dhowpartners.com/refunds.' },
         { q: 'Can I pay yearly?', a: 'Yes. Yearly plans include two months free: KSh 25,000 a year for Harbour and KSh 75,000 a year for Navigator.' },
         { q: 'What does Flagship cost?', a: 'Flagship starts at KSh 150,000 as a one-off package. We quote your exact price after a free call, once we know your company type, permits and timeline. It includes 6 months of Navigator membership.' },
-        { q: 'Will my price go up later?', a: 'Not if you apply as a founding member by Wednesday 13 January 2027 and join when you are accepted. You keep your founding rate for as long as you stay a member.' },
+        { q: 'Will my price go up later?', a: 'Not if you join as a founding member. You keep your founding rate for as long as you stay a member.' },
         { q: 'Who can apply?', a: 'Any business operating in Kenya, and founders who are about to register one. You should be the founder, a director or a manager of the business.' },
-        { q: 'Are spaces limited?', a: 'Yes. Spaces in round one are limited, so make sure you apply before the deadline.' },
-        { q: 'When is the deadline?', a: 'Wednesday 13 January 2027. We make all our decisions after the deadline, and every applicant hears from us by Friday 15 January.' },
+        { q: 'Are spaces limited?', a: 'No. There is no limit on places. We read every application and accept the businesses we can genuinely help.' },
+        { q: 'When is the deadline?', a: 'There is no deadline. Applications are always open, so apply when you are ready.' },
         { q: 'How do you choose members?', a: 'Our team reads every application. We look at what your business needs, the stage it is at, and whether our membership can genuinely help you.' },
-        { q: 'When will I hear back?', a: 'By Friday 15 January 2027. Every applicant gets a decision by email or WhatsApp. If you are accepted, we follow up with a welcome call.' },
-        { q: 'How long does membership last?', a: 'One year. The programme officially starts on Monday 18 January 2027 and runs for a full year.' },
+        { q: 'When will I hear back?', a: 'We review applications as they come in. Every applicant gets a decision by email or WhatsApp. If you are accepted, we follow up with a welcome call.' },
+        { q: 'How long does membership last?', a: 'One year. The first programme starts on Monday 18 January 2027. If you join later, your year starts on the day you join.' },
         { q: 'Can you represent my business at events?', a: 'Yes. Navigator members have us represent their company at one event each quarter. Harbour members can ask for it at a member rate.' },
         { q: 'Will you share my details with investors?', a: 'No, not without asking you first. We ask before every introduction, and we never share your details without your consent.' },
         { q: 'Is Dhow Partners a law or accounting firm?', a: 'No. Our own team handles company setup: registration, KRA PIN and business permits. Legal, tax, accounting and other specialist work is done by independent, licensed partner firms that contract with you directly, and we coordinate them.' }

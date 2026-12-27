@@ -190,9 +190,6 @@ git push -u origin main
   content that search engines and AI assistants can read without running JavaScript. Visitors see
   the same page as before. If you skip the build, the live pages keep the old text.
 
-- **Membership page after 13 January 2027:** run the build once after applications close, so the
-  copy that search engines read also says applications are closed.
-
 - **Photos:** replace a file in `assets/photos/` with a new one **using the same file name**.
 - **New page or section:** keep the same fonts (Cabinet Grotesk for headings, Switzer for text) and colours below.
 
