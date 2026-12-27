@@ -99,6 +99,7 @@
     this.p = pts;
     this.size = Math.max(1.4, step * 0.55);
     this.R = Math.max(50, w * 0.075);
+    var tr = /[?&]dotsR=(\d+)/.exec(location.search); if (tr) this.R = +tr[1]; // TEMP test hook
     this.img.style.visibility = 'hidden';
     this.draw();
   };
