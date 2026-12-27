@@ -71,6 +71,16 @@ html{font-size:16px}
 .bk:hover .bk-plus{animation:bkPlus .98s .04s cubic-bezier(.22,1,.36,1) both}
 .bk:hover .bk-talk{opacity:1;filter:none;transform:none;transition:opacity .3s 1.08s,filter .32s 1.08s,transform .5s 1.05s cubic-bezier(.34,1.4,.64,1)}
 }
+.bk-sm{height:52px;min-width:190px}
+.bk-sm .bk-rest{gap:12px;padding:0 8px 0 22px}
+.bk-sm .bk-arr{width:36px;height:36px}
+.bk-sm .bk-a,.bk-sm .bk-b{top:6px;width:40px;height:40px;border-width:2px}
+.bk-sm .bk-a{left:6px}
+.bk-sm .bk-b{left:calc(100% - 46px)}
+.bk-sm .bk-plus{font-size:22px}
+.bk-sm .bk-talk{left:84px;right:12px;height:52px;font-size:15px}
+.bk-sm:is(.is-on,:focus-visible) .bk-b{left:38px}
+@media (hover:hover){.bk-sm:hover .bk-b{left:38px}}
 @media (prefers-reduced-motion: reduce){*{animation-duration:0.001ms !important;animation-iteration-count:1 !important;transition-duration:0.001ms !important}}
 
 /* Pre-rendered copy: hidden while the live page is drawn. */

@@ -15,7 +15,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://dhowpartners.com'
 MEDIUM_PROFILE = 'https://dhowpartners.medium.com'
 CALL = 'https://calendly.com/hello-dhowpartners/dhow-partners-30-minute-call'
-CSS_V = '8'
+CSS_V = '9'
 
 
 def esc(s):
@@ -111,8 +111,8 @@ def head(title, desc, url, image, ld, og_type='article', extra=''):
 <header class="g-top"><div class="g-bar">
   <a class="g-brand" href="/" aria-label="Dhow Partners home"><span class="g-mark">Dh<span class="g-dot"></span>w</span><span class="g-mark-2">Partners</span></a>
   <nav class="g-nav" aria-label="Main"><a href="/services">Services</a><a href="/about">About</a><a href="/apply">Membership</a><a href="/contact">Contact</a></nav>
-  <a class="g-cta" href="/start">Start a project<span class="g-cta-arrow" aria-hidden="true">{ARROW}</span></a>
-  <details class="g-menu"><summary aria-label="Menu"><span></span><span></span></summary><nav class="g-menu-list" aria-label="Menu"><a href="/services">Services</a><a href="/about">About</a><a href="/apply">Membership</a><a href="/contact">Contact</a><a class="g-btn" href="/start">Start a project</a></nav></details>
+  <a class="bk bk-sm g-cta-bk" href="https://calendly.com/hello-dhowpartners/dhow-partners-30-minute-call" target="_blank" rel="noopener" aria-label="Book a call"><span class="bk-rest">Book a call<span class="bk-arr">{ARROW}</span></span><span class="bk-a" aria-hidden="true"><svg viewBox="4 5 90 90"><path fill="#FFFFFF" fill-rule="evenodd" d="M30 14 H54 A36 36 0 0 1 54 86 H30 Z M42 26 H54 A24 24 0 0 1 54 74 H42 Z M30 40 H42 V60 H30 Z"></path><path class="bk-dart" fill="#63B8A8" d="M8 46 H52 V36 L70 50 L52 64 V54 H8 Z"></path></svg></span><span class="bk-plus" aria-hidden="true">+</span><span class="bk-b" aria-hidden="true"><img src="/assets/call-person.svg" alt="" width="50" height="50"></span><span class="bk-talk" aria-hidden="true">Let's talk!</span></a>
+  <details class="g-menu"><summary aria-label="Menu"><span></span><span></span></summary><nav class="g-menu-list" aria-label="Menu"><a href="/services">Services</a><a href="/about">About</a><a href="/apply">Membership</a><a href="/contact">Contact</a><a class="g-btn" href="https://calendly.com/hello-dhowpartners/dhow-partners-30-minute-call" target="_blank" rel="noopener">Book a call</a></nav></details>
 </div></header>
 '''
 
