@@ -100,8 +100,9 @@ def head(title, desc, url, image, ld, og_type='article', extra=''):
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-180.png">
 <link rel="alternate" type="application/rss+xml" title="Dhow Partners on Medium" href="{MEDIUM_PROFILE}/feed">
 <link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link rel="preconnect" href="https://miro.medium.com">
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&display=swap"><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap"><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=zodiak@400,700,800&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&display=swap"></noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap"></noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=zodiak@400,700,800&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=zodiak@400,700,800&display=swap"></noscript>
 <link rel="stylesheet" href="/assets/guide.css?v={CSS_V}">
 <link rel="stylesheet" href="/assets/blog.css?v={CSS_V}">
 {extra}<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
